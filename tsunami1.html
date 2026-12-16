@@ -1,0 +1,462 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>津波のとき</title>
+    <link rel="stylesheet" href="style1.css">
+
+    <style>
+        .tsunami-card {
+            background: white;
+            border: 2px solid #d6e3da;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+
+            .tsunami-card h3 {
+                color: #116336;
+                font-size: 20px;
+                margin: 0 0 12px;
+            }
+
+            .tsunami-card p {
+                font-size: 17px;
+                line-height: 1.7;
+                margin: 8px 0;
+            }
+
+        .tsunami-warning {
+            border-left: 5px solid #c83b3b;
+        }
+
+        .tsunami-links a {
+            display: block;
+            margin: 12px 0;
+            color: #116336;
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        /* 参考資料：他ページと共通のデザイン */
+        .check-reference {
+            background: #fff;
+            border: 1px solid #d5e4d9;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+            .check-reference p {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .check-reference ul {
+                padding-left: 22px;
+            }
+
+            .check-reference li {
+                margin-bottom: 12px;
+                line-height: 1.6;
+            }
+
+            .check-reference a {
+                color: #116336;
+                overflow-wrap: anywhere;
+            }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+        <header class="header">
+            <p class="label" id="page-label">災害時に見る</p>
+            <h1 id="page-title">津波のとき</h1>
+        </header>
+
+        <section class="section">
+            <h2 id="section-title">津波から身を守る</h2>
+            <div id="tsunami-content"></div>
+        </section>
+
+        <!-- 参考資料：共通デザイン -->
+        <section class="section">
+            <h2 id="source-title">参考資料</h2>
+
+            <div class="check-reference">
+                <p id="source-note">
+                    このページは気象庁の津波に関する
+                    公式資料を参考に作成しています。
+                </p>
+
+                <ul>
+                    <li>
+                        <a href="https://www.jma.go.jp/jma/kishou/know/jishin/tsunami_bosai/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source1">
+                            気象庁：津波から身を守るために
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.jma.go.jp/jma/kishou/know/jishin/joho/tsunamiinfo.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source2">
+                            気象庁：津波警報・注意報について
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <a class="back-button" href="index1.html" id="back-button">
+            トップページにもどる
+        </a>
+    </main>
+
+    <script>
+        const translations = {
+            ja: {
+                label: "災害時に見る",
+                title: "津波のとき",
+                section: "津波から身を守る",
+                steps: [
+                    {
+                        title: "① 津波の危険を感じたら",
+                        items: [
+                            "海や川の近くで強い揺れや長い揺れを感じたら、すぐ避難します。",
+                            "津波警報を見聞きしたら、揺れを感じなくても避難します。",
+                            "警報が出るのを待たずに、安全な場所へ移動します。"
+                        ],
+                        warning: true
+                    },
+                    {
+                        title: "② 避難するとき",
+                        items: [
+                            "海岸や川から離れ、高台や津波避難ビルを目指します。",
+                            "できるだけ高い安全な場所へ移動します。",
+                            "自分の命を守ることを優先し、速やかに避難します。"
+                        ],
+                        warning: true
+                    },
+                    {
+                        title: "③ 避難したあと",
+                        items: [
+                            "津波は何度も来ることがあります。",
+                            "津波警報・注意報が解除されるまで安全な場所にとどまります。",
+                            "情報を確認し、自己判断で海岸へ戻らないでください。"
+                        ]
+                    },
+                    {
+                        title: "④ 津波注意報が出たとき",
+                        items: [
+                            "海の中にいる場合は、すぐに海から上がります。",
+                            "海岸から離れ、海水浴や釣りをやめます。"
+                        ]
+                    }
+                ],
+
+                source: "参考資料",
+                sourceNote: "このページは気象庁の津波に関する公式資料を参考に作成しています。",
+                link1: "気象庁：津波から身を守るために",
+                link2: "気象庁：津波警報・注意報について",
+                back: "トップページにもどる"
+            },
+
+            easy: {
+                label: "さいがいのときに みる",
+                title: "つなみのとき",
+                section: "つなみから いのちを まもる",
+                steps: [
+                    {
+                        title: "① つなみが くるかもしれないとき",
+                        items: [
+                            "うみや かわの ちかくで、つよく ゆれたら すぐに にげます。",
+                            "ながく ゆれたときも、すぐに にげます。",
+                            "つなみの けいほうを きいたら、ゆれていなくても にげます。"
+                        ],
+                        warning: true
+                    },
+                    {
+                        title: "② にげるとき",
+                        items: [
+                            "うみや かわから はなれます。",
+                            "たかい ところや つなみから にげるための たてものへ いきます。",
+                            "できるだけ はやく あんぜんな ところへ いきます。"
+                        ],
+                        warning: true
+                    },
+                    {
+                        title: "③ にげたあと",
+                        items: [
+                            "つなみは なんかいも くることが あります。",
+                            "けいほうや ちゅういほうが なくなるまで あんぜんな ところに います。",
+                            "じぶんで だいじょうぶと きめて、うみに もどらないでください。"
+                        ]
+                    },
+                    {
+                        title: "④ つなみの ちゅういほうが でたとき",
+                        items: [
+                            "うみに いるときは、すぐに うみから でます。",
+                            "うみから はなれて、つりや うみで あそぶことを やめます。"
+                        ]
+                    }
+                ],
+
+                source: "じょうほうの もと",
+                sourceNote: "この ページは きしょうちょうの つなみについての こうしきの じょうほうを さんこうに しています。",
+                link1: "きしょうちょう：つなみから いのちを まもる",
+                link2: "きしょうちょう：つなみの けいほう",
+                back: "トップページにもどる"
+            },
+
+            en: {
+                label: "During a disaster",
+                title: "During a Tsunami",
+                section: "Protect yourself from a tsunami",
+                steps: [
+                    {
+                        title: "① When a tsunami may occur",
+                        items: [
+                            "If you feel strong or long shaking near the coast or a river, evacuate immediately.",
+                            "Evacuate if a tsunami warning is issued, even if you feel no shaking.",
+                            "Do not wait for a warning after strong or long shaking."
+                        ],
+                        warning: true
+                    },
+                    {
+                        title: "② When evacuating",
+                        items: [
+                            "Move away from the coast and rivers.",
+                            "Go to higher ground or a designated tsunami evacuation building.",
+                            "Evacuate quickly and put your safety first."
+                        ],
+                        warning: true
+                    },
+                    {
+                        title: "③ After evacuating",
+                        items: [
+                            "Tsunamis can arrive more than once.",
+                            "Stay in a safe place until tsunami warnings and advisories are lifted.",
+                            "Do not return to the coast while warnings remain in effect."
+                        ]
+                    },
+                    {
+                        title: "④ When a tsunami advisory is issued",
+                        items: [
+                            "If you are in the sea, get out immediately.",
+                            "Move away from the shore and stop swimming or fishing."
+                        ]
+                    }
+                ],
+
+                source: "Sources",
+                sourceNote: "This page is based on official tsunami safety information from the Japan Meteorological Agency.",
+                link1: "JMA: Protecting yourself from tsunamis",
+                link2: "JMA: Tsunami warnings and advisories",
+                back: "Back to top page"
+            },
+
+            zh: {
+                label: "灾害时查看",
+                title: "海啸来临时",
+                section: "保护自己免受海啸伤害",
+                steps: [
+                    {
+                        title: "① 可能发生海啸时",
+                        items: [
+                            "在海边或河边感到强烈或持续较长时间的摇晃时，请立即避难。",
+                            "听到海啸警报时，即使没有感到摇晃也要避难。",
+                            "不要等到警报发布后才开始避难。"
+                        ],
+                        warning: true
+                    },
+                    {
+                        title: "② 避难时",
+                        items: [
+                            "远离海岸和河流。",
+                            "前往高地或指定的海啸避难建筑物。",
+                            "尽快避难，优先保护自己的生命安全。"
+                        ],
+                        warning: true
+                    },
+                    {
+                        title: "③ 避难后",
+                        items: [
+                            "海啸可能会多次袭来。",
+                            "在海啸警报和注意报解除之前，请留在安全的地方。",
+                            "不要自行判断安全后返回海岸。"
+                        ]
+                    },
+                    {
+                        title: "④ 发布海啸注意报时",
+                        items: [
+                            "如果在海里，请立即上岸。",
+                            "远离海岸，停止游泳或钓鱼。"
+                        ]
+                    }
+                ],
+
+                source: "参考资料",
+                sourceNote: "本页面参考日本气象厅发布的海啸防灾官方资料编制。",
+                link1: "日本气象厅：如何防范海啸",
+                link2: "日本气象厅：海啸警报和注意报",
+                back: "返回首页"
+            },
+
+            ne: {
+                label: "विपद्को समयमा हेर्ने",
+                title: "सुनामी आउँदा",
+                section: "सुनामीबाट आफूलाई जोगाउने",
+                steps: [
+                    {
+                        title: "① सुनामी आउने खतरा भएमा",
+                        items: [
+                            "समुद्र वा नदी नजिक ठूलो वा लामो समयसम्म भूकम्पको धक्का महसुस भए तुरुन्त सुरक्षित ठाउँमा जानुहोस्।",
+                            "सुनामीको चेतावनी आएमा भूकम्पको धक्का महसुस नभए पनि सुरक्षित ठाउँमा जानुहोस्।",
+                            "ठूलो वा लामो धक्का महसुस भए चेतावनी नपर्खनुहोस्।"
+                        ],
+                        warning: true
+                    },
+                    {
+                        title: "② सुरक्षित ठाउँमा जाँदा",
+                        items: [
+                            "समुद्रको किनार र नदीबाट टाढा जानुहोस्।",
+                            "अग्लो ठाउँ वा सुनामीबाट बच्न तोकिएको भवनमा जानुहोस्।",
+                            "आफ्नो सुरक्षा पहिलो प्राथमिकता राखेर छिटो जानुहोस्।"
+                        ],
+                        warning: true
+                    },
+                    {
+                        title: "③ सुरक्षित ठाउँमा पुगेपछि",
+                        items: [
+                            "सुनामी पटक-पटक आउन सक्छ।",
+                            "सुनामीको चेतावनी वा सावधानी सूचना हटेसम्म सुरक्षित ठाउँमै बस्नुहोस्।",
+                            "चेतावनी जारी रहँदा समुद्रको किनारमा नफर्कनुहोस्।"
+                        ]
+                    },
+                    {
+                        title: "④ सुनामी सावधानी सूचना आएमा",
+                        items: [
+                            "समुद्रमा हुनुहुन्छ भने तुरुन्त बाहिर निस्कनुहोस्।",
+                            "समुद्रको किनारबाट टाढा जानुहोस् र पौडी वा माछा मार्ने काम रोक्नुहोस्।"
+                        ]
+                    }
+                ],
+
+                source: "जानकारीका स्रोतहरू",
+                sourceNote: "यो पृष्ठ जापान मौसम विज्ञान निकायको सुनामी सुरक्षासम्बन्धी आधिकारिक जानकारीमा आधारित छ।",
+                link1: "जापान मौसम निकाय: सुनामीबाट बच्ने उपाय",
+                link2: "जापान मौसम निकाय: सुनामी चेतावनी",
+                back: "मुख्य पृष्ठमा फर्कने"
+            },
+
+            ko: {
+                label: "재해 시 확인하기",
+                title: "쓰나미 발생 시",
+                section: "쓰나미로부터 생명을 지키기",
+                steps: [
+                    {
+                        title: "① 쓰나미 위험이 있을 때",
+                        items: [
+                            "바다나 강 근처에서 강한 흔들림이나 오랫동안 계속되는 흔들림을 느끼면 즉시 대피하세요.",
+                            "쓰나미 경보가 발표되면 흔들림을 느끼지 못했더라도 대피하세요.",
+                            "강한 흔들림이나 긴 흔들림을 느꼈다면 경보를 기다리지 마세요."
+                        ],
+                        warning: true
+                    },
+                    {
+                        title: "② 대피할 때",
+                        items: [
+                            "해안과 강에서 멀리 떨어지세요.",
+                            "높은 지대나 지정된 쓰나미 대피 건물로 이동하세요.",
+                            "생명을 최우선으로 생각하고 신속하게 대피하세요."
+                        ],
+                        warning: true
+                    },
+                    {
+                        title: "③ 대피한 후",
+                        items: [
+                            "쓰나미는 여러 번 밀려올 수 있습니다.",
+                            "쓰나미 경보와 주의보가 해제될 때까지 안전한 장소에 머무르세요.",
+                            "경보가 계속되는 동안 해안으로 돌아가지 마세요."
+                        ]
+                    },
+                    {
+                        title: "④ 쓰나미 주의보가 발표되면",
+                        items: [
+                            "바다에 있다면 즉시 물 밖으로 나오세요.",
+                            "해안에서 멀리 떨어지고 수영이나 낚시를 중단하세요."
+                        ]
+                    }
+                ],
+
+                source: "참고 자료",
+                sourceNote: "이 페이지는 일본 기상청의 쓰나미 안전 관련 공식 자료를 참고하여 작성했습니다.",
+                link1: "일본 기상청: 쓰나미로부터 몸을 지키는 방법",
+                link2: "일본 기상청: 쓰나미 경보 및 주의보",
+                back: "첫 화면으로 돌아가기"
+            }
+        };
+
+        function applyTsunamiLanguage() {
+            const savedLang =
+                localStorage.getItem("selectedLanguage") || "ja";
+
+            const lang = translations[savedLang]
+                ? savedLang
+                : "ja";
+
+            const t = translations[lang];
+
+            document.documentElement.lang =
+                lang === "easy" ? "ja" : lang;
+
+            document.getElementById("page-label").textContent = t.label;
+            document.getElementById("page-title").textContent = t.title;
+            document.getElementById("section-title").textContent = t.section;
+
+            document.getElementById("source-title").textContent = t.source;
+            document.getElementById("source-note").textContent = t.sourceNote;
+            document.getElementById("source1").textContent = t.link1;
+            document.getElementById("source2").textContent = t.link2;
+
+            document.getElementById("back-button").textContent = t.back;
+
+            const container =
+                document.getElementById("tsunami-content");
+
+            container.replaceChildren();
+
+            t.steps.forEach(step => {
+                const card = document.createElement("div");
+                card.className = "tsunami-card";
+
+                if (step.warning) {
+                    card.classList.add("tsunami-warning");
+                }
+
+                const heading = document.createElement("h3");
+                heading.textContent = step.title;
+                card.appendChild(heading);
+
+                step.items.forEach(item => {
+                    const p = document.createElement("p");
+                    p.textContent = "・" + item;
+                    card.appendChild(p);
+                });
+
+                container.appendChild(card);
+            });
+        }
+
+        applyTsunamiLanguage();
+    </script>
+</body>
+</html>
+

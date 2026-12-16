@@ -1,0 +1,508 @@
+﻿
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在留カード・パスポート</title>
+    <link rel="stylesheet" href="style1.css">
+
+    <style>
+        .document-card {
+            background: #ffffff;
+            border: 2px solid #d6e3da;
+            border-radius: 14px;
+            padding: 17px;
+            margin-bottom: 14px;
+        }
+
+            .document-card h3 {
+                color: #116336;
+                font-size: 19px;
+                margin: 0 0 12px;
+                line-height: 1.5;
+            }
+
+            .document-card p {
+                font-size: 16px;
+                line-height: 1.8;
+                margin: 0 0 12px;
+            }
+
+                .document-card p:last-child {
+                    margin-bottom: 0;
+                }
+
+        .document-step {
+            margin: 14px 0;
+            padding: 12px;
+            background: #f0f7f2;
+            border-radius: 10px;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .document-button {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            padding: 15px 12px;
+            margin-top: 12px;
+            border-radius: 12px;
+            background: #116336;
+            color: #ffffff;
+            text-align: center;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .document-warning {
+            border-left: 5px solid #c83b3b;
+        }
+
+        .document-source {
+            display: block;
+            margin: 12px 0;
+            color: #116336;
+            font-size: 15px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+
+        <header class="header">
+            <p class="label" id="page-label">
+                生活で困ったとき
+            </p>
+
+            <h1 id="page-title">
+                在留カード・パスポート
+            </h1>
+        </header>
+
+        <section class="section">
+            <h2 id="section-title">
+                書類をなくしたとき
+            </h2>
+
+            <!-- 在留カード -->
+            <div class="document-card">
+                <h3 id="residence-title">
+                    在留カードをなくしたとき
+                </h3>
+
+                <div class="document-step" id="residence-step1">
+                    ① 警察に紛失・盗難の届出をする
+                </div>
+
+                <div class="document-step" id="residence-step2">
+                    ② 届出受理番号などを控える
+                </div>
+
+                <div class="document-step" id="residence-step3">
+                    ③ 14日以内に地方出入国在留管理官署で
+                    再交付を申請する
+                </div>
+
+                <p id="residence-note">
+                    申請には、申請書・写真・紛失を説明する資料・
+                    旅券などが必要です。
+                    詳しい必要書類は公式サイトで確認してください。
+                </p>
+
+                <p id="residence-fee">
+                    紛失・盗難・災害による再交付は無料です。
+                </p>
+
+                <a class="document-button"
+                   href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00010.html"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   id="residence-button">
+                    在留カードの再交付手続きを確認する
+                </a>
+            </div>
+
+            <!-- パスポート -->
+            <div class="document-card">
+                <h3 id="passport-title">
+                    パスポートをなくしたとき
+                </h3>
+
+                <div class="document-step" id="passport-step1">
+                    ① 警察に紛失・盗難の届出をする
+                </div>
+
+                <div class="document-step" id="passport-step2">
+                    ② 自分の国の大使館・領事館に連絡する
+                </div>
+
+                <div class="document-step" id="passport-step3">
+                    ③ 再発行や帰国に必要な書類を確認する
+                </div>
+
+                <p id="passport-note">
+                    パスポートの再発行手続きや必要書類は
+                    国籍によって異なります。
+                    自国の大使館・領事館の案内を確認してください。
+                </p>
+
+                <a class="document-button"
+                   href="https://www.mofa.go.jp/mofaj/link/emblist/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   id="passport-button">
+                    日本にある各国の大使館を探す
+                </a>
+            </div>
+
+            <!-- 両方なくした場合 -->
+            <div class="document-card document-warning">
+                <h3 id="both-title">
+                    両方なくした場合
+                </h3>
+
+                <p id="both-text">
+                    在留カードとパスポートを両方なくした場合は、
+                    警察への届出に加え、出入国在留管理官署と
+                    自国の大使館・領事館の両方に相談してください。
+                </p>
+
+                <p id="both-note">
+                    パスポートを提示できない場合でも、
+                    理由を説明する書類を提出して
+                    在留カードの再交付を申請できる場合があります。
+                </p>
+            </div>
+        </section>
+
+        <!-- 相談 -->
+        <section class="section">
+            <h2 id="consult-title">
+                相談先
+            </h2>
+
+            <div class="document-card">
+                <h3 id="center-title">
+                    外国人在留総合インフォメーションセンター
+                </h3>
+
+                <p id="center-description">
+                    在留カードや在留手続について
+                    多言語で相談できます。
+                </p>
+
+                <p id="center-hours">
+                    受付：平日8:30〜17:15
+                </p>
+
+                <p id="center-note">
+                    24時間の緊急窓口ではありません。
+                </p>
+
+                <a class="document-button"
+                   href="tel:0570013904"
+                   id="center-button">
+                    0570-013904に電話する
+                </a>
+            </div>
+        </section>
+
+        <!-- 参考資料 -->
+        <section class="section">
+            <h2 id="source-title">
+                参考資料
+            </h2>
+
+            <div class="document-card">
+                <a class="document-source"
+                   href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00010.html"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   id="source1">
+                    出入国在留管理庁：在留カード再交付
+                </a>
+
+                <a class="document-source"
+                   href="https://www.mofa.go.jp/mofaj/link/emblist/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   id="source2">
+                    外務省：駐日外国公館リスト
+                </a>
+            </div>
+        </section>
+
+        <a class="back-button"
+           href="index1.html"
+           id="back-button">
+            トップページにもどる
+        </a>
+
+    </main>
+
+    <script>
+  const translations = {
+    ja: {
+      label: "生活で困ったとき",
+      title: "在留カード・パスポート",
+      section: "書類をなくしたとき",
+      residenceTitle: "在留カードをなくしたとき",
+      residenceStep1: "① 警察に紛失・盗難の届出をする",
+      residenceStep2: "② 届出受理番号などを控える",
+      residenceStep3: "③ 紛失を知った日から14日以内に再交付を申請する",
+      residenceNote: "申請には、申請書・写真・紛失を説明する資料・旅券などが必要です。詳しい必要書類は公式サイトで確認してください。",
+      residenceFee: "紛失・盗難・災害による再交付は無料です。",
+      residenceButton: "在留カードの再交付手続きを確認する",
+      passportTitle: "パスポートをなくしたとき",
+      passportStep1: "① 警察に紛失・盗難の届出をする",
+      passportStep2: "② 自分の国の大使館・領事館に連絡する",
+      passportStep3: "③ 再発行や帰国に必要な書類を確認する",
+      passportNote: "再発行の手続きや必要書類は国籍によって異なります。自国の大使館・領事館の案内を確認してください。",
+      passportButton: "日本にある各国の大使館を探す",
+      bothTitle: "両方なくした場合",
+      bothText: "警察に届け出たうえで、出入国在留管理官署と自国の大使館・領事館の両方に相談してください。",
+      bothNote: "パスポートを提示できない場合は、その理由を説明する書類が必要になることがあります。",
+      consult: "相談先",
+      centerTitle: "外国人在留総合インフォメーションセンター",
+      centerDescription: "在留カードや在留手続について多言語で相談できます。",
+      centerHours: "受付：平日8:30〜17:15",
+      centerNote: "24時間の緊急窓口ではありません。",
+      centerButton: "0570-013904に電話する",
+      source: "参考資料",
+      source1: "出入国在留管理庁：在留カード再交付",
+      source2: "外務省：駐日外国公館リスト",
+      back: "トップページにもどる"
+    },
+
+    easy: {
+      label: "せいかつで こまったとき",
+      title: "ざいりゅうカード・パスポート",
+      section: "たいせつな ものを なくしたとき",
+      residenceTitle: "ざいりゅうカードを なくしたとき",
+      residenceStep1: "① けいさつに なくしたことを つたえます",
+      residenceStep2: "② とどけでの ばんごうを メモします",
+      residenceStep3: "③ なくしたと わかった日から 14日いないに あたらしい カードを もうしこみます",
+      residenceNote: "もうしこみの かみ、しゃしん、なくしたことを せつめいする かみ、パスポートなどが ひつようです。くわしくは くにの ページを みてください。",
+      residenceFee: "なくしたり さいがいで うしなったりしたときの さいこうふは むりょうです。",
+      residenceButton: "ざいりゅうカードの てつづきを みる",
+      passportTitle: "パスポートを なくしたとき",
+      passportStep1: "① けいさつに とどけます",
+      passportStep2: "② じぶんの くにの たいしかんに れんらくします",
+      passportStep3: "③ あたらしい パスポートの てつづきを ききます",
+      passportNote: "くにによって ひつような ものが ちがいます。たいしかんに きいてください。",
+      passportButton: "じぶんの くにの たいしかんを さがす",
+      bothTitle: "りょうほう なくしたとき",
+      bothText: "けいさつ、にゅうかん、じぶんの くにの たいしかんに そうだんしてください。",
+      bothNote: "パスポートを みせられないときは、その りゆうを かいた かみが ひつようなことが あります。",
+      consult: "そうだんする ところ",
+      centerTitle: "がいこくじんの ざいりゅう そうだん",
+      centerDescription: "ざいりゅうカードや てつづきを そうだんできます。",
+      centerHours: "げつようび〜きんようび 8:30〜17:15",
+      centerNote: "いつでも でんわできる わけでは ありません。",
+      centerButton: "0570-013904に でんわする",
+      source: "さんこう じょうほう",
+      source1: "にゅうかん：カードの てつづき",
+      source2: "がいむしょう：たいしかんの リスト",
+      back: "トップページにもどる"
+    },
+
+    en: {
+      label: "When you need help",
+      title: "Residence Card & Passport",
+      section: "If your documents are lost",
+      residenceTitle: "Lost residence card",
+      residenceStep1: "1. Report the loss or theft to the police.",
+      residenceStep2: "2. Keep the police report reference number.",
+      residenceStep3: "3. Apply for a replacement within 14 days of discovering the loss.",
+      residenceNote: "You generally need an application form, photo, evidence explaining the loss, and your passport. Check the official requirements.",
+      residenceFee: "Replacement due to loss, theft, or disaster is free.",
+      residenceButton: "View residence card replacement procedures",
+      passportTitle: "Lost passport",
+      passportStep1: "1. Report the loss or theft to the police.",
+      passportStep2: "2. Contact your country's embassy or consulate.",
+      passportStep3: "3. Ask about replacement or emergency travel documents.",
+      passportNote: "Procedures and required documents depend on your nationality. Follow your embassy's instructions.",
+      passportButton: "Find your embassy in Japan",
+      bothTitle: "If both are lost",
+      bothText: "Report the loss to the police, then contact both the Immigration Services Agency and your country's embassy or consulate.",
+      bothNote: "If you cannot present your passport, you may need to submit a written explanation.",
+      consult: "Consultation",
+      centerTitle: "Immigration Information Center",
+      centerDescription: "Multilingual assistance with residence cards and immigration procedures.",
+      centerHours: "Weekdays, 8:30 AM–5:15 PM",
+      centerNote: "Not a 24-hour emergency hotline.",
+      centerButton: "Call 0570-013904",
+      source: "Official sources",
+      source1: "Immigration Services Agency: Replacement card",
+      source2: "Ministry of Foreign Affairs: Embassies in Japan",
+      back: "Back to top page"
+    },
+
+    zh: {
+      label: "生活遇到困难时",
+      title: "在留卡和护照",
+      section: "证件丢失时",
+      residenceTitle: "在留卡丢失时",
+      residenceStep1: "① 向警方报告遗失或被盗",
+      residenceStep2: "② 记下报案受理编号",
+      residenceStep3: "③ 从发现丢失之日起14天内申请补发",
+      residenceNote: "通常需要申请表、照片、遗失情况说明材料及护照等。请确认官方要求。",
+      residenceFee: "因遗失、被盗或灾害而申请补发是免费的。",
+      residenceButton: "查看在留卡补发手续",
+      passportTitle: "护照丢失时",
+      passportStep1: "① 向警方报告遗失或被盗",
+      passportStep2: "② 联系本国大使馆或领事馆",
+      passportStep3: "③ 询问补发护照或紧急旅行证件的手续",
+      passportNote: "不同国籍的办理方式及所需材料不同，请按照本国使领馆的指示办理。",
+      passportButton: "查找驻日本大使馆",
+      bothTitle: "两种证件都丢失时",
+      bothText: "向警方报案，并分别咨询日本出入国在留管理机构及本国使领馆。",
+      bothNote: "无法出示护照时，可能需要提交书面理由说明。",
+      consult: "咨询窗口",
+      centerTitle: "外国人在留综合信息中心",
+      centerDescription: "可用多种语言咨询在留卡和在留手续。",
+      centerHours: "工作日 8:30–17:15",
+      centerNote: "并非24小时紧急热线。",
+      centerButton: "拨打0570-013904",
+      source: "官方参考资料",
+      source1: "出入国在留管理厅：在留卡补发",
+      source2: "日本外务省：驻日外国使馆名单",
+      back: "返回首页"
+    },
+
+    ne: {
+      label: "समस्या पर्दा",
+      title: "निवास कार्ड र राहदानी",
+      section: "कागजात हराएमा",
+      residenceTitle: "निवास कार्ड हराएमा",
+      residenceStep1: "१. हराएको वा चोरी भएको जानकारी प्रहरीलाई दिनुहोस्।",
+      residenceStep2: "२. प्रहरीमा दर्ता भएको नम्बर सुरक्षित राख्नुहोस्।",
+      residenceStep3: "३. हराएको थाहा पाएको मितिबाट १४ दिनभित्र नयाँ कार्डको आवेदन दिनुहोस्।",
+      residenceNote: "आवेदन फाराम, फोटो, हराएको प्रमाणसम्बन्धी कागजात र राहदानी आदि आवश्यक पर्न सक्छन्। आधिकारिक नियम जाँच्नुहोस्।",
+      residenceFee: "हराएको, चोरी भएको वा विपद्का कारण गुमेको कार्ड पुनः जारी गर्न शुल्क लाग्दैन।",
+      residenceButton: "निवास कार्ड पुनः जारी गर्ने प्रक्रिया",
+      passportTitle: "राहदानी हराएमा",
+      passportStep1: "१. प्रहरीलाई जानकारी दिनुहोस्।",
+      passportStep2: "२. आफ्नो देशको दूतावास वा वाणिज्य दूतावासमा सम्पर्क गर्नुहोस्।",
+      passportStep3: "३. नयाँ राहदानी वा यात्रा कागजातबारे सोध्नुहोस्।",
+      passportNote: "देशअनुसार प्रक्रिया र कागजात फरक हुन्छन्। आफ्नो दूतावासको निर्देशन पालना गर्नुहोस्।",
+      passportButton: "जापानमा रहेको आफ्नो दूतावास खोज्ने",
+      bothTitle: "दुवै कागजात हराएमा",
+      bothText: "प्रहरीमा रिपोर्ट गर्नुहोस् र जापानको अध्यागमन कार्यालय तथा आफ्नो देशको दूतावास दुवैसँग सम्पर्क गर्नुहोस्।",
+      bothNote: "राहदानी देखाउन नसके लिखित कारण पेस गर्नुपर्ने हुन सक्छ।",
+      consult: "परामर्श",
+      centerTitle: "विदेशी बासिन्दा सूचना केन्द्र",
+      centerDescription: "निवास कार्ड र अध्यागमन प्रक्रियाबारे विभिन्न भाषामा सल्लाह लिन सकिन्छ।",
+      centerHours: "सोमबारदेखि शुक्रबार 8:30–17:15",
+      centerNote: "यो २४ घण्टा खुल्ने आपतकालीन सेवा होइन।",
+      centerButton: "0570-013904 मा फोन गर्ने",
+      source: "आधिकारिक स्रोतहरू",
+      source1: "जापान अध्यागमन: कार्ड पुनः जारी",
+      source2: "जापान विदेश मन्त्रालय: दूतावासहरूको सूची",
+      back: "मुख्य पृष्ठमा फर्कने"
+    },
+
+    ko: {
+      label: "생활에서 어려울 때",
+      title: "재류카드·여권",
+      section: "서류를 분실했을 때",
+      residenceTitle: "재류카드를 분실했을 때",
+      residenceStep1: "① 경찰에 분실 또는 도난 신고를 합니다.",
+      residenceStep2: "② 신고 접수번호를 기록합니다.",
+      residenceStep3: "③ 분실 사실을 알게 된 날부터 14일 이내에 재발급을 신청합니다.",
+      residenceNote: "신청서, 사진, 분실 관련 자료, 여권 등이 필요합니다. 공식 안내에서 준비 서류를 확인하세요.",
+      residenceFee: "분실·도난·재해로 인한 재발급은 무료입니다.",
+      residenceButton: "재류카드 재발급 절차 확인",
+      passportTitle: "여권을 분실했을 때",
+      passportStep1: "① 경찰에 분실 또는 도난 신고를 합니다.",
+      passportStep2: "② 본국의 대사관 또는 영사관에 연락합니다.",
+      passportStep3: "③ 여권 재발급이나 긴급 여행서류 발급 절차를 확인합니다.",
+      passportNote: "국적에 따라 절차와 필요 서류가 다릅니다. 본국 대사관의 안내를 확인하세요.",
+      passportButton: "일본 내 각국 대사관 찾기",
+      bothTitle: "두 가지 모두 분실했을 때",
+      bothText: "경찰에 신고한 후 일본 출입국재류관리기관과 본국 대사관 또는 영사관 양쪽에 문의하세요.",
+      bothNote: "여권을 제시할 수 없는 경우 그 이유를 설명하는 서류가 필요할 수 있습니다.",
+      consult: "상담 창구",
+      centerTitle: "외국인재류종합인포메이션센터",
+      centerDescription: "재류카드와 체류 절차에 관해 여러 언어로 상담할 수 있습니다.",
+      centerHours: "평일 8:30~17:15",
+      centerNote: "24시간 긴급 상담 전화는 아닙니다.",
+      centerButton: "0570-013904에 전화하기",
+      source: "공식 참고 자료",
+      source1: "출입국재류관리청: 재류카드 재발급",
+      source2: "일본 외무성: 주일 외국공관 목록",
+      back: "첫 화면으로 돌아가기"
+    }
+  };
+
+  // トップページで選択した言語を読み込む
+  const savedLanguage =
+    localStorage.getItem("selectedLanguage") || "ja";
+
+  const lang = translations[savedLanguage]
+    ? savedLanguage
+    : "ja";
+
+  const t = translations[lang];
+
+  document.documentElement.lang =
+    lang === "easy" ? "ja" : lang;
+
+  // HTMLと翻訳キーを対応させる
+  const fields = {
+    "page-label": "label",
+    "page-title": "title",
+    "section-title": "section",
+
+    "residence-title": "residenceTitle",
+    "residence-step1": "residenceStep1",
+    "residence-step2": "residenceStep2",
+    "residence-step3": "residenceStep3",
+    "residence-note": "residenceNote",
+    "residence-fee": "residenceFee",
+    "residence-button": "residenceButton",
+
+    "passport-title": "passportTitle",
+    "passport-step1": "passportStep1",
+    "passport-step2": "passportStep2",
+    "passport-step3": "passportStep3",
+    "passport-note": "passportNote",
+    "passport-button": "passportButton",
+
+    "both-title": "bothTitle",
+    "both-text": "bothText",
+    "both-note": "bothNote",
+
+    "consult-title": "consult",
+    "center-title": "centerTitle",
+    "center-description": "centerDescription",
+    "center-hours": "centerHours",
+    "center-note": "centerNote",
+    "center-button": "centerButton",
+
+    "source-title": "source",
+    "source1": "source1",
+    "source2": "source2",
+
+    "back-button": "back"
+  };
+
+  // 全項目を選択言語で表示
+  for (const [id, key] of Object.entries(fields)) {
+    const element = document.getElementById(id);
+
+    if (element && typeof t[key] === "string") {
+      element.textContent = t[key];
+    }
+  }
+    </script>
+
+</body>
+</html>

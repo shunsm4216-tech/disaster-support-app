@@ -1,0 +1,664 @@
+﻿
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>緊急連絡先</title>
+    <link rel="stylesheet" href="style1.css">
+
+    <style>
+        .contact1-card {
+            background: #ffffff;
+            border: 2px solid #d6e3da;
+            border-radius: 14px;
+            padding: 17px;
+            margin-bottom: 14px;
+        }
+
+            .contact1-card h3 {
+                color: #116336;
+                font-size: 19px;
+                margin: 0 0 10px;
+                line-height: 1.5;
+            }
+
+            .contact1-card p {
+                margin: 8px 0;
+                font-size: 16px;
+                line-height: 1.7;
+            }
+
+        .contact1-button {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 12px;
+            background: #116336;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .contact1-input {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            margin: 10px 0;
+            border: 2px solid #d6e3da;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .contact1-label {
+            display: block;
+            font-weight: bold;
+            margin-top: 14px;
+        }
+
+        .contact1-note {
+            font-size: 14px !important;
+            color: #555;
+        }
+
+        .contact1-source {
+            display: block;
+            margin-top: 10px;
+            overflow-wrap: anywhere;
+            color: #116336;
+        }
+
+        .contact1-secondary {
+            background: #ffffff;
+            border: 2px solid #116336;
+            color: #116336;
+        }
+
+        #save-status {
+            font-size: 15px;
+            font-weight: bold;
+            color: #116336;
+        }
+
+        /* 参考資料を他ページと統一 */
+        .check-reference {
+            background: #fff;
+            border: 1px solid #d5e4d9;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+            .check-reference p {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .check-reference ul {
+                padding-left: 22px;
+            }
+
+            .check-reference li {
+                margin-bottom: 12px;
+                line-height: 1.6;
+            }
+
+            .check-reference a {
+                color: #116336;
+                overflow-wrap: anywhere;
+            }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+
+        <header class="header">
+            <p class="label" id="page-label">
+                災害前に確認する
+            </p>
+            <h1 id="page-title">緊急連絡先</h1>
+        </header>
+
+        <section class="section">
+            <h2 id="section-title">連絡先を確認する</h2>
+
+            <!-- SOSへのリンク -->
+            <div class="contact1-card">
+                <h3 id="sos-title">緊急時の電話</h3>
+
+                <p id="sos-description">
+                    火事・救急は119番、警察は110番です。
+                </p>
+
+                <a href="sos1.html"
+                   class="contact1-button"
+                   id="sos-button">
+                    SOSページを開く
+                </a>
+            </div>
+
+            <!-- 外国人向け相談窓口 -->
+            <div class="contact1-card">
+                <h3 id="immigration-title">
+                    外国人在留総合インフォメーションセンター
+                </h3>
+
+                <p id="immigration-description">
+                    在留資格や在留手続について
+                    多言語で相談できます。
+                </p>
+
+                <p id="immigration-hours">
+                    受付：平日8:30〜17:15
+                </p>
+
+                <p class="contact1-note" id="immigration-note">
+                    24時間の緊急窓口ではありません。
+                </p>
+
+                <a href="tel:0570013904"
+                   class="contact1-button"
+                   id="immigration-button">
+                    0570-013904に電話する
+                </a>
+            </div>
+        </section>
+
+        <!-- 利用者自身の連絡先 -->
+        <section class="section">
+            <h2 id="my-title">
+                自分の連絡先を登録する
+            </h2>
+
+            <div class="contact1-card">
+                <p id="my-description">
+                    大学や家族などの電話番号を登録できます。
+                </p>
+
+                <label class="contact1-label"
+                       for="name-input"
+                       id="name-label">
+                    連絡先の名前
+                </label>
+
+                <input class="contact1-input"
+                       type="text"
+                       id="name-input"
+                       maxlength="60"
+                       placeholder="例：大学、家族">
+
+                <label class="contact1-label"
+                       for="phone-input"
+                       id="phone-label">
+                    電話番号
+                </label>
+
+                <input class="contact1-input"
+                       type="tel"
+                       id="phone-input"
+                       inputmode="tel"
+                       maxlength="25"
+                       placeholder="例：09012345678">
+
+                <button type="button"
+                        class="contact1-button"
+                        id="save-button">
+                    保存する
+                </button>
+
+                <p class="contact1-note" id="storage-note">
+                    入力内容はこのブラウザ内に保存されます。
+                    共有端末では登録しないでください。
+                </p>
+
+                <p id="save-status" role="status"></p>
+            </div>
+
+            <div id="saved-contacts"></div>
+        </section>
+
+        <!-- 参考資料：他ページと同じ形式 -->
+        <section class="section">
+            <h2 id="source-title">参考資料</h2>
+
+            <div class="check-reference">
+                <p id="source-note">
+                    このページの外国人向け相談窓口の情報は、
+                    出入国在留管理庁の公式資料を参考にしています。
+                </p>
+
+                <ul>
+                    <li>
+                        <a href="https://www.moj.go.jp/isa/consultation/center/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source1">
+                            出入国在留管理庁：外国人相談窓口
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <a href="index1.html"
+           class="back-button"
+           id="back-button">
+            トップページにもどる
+        </a>
+
+    </main>
+
+    <script>
+        const contactTranslations = {
+            ja: {
+                label: "災害前に確認する",
+                title: "緊急連絡先",
+                section: "連絡先を確認する",
+                sosTitle: "緊急時の電話",
+                sosDescription: "火事・救急は119番、警察は110番です。",
+                sosButton: "SOSページを開く",
+
+                immigrationTitle: "外国人在留総合インフォメーションセンター",
+                immigrationDescription: "在留資格や在留手続について多言語で相談できます。",
+                immigrationHours: "受付：平日8:30〜17:15",
+                immigrationNote: "24時間の緊急窓口ではありません。",
+                immigrationButton: "0570-013904に電話する",
+
+                myTitle: "自分の連絡先を登録する",
+                myDescription: "大学や家族などの電話番号を登録できます。",
+                nameLabel: "連絡先の名前",
+                phoneLabel: "電話番号",
+                namePlaceholder: "例：大学、家族",
+                phonePlaceholder: "例：09012345678",
+                save: "保存する",
+                storage: "入力内容はこのブラウザ内に保存されます。共有端末では登録しないでください。",
+                saved: "保存しました。",
+                invalid: "名前と正しい電話番号を入力してください。",
+                error: "保存できませんでした。",
+                limit: "登録できる連絡先は20件までです。",
+                call: "電話する",
+                delete: "削除する",
+                none: "登録した連絡先はありません。",
+                confirmDelete: "この連絡先を削除しますか？",
+
+                source: "参考資料",
+                sourceNote: "このページの外国人向け相談窓口の情報は、出入国在留管理庁の公式資料を参考にしています。",
+                source1: "出入国在留管理庁：外国人相談窓口",
+
+                back: "トップページにもどる"
+            },
+
+            easy: {
+                label: "さいがいのまえに みる",
+                title: "きんきゅう れんらくさき",
+                section: "でんわする ところ",
+                sosTitle: "きんきゅうの でんわ",
+                sosDescription: "かじや きゅうきゅうは119、けいさつは110です。",
+                sosButton: "SOSの ページを ひらく",
+
+                immigrationTitle: "がいこくじんの ざいりゅう そうだん",
+                immigrationDescription: "にほんに すむための てつづきを そうだんできます。",
+                immigrationHours: "げつようび〜きんようび 8:30〜17:15",
+                immigrationNote: "いつでも でんわできる わけでは ありません。",
+                immigrationButton: "0570-013904に でんわする",
+
+                myTitle: "じぶんの れんらくさきを とうろく",
+                myDescription: "だいがくや かぞくの でんわばんごうを いれられます。",
+                nameLabel: "なまえ",
+                phoneLabel: "でんわばんごう",
+                namePlaceholder: "れい：だいがく、かぞく",
+                phonePlaceholder: "れい：09012345678",
+                save: "ほぞんする",
+                storage: "この スマホの ブラウザに ほぞんします。みんなで つかう スマホには いれないでください。",
+                saved: "ほぞんしました。",
+                invalid: "なまえと でんわばんごうを かいてください。",
+                error: "ほぞんできませんでした。",
+                limit: "20けんまで とうろくできます。",
+                call: "でんわする",
+                delete: "けす",
+                none: "まだ とうろくしていません。",
+                confirmDelete: "この れんらくさきを けしますか？",
+
+                source: "じょうほうの もと",
+                sourceNote: "この ページの がいこくじんの そうだんについては、にゅうかんの こうしきの じょうほうを さんこうに しています。",
+                source1: "にゅうかん：がいこくじんの そうだん",
+
+                back: "トップページにもどる"
+            },
+
+            en: {
+                label: "Before a disaster",
+                title: "Emergency Contacts",
+                section: "Important contacts",
+                sosTitle: "Emergency calls",
+                sosDescription: "Call 119 for fire or ambulance services, and 110 for police.",
+                sosButton: "Open SOS page",
+
+                immigrationTitle: "Immigration Information Center",
+                immigrationDescription: "Multilingual help with residence status and immigration procedures.",
+                immigrationHours: "Weekdays, 8:30 AM–5:15 PM",
+                immigrationNote: "This is not a 24-hour emergency hotline.",
+                immigrationButton: "Call 0570-013904",
+
+                myTitle: "Save your contacts",
+                myDescription: "Save phone numbers for your university or family.",
+                nameLabel: "Contact name",
+                phoneLabel: "Phone number",
+                namePlaceholder: "e.g. University, Family",
+                phonePlaceholder: "e.g. 09012345678",
+                save: "Save contact",
+                storage: "Saved only in this browser. Avoid saving contacts on shared devices.",
+                saved: "Contact saved.",
+                invalid: "Enter a name and valid phone number.",
+                error: "Could not save the contact.",
+                limit: "You can save up to 20 contacts.",
+                call: "Call",
+                delete: "Delete",
+                none: "No saved contacts.",
+                confirmDelete: "Delete this contact?",
+
+                source: "Sources",
+                sourceNote: "Information about the immigration consultation service on this page is based on official information from the Immigration Services Agency of Japan.",
+                source1: "Immigration Services Agency: Consultation",
+
+                back: "Back to top page"
+            },
+
+            zh: {
+                label: "灾害前确认",
+                title: "紧急联系方式",
+                section: "重要联系方式",
+                sosTitle: "紧急电话",
+                sosDescription: "火灾或需要救护车时拨打119，报警请拨打110。",
+                sosButton: "打开SOS页面",
+
+                immigrationTitle: "外国人在留综合信息中心",
+                immigrationDescription: "可以使用多种语言咨询在留资格和在留手续。",
+                immigrationHours: "工作日 8:30–17:15",
+                immigrationNote: "不是24小时紧急热线。",
+                immigrationButton: "拨打0570-013904",
+
+                myTitle: "保存自己的联系方式",
+                myDescription: "可以保存大学或家人的电话号码。",
+                nameLabel: "联系人名称",
+                phoneLabel: "电话号码",
+                namePlaceholder: "例如：大学、家人",
+                phonePlaceholder: "例如：09012345678",
+                save: "保存",
+                storage: "只保存在此浏览器中。请勿在公共设备上保存私人联系方式。",
+                saved: "已保存。",
+                invalid: "请输入名称和正确的电话号码。",
+                error: "保存失败。",
+                limit: "最多可以保存20个联系人。",
+                call: "拨打电话",
+                delete: "删除",
+                none: "尚未保存联系人。",
+                confirmDelete: "确定删除此联系人吗？",
+
+                source: "参考资料",
+                sourceNote: "本页面有关外国人咨询窗口的信息参考了日本出入国在留管理厅的官方资料。",
+                source1: "出入国在留管理厅：咨询窗口",
+
+                back: "返回首页"
+            },
+
+            ne: {
+                label: "विपद् अघि हेर्ने",
+                title: "आपतकालीन सम्पर्क",
+                section: "महत्त्वपूर्ण सम्पर्कहरू",
+                sosTitle: "आपतकालीन फोन",
+                sosDescription: "आगो वा एम्बुलेन्सका लागि 119 र प्रहरीका लागि 110 मा फोन गर्नुहोस्।",
+                sosButton: "SOS पृष्ठ खोल्ने",
+
+                immigrationTitle: "विदेशी बासिन्दा सूचना केन्द्र",
+                immigrationDescription: "बसोबास अनुमति र अध्यागमन प्रक्रियाबारे विभिन्न भाषामा सल्लाह लिन सकिन्छ।",
+                immigrationHours: "सोमबारदेखि शुक्रबार 8:30–17:15",
+                immigrationNote: "यो 24 घण्टा खुला रहने आपतकालीन सेवा होइन।",
+                immigrationButton: "0570-013904 मा फोन गर्ने",
+
+                myTitle: "आफ्नो सम्पर्क सुरक्षित राख्ने",
+                myDescription: "विश्वविद्यालय वा परिवारको फोन नम्बर राख्न सकिन्छ।",
+                nameLabel: "सम्पर्कको नाम",
+                phoneLabel: "फोन नम्बर",
+                namePlaceholder: "उदाहरण: विश्वविद्यालय, परिवार",
+                phonePlaceholder: "उदाहरण: 09012345678",
+                save: "सुरक्षित गर्ने",
+                storage: "यो ब्राउजरमा मात्र सुरक्षित हुन्छ। साझा उपकरणमा निजी नम्बर नराख्नुहोस्।",
+                saved: "सम्पर्क सुरक्षित भयो।",
+                invalid: "नाम र सही फोन नम्बर लेख्नुहोस्।",
+                error: "सम्पर्क सुरक्षित गर्न सकिएन।",
+                limit: "बढीमा 20 सम्पर्क राख्न सकिन्छ।",
+                call: "फोन गर्ने",
+                delete: "हटाउने",
+                none: "सम्पर्क राखिएको छैन।",
+                confirmDelete: "यो सम्पर्क हटाउने?",
+
+                source: "जानकारीका स्रोतहरू",
+                sourceNote: "यस पृष्ठमा रहेको विदेशी नागरिकहरूको परामर्श सेवासम्बन्धी जानकारी जापानको अध्यागमन सेवा निकायको आधिकारिक स्रोतमा आधारित छ।",
+                source1: "अध्यागमन सेवा निकाय: परामर्श",
+
+                back: "मुख्य पृष्ठमा फर्कने"
+            },
+
+            ko: {
+                label: "재해 전에 확인하기",
+                title: "긴급 연락처",
+                section: "중요 연락처",
+                sosTitle: "긴급 전화",
+                sosDescription: "화재나 구급차는 119, 경찰은 110으로 전화하세요.",
+                sosButton: "SOS 페이지 열기",
+
+                immigrationTitle: "외국인재류종합인포메이션센터",
+                immigrationDescription: "체류 자격 및 출입국 절차를 여러 언어로 상담할 수 있습니다.",
+                immigrationHours: "평일 8:30~17:15",
+                immigrationNote: "24시간 긴급 상담 전화는 아닙니다.",
+                immigrationButton: "0570-013904에 전화하기",
+
+                myTitle: "내 연락처 등록",
+                myDescription: "대학교나 가족의 전화번호를 저장할 수 있습니다.",
+                nameLabel: "연락처 이름",
+                phoneLabel: "전화번호",
+                namePlaceholder: "예: 대학교, 가족",
+                phonePlaceholder: "예: 09012345678",
+                save: "저장하기",
+                storage: "이 브라우저에만 저장됩니다. 공용 기기에는 개인 연락처를 저장하지 마세요.",
+                saved: "저장했습니다.",
+                invalid: "이름과 올바른 전화번호를 입력하세요.",
+                error: "저장하지 못했습니다.",
+                limit: "연락처는 최대 20개까지 저장할 수 있습니다.",
+                call: "전화하기",
+                delete: "삭제하기",
+                none: "저장된 연락처가 없습니다.",
+                confirmDelete: "이 연락처를 삭제하시겠습니까?",
+
+                source: "참고 자료",
+                sourceNote: "이 페이지의 외국인 상담 창구에 관한 정보는 일본 출입국재류관리청의 공식 자료를 참고했습니다.",
+                source1: "출입국재류관리청: 상담 창구",
+
+                back: "첫 화면으로 돌아가기"
+            }
+        };
+
+        const selectedLanguage =
+            localStorage.getItem("selectedLanguage") || "ja";
+
+        const lang = contactTranslations[selectedLanguage]
+            ? selectedLanguage
+            : "ja";
+
+        const t = contactTranslations[lang];
+
+        document.documentElement.lang =
+            lang === "easy" ? "ja" : lang;
+
+        const fields = {
+            "page-label": "label",
+            "page-title": "title",
+            "section-title": "section",
+            "sos-title": "sosTitle",
+            "sos-description": "sosDescription",
+            "sos-button": "sosButton",
+            "immigration-title": "immigrationTitle",
+            "immigration-description": "immigrationDescription",
+            "immigration-hours": "immigrationHours",
+            "immigration-note": "immigrationNote",
+            "immigration-button": "immigrationButton",
+            "my-title": "myTitle",
+            "my-description": "myDescription",
+            "name-label": "nameLabel",
+            "phone-label": "phoneLabel",
+            "save-button": "save",
+            "storage-note": "storage",
+            "source-title": "source",
+            "source-note": "sourceNote",
+            "source1": "source1",
+            "back-button": "back"
+        };
+
+        for (const [id, key] of Object.entries(fields)) {
+            const element = document.getElementById(id);
+            if (element && typeof t[key] === "string") {
+                element.textContent = t[key];
+            }
+        }
+
+        document.getElementById("name-input").placeholder =
+            t.namePlaceholder;
+
+        document.getElementById("phone-input").placeholder =
+            t.phonePlaceholder;
+
+        const STORAGE_KEY = "emergencyContacts1";
+
+        function loadContacts() {
+            try {
+                const data = JSON.parse(
+                    localStorage.getItem(STORAGE_KEY) || "[]"
+                );
+                return Array.isArray(data) ? data : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function renderContacts() {
+            const container =
+                document.getElementById("saved-contacts");
+
+            container.replaceChildren();
+
+            const contacts = loadContacts();
+
+            if (contacts.length === 0) {
+                const p = document.createElement("p");
+                p.textContent = t.none;
+                container.appendChild(p);
+                return;
+            }
+
+            contacts.forEach((contact, index) => {
+                const card = document.createElement("div");
+                card.className = "contact1-card";
+
+                const title = document.createElement("h3");
+                title.textContent = contact.name;
+
+                const phone = document.createElement("p");
+                phone.textContent = contact.phone;
+
+                const callButton = document.createElement("a");
+                callButton.className = "contact1-button";
+                callButton.textContent = t.call;
+                callButton.href = "tel:" + contact.phone;
+
+                const deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.className =
+                    "contact1-button contact1-secondary";
+                deleteButton.textContent = t.delete;
+
+                deleteButton.addEventListener("click", () => {
+                    if (!confirm(t.confirmDelete)) return;
+
+                    const latest = loadContacts();
+                    latest.splice(index, 1);
+
+                    try {
+                        localStorage.setItem(
+                            STORAGE_KEY,
+                            JSON.stringify(latest)
+                        );
+                        renderContacts();
+                    } catch {
+                        document.getElementById("save-status").textContent =
+                            t.error;
+                    }
+                });
+
+                card.append(
+                    title,
+                    phone,
+                    callButton,
+                    deleteButton
+                );
+
+                container.appendChild(card);
+            });
+        }
+
+        document.getElementById("save-button")
+            .addEventListener("click", () => {
+                const name =
+                    document.getElementById("name-input").value.trim();
+
+                const phone =
+                    document.getElementById("phone-input").value
+                        .trim()
+                        .replace(/[\s()-]/g, "");
+
+                const status =
+                    document.getElementById("save-status");
+
+                if (!name || !/^\+?\d{2,15}$/.test(phone)) {
+                    status.textContent = t.invalid;
+                    return;
+                }
+
+                const contacts = loadContacts();
+
+                if (contacts.length >= 20) {
+                    status.textContent = t.limit;
+                    return;
+                }
+
+                contacts.push({ name, phone });
+
+                try {
+                    localStorage.setItem(
+                        STORAGE_KEY,
+                        JSON.stringify(contacts)
+                    );
+
+                    document.getElementById("name-input").value = "";
+                    document.getElementById("phone-input").value = "";
+
+                    status.textContent = t.saved;
+                    renderContacts();
+                } catch {
+                    status.textContent = t.error;
+                }
+            });
+
+        renderContacts();
+    </script>
+</body>
+</html>

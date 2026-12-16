@@ -1,0 +1,347 @@
+﻿
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SOS・緊急連絡</title>
+    <link rel="stylesheet" href="style1.css" />
+
+    <style>
+        /* 参考資料：全ページ共通デザイン */
+        .check-reference {
+            background: #fff;
+            border: 1px solid #d5e4d9;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+            .check-reference p {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .check-reference ul {
+                padding-left: 22px;
+            }
+
+            .check-reference li {
+                margin-bottom: 12px;
+                line-height: 1.6;
+            }
+
+            .check-reference a {
+                color: #116336;
+                overflow-wrap: anywhere;
+            }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+        <header class="header sos-header">
+            <p class="label" id="sos-label">緊急時に確認する</p>
+            <h1 id="sos-title">SOS・緊急連絡</h1>
+        </header>
+
+        <section class="section">
+            <h2 id="call-title">すぐに電話する</h2>
+
+            <div class="contact-list">
+                <a class="contact-card emergency-call call-link" href="tel:119">
+                    <p class="contact-title" id="fire-title">救急・消防</p>
+                    <p class="phone-number">119</p>
+                    <p class="contact-note" id="fire-note">
+                        けが・火事・救急車が必要なとき
+                    </p>
+                </a>
+
+                <a class="contact-card police-call call-link" href="tel:110">
+                    <p class="contact-title" id="police-title">警察</p>
+                    <p class="phone-number">110</p>
+                    <p class="contact-note" id="police-note">
+                        事件・事故・危険なとき
+                    </p>
+                </a>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 id="message-title">災害用伝言ダイヤル</h2>
+
+            <div class="info-box">
+                <p><strong>171</strong></p>
+
+                <p id="message-text1">
+                    災害のときに、家族や友人へ安否を伝えるためのサービスです。
+                </p>
+
+                <p id="message-text2">
+                    使い方は、災害時に電話や公式サイトで確認します。
+                </p>
+            </div>
+        </section>
+
+        <!-- 参考資料：持ち物チェックと同じ形式 -->
+        <section class="section">
+            <h2 id="source-title">参考資料</h2>
+
+            <div class="check-reference">
+                <p id="source-note">
+                    このページは消防庁・警察庁・NTT東日本の
+                    公式資料を参考に作成しています。
+                </p>
+
+                <ul>
+                    <li>
+                        <a href="https://www.fdma.go.jp/mission/enrichment/kyukyumusen_kinkyutuhou/119.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source-fire">
+                            総務省消防庁：119番緊急通報
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.npa.go.jp/goiken_notes.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source-police">
+                            警察庁：110番通報
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.ntt-east.co.jp/release/detail/disaster_171.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source-message">
+                            NTT東日本：災害用伝言ダイヤル171
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <a class="back-button"
+           href="index1.html"
+           id="back-button">
+            トップページにもどる
+        </a>
+    </main>
+
+    <script>
+        const sosTranslations = {
+
+            ja: {
+                label: "緊急時に確認する",
+                title: "SOS・緊急連絡",
+
+                callTitle: "すぐに電話する",
+                fireTitle: "救急・消防",
+                fireNote: "けが・火事・救急車が必要なとき",
+                policeTitle: "警察",
+                policeNote: "事件・事故・危険なとき",
+
+                messageTitle: "災害用伝言ダイヤル",
+                messageText1: "災害のときに、家族や友人へ安否を伝えるためのサービスです。",
+                messageText2: "使い方は、災害時に電話や公式サイトで確認します。",
+
+                sourceTitle: "参考資料",
+                sourceNote: "このページは消防庁・警察庁・NTT東日本の公式資料を参考に作成しています。",
+                sourceFire: "総務省消防庁：119番緊急通報",
+                sourcePolice: "警察庁：110番通報",
+                sourceMessage: "NTT東日本：災害用伝言ダイヤル171",
+
+                back: "トップページにもどる"
+            },
+
+            easy: {
+                label: "きんきゅうのとき",
+                title: "SOS・きんきゅうれんらく",
+
+                callTitle: "すぐに でんわする",
+                fireTitle: "きゅうきゅう・しょうぼう",
+                fireNote: "けが・かじ・きゅうきゅうしゃが ひつようなとき",
+                policeTitle: "けいさつ",
+                policeNote: "じけん・じこ・あぶないとき",
+
+                messageTitle: "さいがいよう でんごんダイヤル",
+                messageText1: "さいがいのとき、かぞくや ともだちに ぶじを つたえる サービスです。",
+                messageText2: "つかいかたは、さいがいのときに でんわや こうしきサイトで かくにんします。",
+
+                sourceTitle: "じょうほうの もと",
+                sourceNote: "この ページは しょうぼうちょう・けいさつちょう・NTTひがしにほんの じょうほうを さんこうに しています。",
+                sourceFire: "しょうぼうちょう：119ばんの でんわ",
+                sourcePolice: "けいさつちょう：110ばんの でんわ",
+                sourceMessage: "NTTひがしにほん：171の つかいかた",
+
+                back: "トップページにもどる"
+            },
+
+            en: {
+                label: "Emergency",
+                title: "SOS / Emergency Contact",
+
+                callTitle: "Call now",
+                fireTitle: "Ambulance / Fire",
+                fireNote: "For injury, fire, or ambulance",
+                policeTitle: "Police",
+                policeNote: "For crime, accident, or danger",
+
+                messageTitle: "Disaster Message Dial",
+                messageText1: "This service lets you tell family or friends that you are safe during a disaster.",
+                messageText2: "Please check how to use it by phone or on the official website during a disaster.",
+
+                sourceTitle: "Sources",
+                sourceNote: "This page is based on official information from the Fire and Disaster Management Agency, National Police Agency, and NTT East.",
+                sourceFire: "Fire and Disaster Management Agency: 119 Emergency Calls",
+                sourcePolice: "National Police Agency: 110 Emergency Calls",
+                sourceMessage: "NTT East: Disaster Emergency Message Dial 171",
+
+                back: "Back to top page"
+            },
+
+            zh: {
+                label: "紧急联系",
+                title: "SOS・紧急联系",
+
+                callTitle: "立即拨打电话",
+
+                fireTitle: "119：消防・救护车",
+                fireNote: "发生火灾、受伤或急病时拨打119。",
+
+                policeTitle: "110：警察",
+                policeNote: "发生事件、事故或危险时拨打110。",
+
+                messageTitle: "171：灾害留言电话",
+                messageText1: "灾害发生时，可以使用此服务向家人或朋友报告自己的安全情况。",
+                messageText2: "灾害发生时，请通过电话或官方网站确认使用方法。",
+
+                sourceTitle: "参考资料",
+                sourceNote: "本页面参考日本消防厅、警察厅及NTT东日本的官方资料。",
+                sourceFire: "日本消防厅：119紧急电话",
+                sourcePolice: "日本警察厅：110紧急报警",
+                sourceMessage: "NTT东日本：灾害留言电话171",
+
+                back: "返回首页"
+            },
+
+            ne: {
+                label: "आपतकालीन सम्पर्क",
+                title: "SOS・आपतकालीन सम्पर्क",
+
+                callTitle: "तुरुन्त फोन गर्नुहोस्",
+
+                fireTitle: "119：दमकल・एम्बुलेन्स",
+                fireNote: "आगो लाग्दा, चोट लाग्दा वा अचानक बिरामी हुँदा 119 मा फोन गर्नुहोस्।",
+
+                policeTitle: "110：प्रहरी",
+                policeNote: "घटना, दुर्घटना वा खतरा हुँदा 110 मा फोन गर्नुहोस्।",
+
+                messageTitle: "171：विपद् सन्देश सेवा",
+                messageText1: "विपद्को समयमा परिवार वा साथीहरूलाई आफू सुरक्षित भएको जानकारी दिन यो सेवा प्रयोग गर्न सकिन्छ।",
+                messageText2: "विपद्को समयमा यो सेवा कसरी प्रयोग गर्ने भन्ने जानकारी फोन वा आधिकारिक वेबसाइटबाट जाँच्नुहोस्।",
+
+                sourceTitle: "जानकारीका स्रोतहरू",
+                sourceNote: "यो पृष्ठ जापानको अग्नि तथा विपद् व्यवस्थापन निकाय, राष्ट्रिय प्रहरी निकाय र NTT पूर्वी जापानका आधिकारिक जानकारीमा आधारित छ।",
+                sourceFire: "जापान अग्नि तथा विपद् व्यवस्थापन निकाय: 119 आपतकालीन फोन",
+                sourcePolice: "जापान राष्ट्रिय प्रहरी निकाय: 110 आपतकालीन फोन",
+                sourceMessage: "NTT पूर्वी जापान: विपद् सन्देश सेवा 171",
+
+                back: "मुख्य पृष्ठमा फर्कने"
+            },
+
+            ko: {
+                label: "긴급 연락",
+                title: "SOS・긴급 연락",
+
+                callTitle: "즉시 전화하기",
+
+                fireTitle: "119：소방・구급차",
+                fireNote: "화재가 발생하거나 다쳤거나 갑자기 아플 때 119에 전화합니다.",
+
+                policeTitle: "110：경찰",
+                policeNote: "사건, 사고 또는 위험한 상황일 때 110에 전화합니다.",
+
+                messageTitle: "171：재해용 전언 다이얼",
+                messageText1: "재해 발생 시 가족이나 친구에게 자신의 안전 여부를 알릴 수 있는 서비스입니다.",
+                messageText2: "재해 발생 시 전화나 공식 웹사이트에서 이용 방법을 확인하세요.",
+
+                sourceTitle: "참고 자료",
+                sourceNote: "이 페이지는 일본 소방청, 경찰청 및 NTT 동일본의 공식 자료를 참고하여 작성했습니다.",
+                sourceFire: "일본 소방청: 119 긴급 신고",
+                sourcePolice: "일본 경찰청: 110 긴급 신고",
+                sourceMessage: "NTT 동일본: 재해용 전언 다이얼 171",
+
+                back: "첫 화면으로 돌아가기"
+            }
+        };
+
+        function applySosLanguage() {
+            const selectedLanguage =
+                localStorage.getItem("selectedLanguage") || "ja";
+
+            const lang = sosTranslations[selectedLanguage]
+                ? selectedLanguage
+                : "ja";
+
+            const t = sosTranslations[lang];
+
+            document.documentElement.lang =
+                lang === "easy" ? "ja" : lang;
+
+            document.getElementById("sos-label").textContent =
+                t.label;
+
+            document.getElementById("sos-title").textContent =
+                t.title;
+
+            document.getElementById("call-title").textContent =
+                t.callTitle;
+
+            document.getElementById("fire-title").textContent =
+                t.fireTitle;
+
+            document.getElementById("fire-note").textContent =
+                t.fireNote;
+
+            document.getElementById("police-title").textContent =
+                t.policeTitle;
+
+            document.getElementById("police-note").textContent =
+                t.policeNote;
+
+            document.getElementById("message-title").textContent =
+                t.messageTitle;
+
+            document.getElementById("message-text1").textContent =
+                t.messageText1;
+
+            document.getElementById("message-text2").textContent =
+                t.messageText2;
+
+            // 参考資料の6言語表示
+            document.getElementById("source-title").textContent =
+                t.sourceTitle;
+
+            document.getElementById("source-note").textContent =
+                t.sourceNote;
+
+            document.getElementById("source-fire").textContent =
+                t.sourceFire;
+
+            document.getElementById("source-police").textContent =
+                t.sourcePolice;
+
+            document.getElementById("source-message").textContent =
+                t.sourceMessage;
+
+            document.getElementById("back-button").textContent =
+                t.back;
+        }
+
+        applySosLanguage();
+    </script>
+</body>
+</html>

@@ -1,0 +1,760 @@
+﻿
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>食事・薬・宗教の相談</title>
+    <link rel="stylesheet" href="style1.css">
+
+    <style>
+        .consult-card {
+            background: #ffffff;
+            border: 2px solid #d6e3da;
+            border-radius: 14px;
+            padding: 17px;
+            margin-bottom: 15px;
+        }
+
+            .consult-card h3 {
+                color: #116336;
+                font-size: 19px;
+                margin: 0 0 12px;
+                line-height: 1.5;
+            }
+
+            .consult-card p {
+                font-size: 16px;
+                line-height: 1.8;
+                margin: 0 0 12px;
+            }
+
+                .consult-card p:last-child {
+                    margin-bottom: 0;
+                }
+
+        .consult-label {
+            display: block;
+            margin: 16px 0 8px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .consult-select {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border: 2px solid #cddbd1;
+            border-radius: 10px;
+            background: white;
+            color: #26332b;
+            font-size: 16px;
+        }
+
+        .consult-button {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 15px 12px;
+            margin-top: 13px;
+            background: #116336;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .consult-message {
+            background: #f0f7f2;
+            padding: 17px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+            .consult-message h3 {
+                margin-bottom: 10px;
+            }
+
+            .consult-message p {
+                font-size: 19px;
+                line-height: 1.8;
+                font-weight: bold;
+                overflow-wrap: anywhere;
+            }
+
+        .consult-divider {
+            border: 0;
+            border-top: 1px solid #cddbd1;
+            margin: 15px 0;
+        }
+
+        .consult-note {
+            font-size: 14px !important;
+            color: #555555;
+        }
+
+        .consult-warning {
+            border-left: 5px solid #c83b3b;
+        }
+
+        .consult-source {
+            display: block;
+            margin: 12px 0;
+            color: #116336;
+            font-size: 15px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        #copy-status {
+            font-size: 15px;
+            color: #116336;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+
+        <header class="header">
+            <p class="label" id="page-label">
+                災害後・避難後に見る
+            </p>
+
+            <h1 id="page-title">
+                食事・薬・宗教の相談
+            </h1>
+        </header>
+
+        <section class="section">
+            <h2 id="section-title">
+                困っていることを伝える
+            </h2>
+
+            <div class="consult-card">
+                <p id="intro-text">
+                    避難所で食事や薬、宗教上の配慮が必要な場合に、
+                    職員へ伝える文章を表示できます。
+                </p>
+
+                <label for="category-select"
+                       class="consult-label"
+                       id="category-label">
+                    相談する内容
+                </label>
+
+                <select id="category-select"
+                        class="consult-select">
+                    <option value="food">食事の相談</option>
+                    <option value="medicine">薬・体調の相談</option>
+                    <option value="religion">宗教上の配慮</option>
+                </select>
+
+                <label for="message-select"
+                       class="consult-label"
+                       id="message-label">
+                    伝えたいこと
+                </label>
+
+                <select id="message-select"
+                        class="consult-select">
+                </select>
+
+                <div class="consult-message">
+                    <h3 id="japanese-title">
+                        職員に見せる日本語
+                    </h3>
+
+                    <p id="japanese-message"
+                       lang="ja">
+                    </p>
+
+                    <hr class="consult-divider">
+
+                    <h3 id="translated-title">
+                        選択した言語
+                    </h3>
+
+                    <p id="translated-message"></p>
+                </div>
+
+                <button type="button"
+                        class="consult-button"
+                        id="copy-button">
+                    文章をコピーする
+                </button>
+
+                <p id="copy-status"
+                   role="status"></p>
+
+                <p class="consult-note" id="copy-note">
+                    日本語と選択した言語の文章を
+                    まとめてコピーできます。
+                    自動的に送信されることはありません。
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 id="advice-title">
+                相談するときの注意
+            </h2>
+
+            <div class="consult-card">
+                <h3 id="food-title">
+                    食事について
+                </h3>
+
+                <p id="food-text">
+                    食物アレルギーがある場合は、
+                    食べる前に食品の原材料を確認してください。
+                    食べられない食品を職員に伝えてください。
+                </p>
+            </div>
+
+            <div class="consult-card">
+                <h3 id="medicine-title">
+                    薬について
+                </h3>
+
+                <p id="medicine-text">
+                    必要な薬がない場合は、
+                    避難所の職員や医療関係者に相談してください。
+                    薬の名前がわかる資料があれば提示してください。
+                </p>
+            </div>
+
+            <div class="consult-card">
+                <h3 id="religion-title">
+                    宗教上の配慮について
+                </h3>
+
+                <p id="religion-text">
+                    宗教や文化によって食べられない食品や
+                    必要な生活上の配慮がある場合は、
+                    職員に伝えて相談してください。
+                </p>
+            </div>
+
+            <div class="consult-card consult-warning">
+                <h3 id="warning-title">
+                    緊急の場合
+                </h3>
+
+                <p id="warning-text">
+                    呼吸が苦しい、意識がないなどの
+                    緊急症状がある場合は、
+                    このメッセージ機能だけで対応せず、
+                    119番などで直ちに救急要請してください。
+                </p>
+
+                <a href="sos1.html"
+                   class="consult-button"
+                   id="sos-button">
+                    SOSページを開く
+                </a>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 id="source-title">
+                参考資料
+            </h2>
+
+            <div class="consult-card">
+                <a href="https://www.bousai.go.jp/taisaku/hinanjo/index.html"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="consult-source"
+                   id="source1">
+                    内閣府：避難所の生活環境対策
+                </a>
+
+                <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/newpage_00020.html"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="consult-source"
+                   id="source2">
+                    厚生労働省：避難所での健康管理
+                </a>
+            </div>
+        </section>
+
+        <a href="index1.html"
+           class="back-button"
+           id="back-button">
+            トップページにもどる
+        </a>
+
+    </main>
+
+    <script>// 画面全体の翻訳
+const pageTranslations = {
+  ja: {
+    label: "災害後・避難後に見る",
+    title: "食事・薬・宗教の相談",
+    section: "困っていることを伝える",
+    intro: "避難所で食事や薬、宗教上の配慮が必要な場合に、職員へ伝える文章を表示できます。",
+    categoryLabel: "相談する内容",
+    messageLabel: "伝えたいこと",
+    foodCategory: "食事の相談",
+    medicineCategory: "薬・体調の相談",
+    religionCategory: "宗教上の配慮",
+    japaneseTitle: "職員に見せる日本語",
+    translatedTitle: "選択した言語",
+    copy: "文章をコピーする",
+    copied: "コピーしました。",
+    copyError: "コピーできませんでした。表示された文章を長押ししてコピーしてください。",
+    copyNote: "日本語と選択した言語の文章をまとめてコピーできます。自動的に送信されることはありません。",
+    advice: "相談するときの注意",
+    foodTitle: "食事について",
+    foodText: "食物アレルギーがある場合は、食べる前に食品の原材料を確認してください。食べられない食品を職員に伝えてください。",
+    medicineTitle: "薬について",
+    medicineText: "必要な薬がない場合は、避難所の職員や医療関係者に相談してください。薬の名前がわかる資料があれば提示してください。",
+    religionTitle: "宗教上の配慮について",
+    religionText: "宗教や文化によって食べられない食品や必要な生活上の配慮がある場合は、職員に伝えて相談してください。",
+    warningTitle: "緊急の場合",
+    warningText: "呼吸が苦しい、意識がないなどの緊急症状がある場合は、このメッセージ機能だけで対応せず、119番などで直ちに救急要請してください。",
+    sos: "SOSページを開く",
+    source: "参考資料",
+    source1: "内閣府：避難所の生活環境対策",
+    source2: "厚生労働省：避難所での健康管理",
+    back: "トップページにもどる"
+  },
+
+  easy: {
+    label: "さいがいの あとに みる",
+    title: "たべもの・くすり・しゅうきょう",
+    section: "こまっていることを つたえる",
+    intro: "ひなんじょで たべものや くすり、しゅうきょうのことで こまったとき、かかりの ひとに みせる ぶんを つくれます。",
+    categoryLabel: "そうだんすること",
+    messageLabel: "つたえたいこと",
+    foodCategory: "たべものの そうだん",
+    medicineCategory: "くすり・からだの そうだん",
+    religionCategory: "しゅうきょうの そうだん",
+    japaneseTitle: "かかりの ひとに みせる にほんご",
+    translatedTitle: "えらんだ ことば",
+    copy: "ぶんを コピーする",
+    copied: "コピーしました。",
+    copyError: "コピーできませんでした。ぶんを ながおしして コピーしてください。",
+    copyNote: "ふたつの ことばを コピーできます。かってに おくりません。",
+    advice: "そうだんするときに きをつけること",
+    foodTitle: "たべものについて",
+    foodText: "アレルギーが あるときは、たべる まえに なかみを たしかめます。たべられない ものを つたえます。",
+    medicineTitle: "くすりについて",
+    medicineText: "くすりが ないときは、かかりの ひとや いしゃに そうだんします。くすりの なまえが わかる ものを みせます。",
+    religionTitle: "しゅうきょうについて",
+    religionText: "たべられない ものや しゅうきょうの ために ひつようなことを かかりの ひとに つたえます。",
+    warningTitle: "いそぐとき",
+    warningText: "いきが できない、いしきが ない などのときは、すぐに 119に でんわしてください。",
+    sos: "SOSの ページを ひらく",
+    source: "さんこうにした じょうほう",
+    source1: "ないかくふ：ひなんじょの せいかつ",
+    source2: "こうせいろうどうしょう：けんこう",
+    back: "トップページにもどる"
+  },
+
+  en: {
+    label: "After a disaster",
+    title: "Food, Medicine & Religious Needs",
+    section: "Explain what you need",
+    intro: "Choose a message to communicate dietary, medical, or religious needs to shelter staff.",
+    categoryLabel: "Consultation category",
+    messageLabel: "What do you want to say?",
+    foodCategory: "Food and dietary needs",
+    medicineCategory: "Medicine and health",
+    religionCategory: "Religious needs",
+    japaneseTitle: "Japanese message for staff",
+    translatedTitle: "Your selected language",
+    copy: "Copy messages",
+    copied: "Messages copied.",
+    copyError: "Unable to copy. Press and hold the displayed text to copy it.",
+    copyNote: "Copy both the Japanese and translated messages. Nothing is sent automatically.",
+    advice: "Important advice",
+    foodTitle: "Food safety",
+    foodText: "If you have food allergies, check ingredients before eating and tell staff which foods you cannot eat.",
+    medicineTitle: "Medication",
+    medicineText: "If you need medication, ask shelter staff or a medical professional. Show any information you have about your medicine.",
+    religionTitle: "Religious considerations",
+    religionText: "Tell staff about foods you cannot eat or other needs related to your religion or culture.",
+    warningTitle: "Medical emergencies",
+    warningText: "For severe symptoms such as difficulty breathing or loss of consciousness, do not rely on this message tool. Call 119 for emergency assistance.",
+    sos: "Open SOS page",
+    source: "Official sources",
+    source1: "Cabinet Office: Shelter conditions",
+    source2: "MHLW: Health at evacuation shelters",
+    back: "Back to top page"
+  },
+
+  zh: {
+    label: "灾害后查看",
+    title: "食物、药物与宗教需求",
+    section: "表达您的需求",
+    intro: "请选择要向避难所工作人员传达的饮食、药物或宗教方面的需求。",
+    categoryLabel: "咨询类别",
+    messageLabel: "想表达的内容",
+    foodCategory: "饮食方面的咨询",
+    medicineCategory: "药物和健康咨询",
+    religionCategory: "宗教方面的需求",
+    japaneseTitle: "给工作人员看的日语",
+    translatedTitle: "所选语言",
+    copy: "复制文字",
+    copied: "已复制。",
+    copyError: "复制失败。请长按文字进行复制。",
+    copyNote: "可同时复制日语和翻译内容，不会自动发送。",
+    advice: "注意事项",
+    foodTitle: "饮食安全",
+    foodText: "如果有食物过敏，请在食用前确认原材料，并告诉工作人员不能吃的食物。",
+    medicineTitle: "药物",
+    medicineText: "如果缺少必要的药物，请咨询避难所工作人员或医务人员，并提供药物名称等资料。",
+    religionTitle: "宗教方面的照顾",
+    religionText: "请告诉工作人员因宗教或文化原因不能食用的食物，以及其他需要的照顾。",
+    warningTitle: "紧急情况",
+    warningText: "如果出现呼吸困难、失去意识等严重症状，请不要只依靠本功能，应立即拨打119求救。",
+    sos: "打开SOS页面",
+    source: "官方参考资料",
+    source1: "日本内阁府：避难所生活环境",
+    source2: "日本厚生劳动省：避难所健康管理",
+    back: "返回首页"
+  },
+
+  ne: {
+    label: "विपद् पछि हेर्ने",
+    title: "खाना, औषधि र धार्मिक आवश्यकता",
+    section: "आफ्नो आवश्यकता बताउने",
+    intro: "आश्रयस्थलका कर्मचारीलाई खाना, औषधि वा धर्मसँग सम्बन्धित आवश्यकता बताउन सन्देश छान्नुहोस्।",
+    categoryLabel: "परामर्शको विषय",
+    messageLabel: "के भन्न चाहनुहुन्छ?",
+    foodCategory: "खानासम्बन्धी समस्या",
+    medicineCategory: "औषधि र स्वास्थ्य",
+    religionCategory: "धार्मिक आवश्यकता",
+    japaneseTitle: "कर्मचारीलाई देखाउने जापानी भाषा",
+    translatedTitle: "छानिएको भाषा",
+    copy: "सन्देश कपी गर्ने",
+    copied: "सन्देश कपी भयो।",
+    copyError: "कपी गर्न सकिएन। देखाइएको सन्देश थिचेर कपी गर्नुहोस्।",
+    copyNote: "जापानी र अनुवादित सन्देश कपी हुन्छ। आफैं पठाइँदैन।",
+    advice: "ध्यान दिनुपर्ने कुरा",
+    foodTitle: "खानाको सुरक्षा",
+    foodText: "खानाबाट एलर्जी हुन्छ भने खानुअघि सामग्री जाँच्नुहोस् र खान नमिल्ने कुरा कर्मचारीलाई बताउनुहोस्।",
+    medicineTitle: "औषधि",
+    medicineText: "आवश्यक औषधि नभएमा कर्मचारी वा स्वास्थ्यकर्मीसँग सल्लाह लिनुहोस्। औषधिको नाम भएको जानकारी देखाउनुहोस्।",
+    religionTitle: "धार्मिक आवश्यकताको सम्मान",
+    religionText: "धर्म वा संस्कृतिका कारण खान नमिल्ने खानेकुरा वा अन्य आवश्यकता कर्मचारीलाई बताउनुहोस्।",
+    warningTitle: "आपतकालीन अवस्था",
+    warningText: "सास फेर्न गाह्रो हुने वा होस गुमाउने जस्ता गम्भीर लक्षण भएमा यो सन्देश मात्र प्रयोग नगर्नुहोस्। तुरुन्त 119 मा फोन गर्नुहोस्।",
+    sos: "SOS पृष्ठ खोल्ने",
+    source: "आधिकारिक स्रोतहरू",
+    source1: "जापान मन्त्रिपरिषद् कार्यालय: आश्रयस्थल",
+    source2: "जापान स्वास्थ्य मन्त्रालय: स्वास्थ्य",
+    back: "मुख्य पृष्ठमा फर्कने"
+  },
+
+  ko: {
+    label: "재해 후 확인하기",
+    title: "식사·약·종교 관련 상담",
+    section: "필요한 사항 전달하기",
+    intro: "대피소 직원에게 식사, 약, 종교와 관련된 필요한 사항을 전달할 수 있습니다.",
+    categoryLabel: "상담 분야",
+    messageLabel: "전달할 내용",
+    foodCategory: "식사 상담",
+    medicineCategory: "약·건강 상담",
+    religionCategory: "종교 관련 배려",
+    japaneseTitle: "직원에게 보여줄 일본어",
+    translatedTitle: "선택한 언어",
+    copy: "문장 복사하기",
+    copied: "복사했습니다.",
+    copyError: "복사하지 못했습니다. 표시된 문장을 길게 눌러 복사하세요.",
+    copyNote: "일본어와 번역문을 함께 복사할 수 있습니다. 자동 전송되지는 않습니다.",
+    advice: "상담 시 주의사항",
+    foodTitle: "식사 안전",
+    foodText: "식품 알레르기가 있다면 먹기 전에 원재료를 확인하고 먹을 수 없는 음식을 직원에게 알려 주세요.",
+    medicineTitle: "약",
+    medicineText: "필요한 약이 없으면 대피소 직원이나 의료진에게 상담하세요. 약 이름을 확인할 수 있는 자료가 있다면 보여 주세요.",
+    religionTitle: "종교 관련 배려",
+    religionText: "종교나 문화적 이유로 먹을 수 없는 음식이나 필요한 배려를 직원에게 알려 주세요.",
+    warningTitle: "응급 상황",
+    warningText: "호흡 곤란이나 의식 소실 등 심각한 증상이 있다면 이 기능에만 의존하지 말고 즉시 119에 신고하세요.",
+    sos: "SOS 페이지 열기",
+    source: "공식 참고 자료",
+    source1: "일본 내각부: 대피소 생활 환경",
+    source2: "일본 후생노동성: 대피소 건강 관리",
+    back: "첫 화면으로 돌아가기"
+  }
+};
+
+// 職員に見せる文章
+// ja は必ず含める
+const consultMessages = {
+  food: [
+    {
+      ja: "食物アレルギーがあります。食材を確認したいです。",
+      easy: "たべものの アレルギーが あります。なかみを たしかめたいです。",
+      en: "I have a food allergy. I need to check the ingredients.",
+      zh: "我有食物过敏，需要确认食物的原材料。",
+      ne: "मलाई खानेकुराबाट एलर्जी हुन्छ। सामग्री जाँच्न चाहन्छु।",
+      ko: "식품 알레르기가 있습니다. 원재료를 확인하고 싶습니다."
+    },
+    {
+      ja: "宗教上の理由で食べられない食品があります。",
+      easy: "しゅうきょうの ために たべられない ものが あります。",
+      en: "There are foods I cannot eat for religious reasons.",
+      zh: "因为宗教原因，我有不能吃的食物。",
+      ne: "धार्मिक कारणले केही खानेकुरा खान मिल्दैन।",
+      ko: "종교적인 이유로 먹을 수 없는 음식이 있습니다."
+    },
+    {
+      ja: "豚肉と豚肉由来の成分を食べられません。",
+      easy: "ぶたにくや ぶたから つくられた ものを たべられません。",
+      en: "I cannot eat pork or pork-derived ingredients.",
+      zh: "我不能吃猪肉或猪肉来源的成分。",
+      ne: "म सुँगुरको मासु वा त्यसबाट बनेका सामग्री खान सक्दिनँ।",
+      ko: "돼지고기나 돼지고기 유래 성분을 먹을 수 없습니다."
+    },
+    {
+      ja: "牛肉と牛肉由来の成分を食べられません。",
+      easy: "ぎゅうにくや うしから つくられた ものを たべられません。",
+      en: "I cannot eat beef or beef-derived ingredients.",
+      zh: "我不能吃牛肉或牛肉来源的成分。",
+      ne: "म गाईको मासु वा त्यसबाट बनेका सामग्री खान सक्दिनँ।",
+      ko: "소고기나 소고기 유래 성분을 먹을 수 없습니다."
+    },
+    {
+      ja: "食事に使われている材料を教えてください。",
+      easy: "たべものの なかに なにが はいっているか おしえてください。",
+      en: "Please tell me which ingredients are in this food.",
+      zh: "请告诉我这份食物使用了哪些原材料。",
+      ne: "यो खानामा के-के सामग्री छन्, बताइदिनुहोस्।",
+      ko: "이 음식에 어떤 재료가 들어 있는지 알려 주세요."
+    }
+  ],
+
+  medicine: [
+    {
+      ja: "毎日飲んでいる薬が足りません。相談したいです。",
+      easy: "まいにち のむ くすりが たりません。そうだんしたいです。",
+      en: "I am running out of my daily medication. I need help.",
+      zh: "我每天服用的药快不够了，想咨询一下。",
+      ne: "मैले दैनिक खाने औषधि सकिन लागेको छ। सहयोग चाहिन्छ।",
+      ko: "매일 복용하는 약이 부족합니다. 상담하고 싶습니다."
+    },
+    {
+      ja: "薬をなくしました。医療関係者に相談したいです。",
+      easy: "くすりを なくしました。いしゃなどに そうだんしたいです。",
+      en: "I lost my medicine. I would like to speak with a medical professional.",
+      zh: "我的药丢了，想咨询医务人员。",
+      ne: "मेरो औषधि हरायो। स्वास्थ्यकर्मीसँग सल्लाह लिन चाहन्छु।",
+      ko: "약을 잃어버렸습니다. 의료진과 상담하고 싶습니다."
+    },
+    {
+      ja: "体調が悪いです。医療関係者に相談したいです。",
+      easy: "からだの ちょうしが わるいです。いしゃなどに そうだんしたいです。",
+      en: "I feel unwell and would like to speak with a medical professional.",
+      zh: "我身体不舒服，想咨询医务人员。",
+      ne: "मेरो स्वास्थ्य ठीक छैन। स्वास्थ्यकर्मीसँग सल्लाह लिन चाहन्छु।",
+      ko: "몸 상태가 좋지 않습니다. 의료진과 상담하고 싶습니다."
+    },
+    {
+      ja: "薬の名前や飲み方を確認したいです。",
+      easy: "くすりの なまえや のみかたを たしかめたいです。",
+      en: "I would like to confirm the name of my medicine and how to take it.",
+      zh: "我想确认药物名称和服用方法。",
+      ne: "म औषधिको नाम र खाने तरिका पुष्टि गर्न चाहन्छु।",
+      ko: "약의 이름과 복용 방법을 확인하고 싶습니다."
+    }
+  ],
+
+  religion: [
+    {
+      ja: "礼拝できる場所について相談したいです。",
+      easy: "おいのりが できる ばしょを そうだんしたいです。",
+      en: "I would like to ask about a place where I can pray.",
+      zh: "我想咨询有没有可以祈祷的地方。",
+      ne: "प्रार्थना गर्न मिल्ने ठाउँबारे सोध्न चाहन्छु।",
+      ko: "기도할 수 있는 장소에 대해 상담하고 싶습니다."
+    },
+    {
+      ja: "宗教上の理由で食事に配慮が必要です。",
+      easy: "しゅうきょうの ために たべものについて そうだんしたいです。",
+      en: "I need dietary consideration for religious reasons.",
+      zh: "因为宗教原因，我在饮食方面需要照顾。",
+      ne: "धार्मिक कारणले खानामा विशेष ध्यान दिन आवश्यक छ।",
+      ko: "종교적인 이유로 식사에 대한 배려가 필요합니다."
+    },
+    {
+      ja: "宗教上の習慣について職員に相談したいです。",
+      easy: "しゅうきょうの しゅうかんについて かかりの ひとに そうだんしたいです。",
+      en: "I would like to discuss my religious practices with shelter staff.",
+      zh: "我想向工作人员咨询有关宗教习惯的事情。",
+      ne: "मेरा धार्मिक अभ्यासबारे आश्रयस्थलका कर्मचारीसँग सल्लाह लिन चाहन्छु।",
+      ko: "종교적 생활 습관에 대해 대피소 직원과 상담하고 싶습니다."
+    },
+    {
+      ja: "日本語でうまく説明できません。通訳をお願いできますか。",
+      easy: "にほんごで うまく はなせません。ことばを やくす ひとを おねがいできますか。",
+      en: "I cannot explain well in Japanese. Could you help me find an interpreter?",
+      zh: "我无法用日语清楚说明，可以帮我找翻译人员吗？",
+      ne: "म जापानी भाषामा राम्ररी बुझाउन सक्दिनँ। दोभाषेको सहयोग मिल्छ?",
+      ko: "일본어로 잘 설명하지 못합니다. 통역을 도와주실 수 있나요?"
+    }
+  ]
+};
+
+// トップページで選択した言語を取得
+const storedLanguage =
+  localStorage.getItem("selectedLanguage") || "ja";
+
+const lang = pageTranslations[storedLanguage]
+  ? storedLanguage
+  : "ja";
+
+const t = pageTranslations[lang];
+
+document.documentElement.lang =
+  lang === "easy" ? "ja" : lang;
+
+// 画面の翻訳
+const fields = {
+  "page-label": "label",
+  "page-title": "title",
+  "section-title": "section",
+  "intro-text": "intro",
+  "category-label": "categoryLabel",
+  "message-label": "messageLabel",
+  "japanese-title": "japaneseTitle",
+  "translated-title": "translatedTitle",
+  "copy-button": "copy",
+  "copy-note": "copyNote",
+  "advice-title": "advice",
+  "food-title": "foodTitle",
+  "food-text": "foodText",
+  "medicine-title": "medicineTitle",
+  "medicine-text": "medicineText",
+  "religion-title": "religionTitle",
+  "religion-text": "religionText",
+  "warning-title": "warningTitle",
+  "warning-text": "warningText",
+  "sos-button": "sos",
+  "source-title": "source",
+  "source1": "source1",
+  "source2": "source2",
+  "back-button": "back"
+};
+
+for (const [id, key] of Object.entries(fields)) {
+  const el = document.getElementById(id);
+
+  if (el && typeof t[key] === "string") {
+    el.textContent = t[key];
+  }
+}
+
+const categorySelect =
+  document.getElementById("category-select");
+
+const messageSelect =
+  document.getElementById("message-select");
+
+const japaneseMessage =
+  document.getElementById("japanese-message");
+
+const translatedMessage =
+  document.getElementById("translated-message");
+
+const copyStatus =
+  document.getElementById("copy-status");
+
+// 分類を選択した時の処理
+function updateMessageOptions() {
+  const category = categorySelect.value;
+  const messages = consultMessages[category] || [];
+
+  messageSelect.replaceChildren();
+
+  messages.forEach((message, index) => {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = message[lang] || message.ja;
+    messageSelect.appendChild(option);
+  });
+
+  updateSelectedMessage();
+}
+
+// 選択した相談内容を表示
+function updateSelectedMessage() {
+  const category = categorySelect.value;
+  const index = Number(messageSelect.value) || 0;
+
+  const message = consultMessages[category][index];
+
+  if (!message) return;
+
+  japaneseMessage.textContent = message.ja;
+  translatedMessage.textContent =
+    message[lang] || message.ja;
+
+  translatedMessage.lang =
+    lang === "easy" ? "ja" : lang;
+
+  copyStatus.textContent = "";
+}
+
+// 相談分野の選択肢も翻訳
+categorySelect.options[0].textContent =
+  t.foodCategory;
+
+categorySelect.options[1].textContent =
+  t.medicineCategory;
+
+categorySelect.options[2].textContent =
+  t.religionCategory;
+
+categorySelect.addEventListener(
+  "change",
+  updateMessageOptions
+);
+
+messageSelect.addEventListener(
+  "change",
+  updateSelectedMessage
+);
+
+updateMessageOptions();
+
+// メッセージをコピー
+document.getElementById("copy-button")
+  .addEventListener("click", async () => {
+    const category = categorySelect.value;
+    const index = Number(messageSelect.value) || 0;
+
+    const message = consultMessages[category][index];
+    if (!message) return;
+
+    const copyText =
+      message.ja + "\n" +
+      (message[lang] || message.ja);
+
+    try {
+      if (!navigator.clipboard ||
+          !navigator.clipboard.writeText) {
+        throw new Error("Clipboard unavailable");
+      }
+
+      await navigator.clipboard.writeText(copyText);
+      copyStatus.textContent = t.copied;
+
+    } catch (error) {
+      copyStatus.textContent = t.copyError;
+    }
+  });</script>
+</body>
+</html>

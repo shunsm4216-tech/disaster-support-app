@@ -1,0 +1,329 @@
+﻿
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>避難場所の確認</title>
+    <link rel="stylesheet" href="style1.css">
+
+    <style>
+        .place-card {
+            background: #ffffff;
+            border: 2px solid #d6e3da;
+            border-radius: 14px;
+            padding: 17px;
+            margin-bottom: 14px;
+        }
+
+            .place-card h3 {
+                color: #116336;
+                font-size: 20px;
+                line-height: 1.5;
+                margin: 0 0 12px;
+            }
+
+        .place-link {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            background: #116336;
+            color: #ffffff;
+            text-decoration: none;
+            text-align: center;
+            padding: 16px 12px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-top: 12px;
+        }
+
+            .place-link:active {
+                background: #0b4827;
+            }
+
+        .place-warning {
+            border-left: 5px solid #c83b3b;
+        }
+
+            .place-warning p {
+                margin: 0 0 12px;
+                font-size: 16px;
+                line-height: 1.8;
+                color: #26332b;
+            }
+
+                .place-warning p:last-child {
+                    margin-bottom: 0;
+                }
+
+        .place-source a {
+            display: block;
+            color: #116336;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+            .place-source a:last-child {
+                margin-bottom: 0;
+            }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+
+        <header class="header">
+            <p class="label" id="page-label">
+                災害前に確認する
+            </p>
+
+            <h1 id="page-title">
+                避難場所の確認
+            </h1>
+        </header>
+
+        <section class="section">
+            <h2 id="section-title">
+                避難場所を探す
+            </h2>
+
+            <div class="place-card">
+
+                <a class="place-link"
+                   href="nearby_place1.html"
+                   id="nearby-button">
+                    現在地から近くの避難場所を探す
+                </a>
+
+                <a class="place-link"
+                   href="https://www.gsi.go.jp/bousaichiri/hinanbasho"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   id="map-button">
+                    公式地図で避難場所を確認する
+                </a>
+
+            </div>
+
+            <div class="place-card place-warning">
+                <h3 id="warning-title">
+                    避難するときの注意
+                </h3>
+
+                <p id="warning-text1">
+                    現在発生している災害に対応した
+                    避難場所か確認してください。
+                </p>
+
+                <p id="warning-text2">
+                    指定避難所が開設されているかは、
+                    自治体の最新情報を確認してください。
+                </p>
+
+                <p id="warning-text3">
+                    近い場所が必ず安全とは限りません。
+                    避難経路の安全も確認してください。
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 id="source-title">
+                参考資料
+            </h2>
+
+            <div class="place-card place-source">
+
+                <a href="https://www.bousai.go.jp/taisaku/hinanbasyo.html"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   id="source1">
+                    内閣府：避難場所に関すること
+                </a>
+
+                <a href="https://www.gsi.go.jp/bousaichiri/hinanbasho"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   id="source2">
+                    国土地理院：指定緊急避難場所・指定避難所
+                </a>
+
+            </div>
+        </section>
+
+        <a class="back-button"
+           href="index1.html"
+           id="back-button">
+            トップページにもどる
+        </a>
+
+    </main>
+
+    <script>
+        const placeTranslations = {
+            ja: {
+                label: "災害前に確認する",
+                title: "避難場所の確認",
+                section: "避難場所を探す",
+
+                nearbyButton: "現在地から近くの避難場所を探す",
+                mapButton: "公式地図で避難場所を確認する",
+
+                warningTitle: "避難するときの注意",
+                warning1: "現在発生している災害に対応した避難場所か確認してください。",
+                warning2: "指定避難所が開設されているかは、自治体の最新情報を確認してください。",
+                warning3: "近い場所が必ず安全とは限りません。避難経路の安全も確認してください。",
+
+                source: "参考資料",
+                source1: "内閣府：避難場所に関すること",
+                source2: "国土地理院：指定緊急避難場所・指定避難所",
+                back: "トップページにもどる"
+            },
+
+            easy: {
+                label: "さいがいのまえに みる",
+                title: "にげる ばしょ",
+                section: "にげる ばしょを さがす",
+
+                nearbyButton: "いま いる ところから にげる ばしょを さがす",
+                mapButton: "くにの ちずで にげる ばしょを みる",
+
+                warningTitle: "にげるときに きをつけること",
+                warning1: "いまの さいがいに あった ばしょか たしかめます。",
+                warning2: "ひなんじょが あいているか まちの じょうほうを みます。",
+                warning3: "ちかい ばしょが かならず あんぜんとは かぎりません。いく みちも あんぜんか たしかめます。",
+
+                source: "さんこうにした じょうほう",
+                source1: "ないかくふ：にげる ばしょについて",
+                source2: "こくどちりいん：ひなんの ちず",
+                back: "トップページにもどる"
+            },
+
+            en: {
+                label: "Before a disaster",
+                title: "Evacuation Places",
+                section: "Find an evacuation place",
+
+                nearbyButton: "Find nearby evacuation sites",
+                mapButton: "Open the official evacuation map",
+
+                warningTitle: "Important evacuation information",
+                warning1: "Check that the evacuation site is suitable for the current disaster.",
+                warning2: "Check local government information to see whether a shelter is open.",
+                warning3: "The nearest site is not always safe. Check the safety of your evacuation route.",
+
+                source: "Official sources",
+                source1: "Cabinet Office: Evacuation places",
+                source2: "GSI: Emergency evacuation sites and shelters",
+                back: "Back to top page"
+            },
+
+            zh: {
+                label: "灾害前确认",
+                title: "确认避难场所",
+                section: "寻找避难场所",
+
+                nearbyButton: "搜索当前位置附近的避难场所",
+                mapButton: "打开官方避难场所地图",
+
+                warningTitle: "避难时的注意事项",
+                warning1: "请确认避难场所是否适用于当前发生的灾害。",
+                warning2: "请通过当地政府的信息确认避难所是否开放。",
+                warning3: "最近的场所不一定安全。请确认避难路线是否安全。",
+
+                source: "参考资料",
+                source1: "日本内阁府：避难场所信息",
+                source2: "日本国土地理院：避难场所与避难所",
+                back: "返回首页"
+            },
+
+            ne: {
+                label: "विपद् अघि हेर्ने",
+                title: "सुरक्षित स्थान खोज्ने",
+                section: "सुरक्षित ठाउँ पत्ता लगाउने",
+
+                nearbyButton: "हालको स्थान नजिकका सुरक्षित ठाउँ खोज्ने",
+                mapButton: "आधिकारिक नक्सा खोल्ने",
+
+                warningTitle: "सुरक्षित ठाउँमा जाँदा ध्यान दिने कुरा",
+                warning1: "छानेको स्थान अहिलेको विपद्का लागि उपयुक्त छ कि छैन जाँच गर्नुहोस्।",
+                warning2: "आश्रयस्थल खुलेको छ कि छैन स्थानीय सरकारको सूचना हेर्नुहोस्।",
+                warning3: "सबैभन्दा नजिकको ठाउँ सधैं सुरक्षित हुँदैन। जाने बाटो सुरक्षित छ कि छैन जाँच गर्नुहोस्।",
+
+                source: "आधिकारिक स्रोतहरू",
+                source1: "जापान मन्त्रिपरिषद् कार्यालय: सुरक्षित स्थान",
+                source2: "जापान भूस्थानिक सूचना निकाय: सुरक्षित स्थान",
+                back: "मुख्य पृष्ठमा फर्कने"
+            },
+
+            ko: {
+                label: "재해 전에 확인하기",
+                title: "대피 장소 확인",
+                section: "대피 장소 찾기",
+
+                nearbyButton: "현재 위치에서 가까운 대피 장소 찾기",
+                mapButton: "공식 대피 장소 지도 열기",
+
+                warningTitle: "대피할 때 주의할 점",
+                warning1: "현재 재해에 적합한 대피 장소인지 확인하세요.",
+                warning2: "지자체의 안내로 대피소 운영 여부를 확인하세요.",
+                warning3: "가장 가까운 장소가 반드시 안전한 것은 아닙니다. 대피 경로의 안전도 확인하세요.",
+
+                source: "공식 참고 자료",
+                source1: "일본 내각부: 대피 장소 정보",
+                source2: "일본 국토지리원: 대피 장소와 대피소",
+                back: "첫 화면으로 돌아가기"
+            }
+        };
+
+        function applyPlaceLanguage() {
+            const savedLanguage =
+                localStorage.getItem("selectedLanguage") || "ja";
+
+            const lang = placeTranslations[savedLanguage]
+                ? savedLanguage
+                : "ja";
+
+            const t = placeTranslations[lang];
+
+            document.documentElement.lang =
+                lang === "easy" ? "ja" : lang;
+
+            const fields = {
+                "page-label": "label",
+                "page-title": "title",
+                "section-title": "section",
+
+                "nearby-button": "nearbyButton",
+                "map-button": "mapButton",
+
+                "warning-title": "warningTitle",
+                "warning-text1": "warning1",
+                "warning-text2": "warning2",
+                "warning-text3": "warning3",
+
+                "source-title": "source",
+                "source1": "source1",
+                "source2": "source2",
+
+                "back-button": "back"
+            };
+
+            for (const [id, key] of Object.entries(fields)) {
+                const element = document.getElementById(id);
+
+                if (element && typeof t[key] === "string") {
+                    element.textContent = t[key];
+                }
+            }
+        }
+
+        applyPlaceLanguage();
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,570 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>困ったときQ&A</title>
+    <link rel="stylesheet" href="style1.css">
+
+    <style>
+        .qa-card {
+            background: white;
+            border: 2px solid #d6e3da;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+            .qa-card summary {
+                padding: 17px;
+                color: #116336;
+                font-size: 17px;
+                font-weight: bold;
+                cursor: pointer;
+                line-height: 1.6;
+            }
+
+        .qa-answer {
+            padding: 0 17px 18px;
+            font-size: 16px;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        /* 参考資料：他ページと同じデザイン */
+        .check-reference {
+            background: #fff;
+            border: 1px solid #d5e4d9;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+            .check-reference p {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .check-reference ul {
+                padding-left: 22px;
+            }
+
+            .check-reference li {
+                margin-bottom: 12px;
+                line-height: 1.6;
+            }
+
+            .check-reference a {
+                color: #116336;
+                overflow-wrap: anywhere;
+            }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+
+        <header class="header">
+            <p class="label" id="page-label">災害時に見る</p>
+            <h1 id="page-title">困ったときQ&A</h1>
+        </header>
+
+        <section class="section">
+            <h2 id="section-title">よくある質問</h2>
+            <div id="qa-list"></div>
+        </section>
+
+        <!-- 参考資料 -->
+        <section class="section">
+            <h2 id="source-title">参考資料</h2>
+
+            <div class="check-reference">
+                <p id="source-note">
+                    このページは、出入国在留管理庁や
+                    気象庁の公式情報を参考に作成しています。
+                </p>
+
+                <ul>
+                    <li>
+                        <a href="https://www.moj.go.jp/isa/01_00469.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source1">
+                            出入国在留管理庁：災害時に役立つ情報
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.moj.go.jp/isa/support/portal/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source2">
+                            出入国在留管理庁：外国人生活支援ポータル
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.moj.go.jp/isa/consultation/center/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source3">
+                            出入国在留管理庁：外国人の相談窓口
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.jma.go.jp/bosai/map.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source4">
+                            気象庁：最新の防災気象情報
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <a class="back-button"
+           href="index1.html"
+           id="back-button">
+            トップページにもどる
+        </a>
+
+    </main>
+
+    <script>
+        const qaTranslations = {
+            ja: {
+                label: "災害時に見る",
+                title: "困ったときQ&A",
+                section: "よくある質問",
+                source: "参考資料",
+                sourceNote: "このページは、出入国在留管理庁や気象庁の公式情報を参考に作成しています。",
+                back: "トップページにもどる",
+                links: [
+                    "出入国在留管理庁：災害時に役立つ情報",
+                    "出入国在留管理庁：外国人生活支援ポータル",
+                    "出入国在留管理庁：外国人の相談窓口",
+                    "気象庁：最新の防災気象情報"
+                ],
+                qa: [
+                    [
+                        "避難する場所が分からないときは？",
+                        "住んでいる市区町村の避難情報や避難場所を確認してください。災害の種類によって安全な場所は異なります。移動が危険な場合は、建物内で安全を確保してください。"
+                    ],
+                    [
+                        "日本語が分からないときは？",
+                        "このアプリの言語を切り替えてください。外国人生活支援ポータルでも多言語の情報を確認できます。"
+                    ],
+                    [
+                        "災害情報はどこで確認できますか？",
+                        "気象庁の公式サイトで地震や大雨などの情報を確認できます。自治体からの避難情報も確認してください。"
+                    ],
+                    [
+                        "在留カードやパスポートについて相談したいときは？",
+                        "在留カードについては出入国在留管理庁、パスポートについては自国の大使館や領事館に相談してください。"
+                    ],
+                    [
+                        "生活で困ったときは？",
+                        "自治体の外国人相談窓口や、外国人在留総合インフォメーションセンターなどに相談できます。大学の留学生担当窓口にも相談してください。"
+                    ]
+                ]
+            },
+
+            easy: {
+                label: "さいがいのときに みる",
+                title: "こまったとき Q&A",
+                section: "よくある しつもん",
+                source: "じょうほうの もと",
+                sourceNote: "この ページは にゅうかんや きしょうちょうの こうしきの じょうほうを さんこうに しています。",
+                back: "トップページにもどる",
+                links: [
+                    "にゅうかん：さいがいの じょうほう",
+                    "がいこくじんの せいかつを たすける ページ",
+                    "がいこくじんの そうだんまどぐち",
+                    "きしょうちょう：あたらしい じょうほう"
+                ],
+                qa: [
+                    [
+                        "どこに にげれば いいですか？",
+                        "すんでいる まちの ひなんじょうほうを みてください。さいがいの しゅるいで あんぜんな ばしょは ちがいます。そとが あぶないときは、たてものの なかで あんぜんな ばしょに いてください。"
+                    ],
+                    [
+                        "日本語が わからないときは？",
+                        "このアプリで ことばを かえてください。がいこくじんの ための じょうほうページも みてください。"
+                    ],
+                    [
+                        "さいがいの じょうほうは どこで みますか？",
+                        "きしょうちょうの ページで じしんや おおあめの じょうほうを みます。すんでいる まちの ひなんじょうほうも みてください。"
+                    ],
+                    [
+                        "ざいりゅうカードや パスポートで こまったら？",
+                        "ざいりゅうカードは にゅうかんに そうだんします。パスポートは じぶんの くにの たいしかんや りょうじかんに そうだんします。"
+                    ],
+                    [
+                        "せいかつで こまったら？",
+                        "すんでいる まちの がいこくじん そうだんまどぐちや だいがくに そうだんしてください。"
+                    ]
+                ]
+            },
+
+            en: {
+                label: "During a disaster",
+                title: "Help & Q&A",
+                section: "Frequently asked questions",
+                source: "Sources",
+                sourceNote: "This page is based on official information from the Immigration Services Agency of Japan and the Japan Meteorological Agency.",
+                back: "Back to top page",
+                links: [
+                    "Immigration Services Agency: Disaster information",
+                    "Foreign Residents Support Portal",
+                    "Consultation services for foreign residents",
+                    "JMA: Latest disaster weather information"
+                ],
+                qa: [
+                    [
+                        "Where should I evacuate?",
+                        "Check your local government's evacuation information and designated safe places. The safest location depends on the type of disaster. If going outside is dangerous, move to a safer location inside the building."
+                    ],
+                    [
+                        "What if I cannot understand Japanese?",
+                        "Change the language in this app. You can also find multilingual information on the Foreign Residents Support Portal."
+                    ],
+                    [
+                        "Where can I check disaster information?",
+                        "Check the Japan Meteorological Agency website for earthquake and weather information. Also follow evacuation instructions from your local government."
+                    ],
+                    [
+                        "Where can I ask about my residence card or passport?",
+                        "For your residence card, contact the Immigration Services Agency. For your passport, contact your country's embassy or consulate."
+                    ],
+                    [
+                        "Where can I get help with daily life?",
+                        "Contact a local foreign residents consultation service or the Immigration Information Center. You can also ask your university's international student office."
+                    ]
+                ]
+            },
+
+            zh: {
+                label: "灾害时查看",
+                title: "遇到困难时 Q&A",
+                section: "常见问题",
+                source: "参考资料",
+                sourceNote: "本页面参考日本出入国在留管理厅和日本气象厅发布的官方信息。",
+                back: "返回首页",
+                links: [
+                    "出入国在留管理厅：灾害信息",
+                    "外国人生活支援网站",
+                    "外国人咨询窗口",
+                    "日本气象厅：最新防灾气象信息"
+                ],
+                qa: [
+                    [
+                        "不知道去哪里避难怎么办？",
+                        "请查看当地政府发布的避难信息和避难场所。不同灾害需要前往不同的安全地点。如果外出危险，请在建筑物内寻找更安全的位置。"
+                    ],
+                    [
+                        "看不懂日语怎么办？",
+                        "请切换本应用的语言。外国人生活支援网站也提供多语言信息。"
+                    ],
+                    [
+                        "在哪里查看灾害信息？",
+                        "可以在日本气象厅官网查看地震和天气信息。也请确认当地政府发布的避难信息。"
+                    ],
+                    [
+                        "在留卡或护照有问题怎么办？",
+                        "在留卡相关问题请咨询出入国在留管理厅。护照相关问题请咨询本国大使馆或领事馆。"
+                    ],
+                    [
+                        "生活遇到困难时怎么办？",
+                        "可以咨询当地的外国人咨询窗口或外国人在留综合信息中心，也可以联系大学的留学生负责部门。"
+                    ]
+                ]
+            },
+
+            ne: {
+                label: "विपद्को समयमा हेर्ने",
+                title: "समस्या हुँदा प्रश्न र उत्तर",
+                section: "धेरै सोधिने प्रश्नहरू",
+                source: "जानकारीका स्रोतहरू",
+                sourceNote: "यो पृष्ठ जापानको अध्यागमन सेवा निकाय र मौसम विज्ञान निकायको आधिकारिक जानकारीमा आधारित छ।",
+                back: "मुख्य पृष्ठमा फर्कने",
+                links: [
+                    "अध्यागमन सेवा निकाय: विपद् जानकारी",
+                    "विदेशी बासिन्दा सहायता पोर्टल",
+                    "विदेशी बासिन्दाका लागि परामर्श",
+                    "जापान मौसम निकाय: नयाँ जानकारी"
+                ],
+                qa: [
+                    [
+                        "कहाँ सुरक्षित ठाउँमा जाने?",
+                        "स्थानीय सरकारको निकासीसम्बन्धी सूचना र सुरक्षित स्थान हेर्नुहोस्। विपद्को प्रकारअनुसार सुरक्षित ठाउँ फरक हुन्छ। बाहिर जान खतरनाक भए भवनभित्र अझ सुरक्षित ठाउँमा जानुहोस्।"
+                    ],
+                    [
+                        "जापानी भाषा बुझिनँ भने के गर्ने?",
+                        "यो एपको भाषा परिवर्तन गर्नुहोस्। विदेशी बासिन्दा सहायता पोर्टलमा पनि विभिन्न भाषामा जानकारी पाइन्छ।"
+                    ],
+                    [
+                        "विपद्को जानकारी कहाँ हेर्ने?",
+                        "जापान मौसम निकायको वेबसाइटमा भूकम्प र मौसमसम्बन्धी जानकारी हेर्नुहोस्। स्थानीय सरकारको निकासी सूचना पनि हेर्नुहोस्।"
+                    ],
+                    [
+                        "रेसिडेन्स कार्ड वा पासपोर्टको समस्या भए?",
+                        "रेसिडेन्स कार्डका लागि अध्यागमन सेवा निकायमा र पासपोर्टका लागि आफ्नो देशको दूतावास वा वाणिज्य दूतावासमा सम्पर्क गर्नुहोस्।"
+                    ],
+                    [
+                        "दैनिक जीवनमा समस्या भए कहाँ जाने?",
+                        "स्थानीय विदेशी बासिन्दा परामर्श केन्द्र वा अध्यागमन सूचना केन्द्रमा सम्पर्क गर्न सक्नुहुन्छ। विश्वविद्यालयको अन्तर्राष्ट्रिय विद्यार्थी कार्यालयमा पनि सोध्नुहोस्।"
+                    ]
+                ]
+            },
+
+            ko: {
+                label: "재해 시 확인하기",
+                title: "곤란할 때 Q&A",
+                section: "자주 묻는 질문",
+                source: "참고 자료",
+                sourceNote: "이 페이지는 일본 출입국재류관리청과 일본 기상청의 공식 정보를 참고하여 작성했습니다.",
+                back: "첫 화면으로 돌아가기",
+                links: [
+                    "출입국재류관리청: 재해 정보",
+                    "외국인 생활 지원 포털",
+                    "외국인 상담 창구",
+                    "일본 기상청: 최신 방재 기상 정보"
+                ],
+                qa: [
+                    [
+                        "어디로 대피해야 할지 모를 때는?",
+                        "거주 지역의 지자체가 발표하는 대피 정보와 대피 장소를 확인하세요. 재해 종류에 따라 안전한 장소가 다릅니다. 밖으로 나가는 것이 위험하다면 건물 안의 더 안전한 곳으로 이동하세요."
+                    ],
+                    [
+                        "일본어를 이해하지 못하면 어떻게 하나요?",
+                        "이 앱에서 언어를 변경하세요. 외국인 생활 지원 포털에서도 다국어 정보를 확인할 수 있습니다."
+                    ],
+                    [
+                        "재해 정보는 어디에서 확인하나요?",
+                        "일본 기상청 공식 사이트에서 지진과 기상 정보를 확인하세요. 지자체의 대피 정보도 확인하세요."
+                    ],
+                    [
+                        "재류카드나 여권 문제는 어디에 상담하나요?",
+                        "재류카드는 출입국재류관리청에, 여권은 자국 대사관이나 영사관에 상담하세요."
+                    ],
+                    [
+                        "생활에 어려움이 있으면 어디에 상담하나요?",
+                        "지역 외국인 상담 창구나 외국인재류종합인포메이션센터에 상담할 수 있습니다. 대학교의 유학생 담당 부서에도 문의하세요."
+                    ]
+                ]
+            }
+        };
+
+        function applyQALanguage() {
+            const saved =
+                localStorage.getItem("selectedLanguage") || "ja";
+
+            const lang = qaTranslations[saved] ? saved : "ja";
+            const t = qaTranslations[lang];
+
+            document.documentElement.lang =
+                lang === "easy" ? "ja" : lang;
+
+            document.getElementById("page-label").textContent = t.label;
+            document.getElementById("page-title").textContent = t.title;
+            document.getElementById("section-title").textContent = t.section;
+            document.getElementById("source-title").textContent = t.source;
+            document.getElementById("source-note").textContent = t.sourceNote;
+            document.getElementById("back-button").textContent = t.back;
+
+            for (let i = 0; i < 4; i++) {
+                document.getElementById("source" + (i + 1))
+                    .textContent = t.links[i];
+            }
+
+            const list = document.getElementById("qa-list");
+            list.replaceChildren();
+
+            t.qa.forEach((item, i) => {
+                const details = document.createElement("details");
+                details.className = "qa-card";
+
+                const summary = document.createElement("summary");
+                summary.textContent = "Q" + (i + 1) + ". " + item[0];
+
+                const answer = document.createElement("div");
+                answer.className = "qa-answer";
+                answer.textContent = item[1];
+
+                details.appendChild(summary);
+                details.appendChild(answer);
+                list.appendChild(details);
+            });
+        }
+
+        const additionalQA = {
+            ja: [
+                ["避難所に着いたら何をすればいいですか？",
+                    "避難所の受付やスタッフの案内を確認してください。名前などの登録を求められる場合があります。利用方法は避難所によって異なります。"],
+
+                ["食べられないものがある場合は？",
+                    "食物アレルギーや宗教上の理由などで食べられないものがある場合は、避難所のスタッフに伝えてください。対応できる食事があるか確認しましょう。"],
+
+                ["薬が必要な場合は？",
+                    "必要な薬がない場合や体調が悪い場合は、避難所のスタッフや医療担当者に伝えてください。緊急の場合は119番に電話してください。"],
+
+                ["水やトイレはどこにありますか？",
+                    "避難所のスタッフや掲示板で給水場所やトイレの場所を確認してください。断水している場合は、飲める水かどうかも確認しましょう。"],
+
+                ["停電してスマホが使えない場合は？",
+                    "避難所の掲示板やスタッフから情報を確認してください。充電場所が用意されているかも確認しましょう。"],
+
+                ["電車やバスが動いていない場合は？",
+                    "鉄道会社やバス会社の公式情報を確認してください。無理に移動せず、現在いる場所の安全を確保してください。"],
+
+                ["家族や大学に連絡できない場合は？",
+                    "通信がつながりにくい場合は、災害用伝言ダイヤル171などの利用を検討してください。大学の公式サイトでも安否確認の案内を確認しましょう。"],
+
+                ["避難所で言葉が通じない場合は？",
+                    "このアプリで言語を切り替え、必要な情報をスタッフに見せてください。通訳サービスが利用できるか避難所のスタッフに確認してください。"]
+            ],
+
+            easy: [
+                ["ひなんじょに ついたら なにを しますか？",
+                    "うけつけや スタッフの あんないを みます。なまえなどを かくことが あります。"],
+
+                ["たべられない ものが あるときは？",
+                    "アレルギーや しゅうきょうで たべられない ものが あれば、スタッフに つたえてください。"],
+
+                ["くすりが ひつようなときは？",
+                    "くすりが ないときや からだの ぐあいが わるいときは、スタッフに つたえます。とても きけんなときは 119に でんわします。"],
+
+                ["みずや トイレは どこですか？",
+                    "スタッフに きいたり、あんないを みたりします。みずが のめるか たしかめてください。"],
+
+                ["でんきが とまって スマホが つかえないときは？",
+                    "ひなんじょの スタッフや はりがみで じょうほうを みます。じゅうでんできる ばしょも きいてください。"],
+
+                ["でんしゃや バスが うごかないときは？",
+                    "でんしゃや バスの かいしゃの じょうほうを みます。あぶないときは むりに いどうしません。"],
+
+                ["かぞくや だいがくに れんらくできないときは？",
+                    "171などの さいがいのときの れんらくサービスを つかうことが できます。だいがくの おしらせも みてください。"],
+
+                ["ひなんじょで ことばが つうじないときは？",
+                    "このアプリで ことばを かえて、スタッフに みせてください。つうやくが つかえるか きいてください。"]
+            ],
+
+            en: [
+                ["What should I do when I arrive at a shelter?",
+                    "Follow the staff's instructions. You may need to register your name and other details. Rules vary by shelter."],
+
+                ["What if I cannot eat certain foods?",
+                    "Tell the shelter staff about food allergies or religious dietary restrictions. Ask what suitable food is available."],
+
+                ["What if I need medicine?",
+                    "Tell shelter staff or medical personnel if you need medication or feel unwell. For a medical emergency, call 119."],
+
+                ["Where can I find drinking water or toilets?",
+                    "Ask the shelter staff or check posted notices. Confirm whether water is safe to drink."],
+
+                ["What if there is a power outage?",
+                    "Check notices at the shelter or ask staff for information. Ask whether phone charging is available."],
+
+                ["What if trains or buses are not operating?",
+                    "Check official train or bus company announcements. Avoid unnecessary travel and stay somewhere safe."],
+
+                ["What if I cannot contact my family or university?",
+                    "Consider using Japan's disaster message service 171 if available. Also check official university announcements."],
+
+                ["What if I cannot communicate at the shelter?",
+                    "Change the language in this app and show the information to staff. Ask whether interpretation assistance is available."]
+            ],
+
+            zh: [
+                ["到达避难所后应该做什么？",
+                    "请按照工作人员的指示办理登记，可能需要填写姓名等信息。不同避难所的规定可能不同。"],
+
+                ["有不能吃的食物怎么办？",
+                    "如果有食物过敏或宗教饮食限制，请告诉避难所工作人员，并询问是否有适合的食物。"],
+
+                ["需要药物时怎么办？",
+                    "如果没有需要的药物或身体不舒服，请告诉工作人员或医护人员。紧急情况下请拨打119。"],
+
+                ["哪里可以找到饮用水和厕所？",
+                    "请询问避难所工作人员或查看公告，并确认水是否可以饮用。"],
+
+                ["停电导致手机无法使用怎么办？",
+                    "请查看避难所公告或向工作人员询问信息，并确认是否有手机充电场所。"],
+
+                ["电车或公交车停运怎么办？",
+                    "请查看铁路公司或公交公司的官方信息。不要勉强出行，应先确保自身安全。"],
+
+                ["无法联系家人或大学怎么办？",
+                    "可以考虑使用日本的171灾害留言服务，并查看大学官方网站发布的通知。"],
+
+                ["在避难所语言不通怎么办？",
+                    "可以切换本应用的语言，并将信息展示给工作人员。也可以询问是否提供翻译服务。"]
+            ],
+
+            ne: [
+                ["आश्रयस्थल पुगेपछि के गर्ने?",
+                    "कर्मचारीको निर्देशन पालना गर्नुहोस्। आफ्नो नाम र अन्य जानकारी दर्ता गर्नुपर्ने हुन सक्छ। नियम ठाउँअनुसार फरक हुन सक्छ।"],
+
+                ["केही खानेकुरा खान नमिल्ने भए के गर्ने?",
+                    "खानेकुराको एलर्जी वा धार्मिक कारणले खान नमिल्ने कुरा कर्मचारीलाई बताउनुहोस्। उपयुक्त खाना उपलब्ध छ कि सोध्नुहोस्।"],
+
+                ["औषधि चाहियो भने के गर्ने?",
+                    "आवश्यक औषधि नभए वा बिरामी भए कर्मचारी वा स्वास्थ्यकर्मीलाई बताउनुहोस्। आपतकालीन अवस्थामा 119 मा फोन गर्नुहोस्।"],
+
+                ["पिउने पानी र शौचालय कहाँ छन्?",
+                    "कर्मचारीलाई सोध्नुहोस् वा सूचना हेर्नुहोस्। पानी पिउन सुरक्षित छ कि छैन जाँच गर्नुहोस्।"],
+
+                ["बिजुली गएर फोन चलाउन नसके के गर्ने?",
+                    "आश्रयस्थलको सूचना हेर्नुहोस् वा कर्मचारीलाई सोध्नुहोस्। फोन चार्ज गर्ने ठाउँ छ कि छैन बुझ्नुहोस्।"],
+
+                ["रेल वा बस नचले के गर्ने?",
+                    "रेल वा बस कम्पनीको आधिकारिक सूचना हेर्नुहोस्। जोखिमपूर्ण यात्रा नगरी सुरक्षित ठाउँमा बस्नुहोस्।"],
+
+                ["परिवार वा विश्वविद्यालयसँग सम्पर्क नभए के गर्ने?",
+                    "उपलब्ध भए जापानको 171 विपद् सन्देश सेवा प्रयोग गर्न सक्नुहुन्छ। विश्वविद्यालयको आधिकारिक सूचना पनि हेर्नुहोस्।"],
+
+                ["आश्रयस्थलमा भाषा नबुझे के गर्ने?",
+                    "यो एपको भाषा परिवर्तन गरेर जानकारी कर्मचारीलाई देखाउनुहोस्। दोभाषे सेवा उपलब्ध छ कि सोध्नुहोस्।"]
+            ],
+
+            ko: [
+                ["대피소에 도착하면 무엇을 해야 하나요?",
+                    "직원의 안내를 따르세요. 이름 등의 정보를 등록해야 할 수 있습니다. 규칙은 대피소마다 다를 수 있습니다."],
+
+                ["먹을 수 없는 음식이 있다면?",
+                    "음식 알레르기나 종교적인 식사 제한이 있다면 대피소 직원에게 알리고 먹을 수 있는 음식이 있는지 확인하세요."],
+
+                ["약이 필요하면 어떻게 하나요?",
+                    "필요한 약이 없거나 몸이 아프면 직원이나 의료진에게 알리세요. 응급 상황에서는 119에 전화하세요."],
+
+                ["물과 화장실은 어디에 있나요?",
+                    "대피소 직원에게 물어보거나 안내문을 확인하세요. 물을 마셔도 안전한지도 확인하세요."],
+
+                ["정전으로 휴대전화를 사용할 수 없다면?",
+                    "대피소 안내문을 확인하거나 직원에게 물어보세요. 충전할 수 있는 장소가 있는지도 확인하세요."],
+
+                ["전철이나 버스가 운행하지 않는다면?",
+                    "철도회사나 버스회사의 공식 안내를 확인하세요. 무리하게 이동하지 말고 안전한 장소에 머무르세요."],
+
+                ["가족이나 대학교에 연락할 수 없다면?",
+                    "이용 가능하다면 일본의 재해용 전언 다이얼 171을 활용하세요. 대학교의 공식 공지도 확인하세요."],
+
+                ["대피소에서 말이 통하지 않는다면?",
+                    "이 앱에서 언어를 변경하고 필요한 정보를 직원에게 보여주세요. 통역 지원이 가능한지도 문의하세요."]
+            ]
+        };
+
+        // 既存の5問に、新しい8問を追加する
+        for (const lang of Object.keys(additionalQA)) {
+            qaTranslations[lang].qa.push(...additionalQA[lang]);
+        }
+
+        applyQALanguage();
+    </script>
+</body>
+</html>
+

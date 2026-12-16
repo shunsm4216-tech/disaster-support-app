@@ -1,0 +1,410 @@
+﻿
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>安否確認</title>
+    <link rel="stylesheet" href="style1.css" />
+
+    <style>
+        /* 参考資料の共通デザイン */
+        .check-reference {
+            background: #fff;
+            border: 1px solid #d5e4d9;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+            .check-reference p {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .check-reference ul {
+                padding-left: 22px;
+            }
+
+            .check-reference li {
+                margin-bottom: 12px;
+                line-height: 1.6;
+            }
+
+            .check-reference a {
+                color: #116336;
+                overflow-wrap: anywhere;
+            }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+        <header class="header">
+            <p class="label" id="safety-label">災害時に見る</p>
+            <h1 id="safety-title">安否確認フォーム</h1>
+        </header>
+
+        <section class="section">
+            <h2 id="status-title">今の状況を選んでください</h2>
+
+            <div class="check-list">
+                <label class="check-item">
+                    <input type="checkbox" id="safe-check">
+                    <span id="safe-text">無事です</span>
+                </label>
+
+                <label class="check-item">
+                    <input type="checkbox" id="shelter-check">
+                    <span id="shelter-text">避難所にいます</span>
+                </label>
+
+                <label class="check-item">
+                    <input type="checkbox" id="injury-check">
+                    <span id="injury-text">けがをしています</span>
+                </label>
+
+                <label class="check-item">
+                    <input type="checkbox" id="help-check">
+                    <span id="help-text">助けが必要です</span>
+                </label>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 id="place-title">今いる場所</h2>
+
+            <input class="text-input"
+                   type="text"
+                   id="place-input"
+                   placeholder="例：大学、避難所、自宅">
+
+            <button class="reload-button"
+                    onclick="makeMessage()"
+                    id="make-button">
+                文章を作成する
+            </button>
+        </section>
+
+        <section class="section">
+            <h2 id="result-title">作成された文章</h2>
+
+            <div class="info-box">
+                <p id="result-message">
+                    ここに安否連絡の文章が表示されます。
+                </p>
+            </div>
+
+            <button class="reload-button"
+                    onclick="copyMessage()"
+                    id="copy-button">
+                コピーする
+            </button>
+
+            <p class="small-text" id="copy-notice"></p>
+        </section>
+
+        <!-- 参考資料 -->
+        <section class="section">
+            <h2 id="source-title">参考資料</h2>
+
+            <div class="check-reference">
+                <p id="source-note">
+                    このページは災害時の安否確認に関する
+                    公的機関や通信事業者の情報を参考に作成しています。
+                </p>
+
+                <ul>
+                    <li>
+                        <a href="https://www.kantei.go.jp/jp/headline/bousai/sonae.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source1">
+                            首相官邸：災害への備え
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.ntt-east.co.jp/saigai/web171/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source2">
+                            NTT東日本：災害用伝言板web171
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <a class="back-button"
+           href="index1.html"
+           id="back-button">
+            トップページにもどる
+        </a>
+    </main>
+
+    <script>
+        const safetyTranslations = {
+            ja: {
+                label: "災害時に見る",
+                title: "安否確認フォーム",
+                statusTitle: "今の状況を選んでください",
+                safe: "無事です",
+                shelter: "避難所にいます",
+                injury: "けがをしています",
+                help: "助けが必要です",
+                placeTitle: "今いる場所",
+                placeholder: "例：大学、避難所、自宅",
+                makeButton: "文章を作成する",
+                resultTitle: "作成された文章",
+                defaultMessage: "ここに安否連絡の文章が表示されます。",
+                copyButton: "コピーする",
+                copied: "コピーしました。",
+                back: "トップページにもどる",
+
+                msgStart: "私の現在の状況です。",
+                msgSafe: "私は無事です。",
+                msgShelter: "今、避難所にいます。",
+                msgInjury: "けがをしています。",
+                msgHelp: "助けが必要です。",
+                msgPlace: "今いる場所は",
+                msgPlaceEnd: "です。",
+
+                sourceTitle: "参考資料",
+                sourceNote: "このページは災害時の安否確認に関する公的機関や通信事業者の情報を参考に作成しています。",
+                source1: "首相官邸：災害への備え",
+                source2: "NTT東日本：災害用伝言板web171"
+            },
+
+            easy: {
+                label: "さいがいのときに みる",
+                title: "ぶじを しらせる",
+                statusTitle: "いまの じょうきょうを えらんでください",
+                safe: "ぶじです",
+                shelter: "ひなんじょに います",
+                injury: "けがを しています",
+                help: "たすけが ひつようです",
+                placeTitle: "いま いる ばしょ",
+                placeholder: "れい：だいがく、ひなんじょ、いえ",
+                makeButton: "ぶんを つくる",
+                resultTitle: "できた ぶん",
+                defaultMessage: "ここに ぶじを しらせる ぶんが でます。",
+                copyButton: "コピーする",
+                copied: "コピーしました。",
+                back: "トップページにもどる",
+
+                msgStart: "わたしの いまの ようすです。",
+                msgSafe: "わたしは ぶじです。",
+                msgShelter: "いま、ひなんじょに います。",
+                msgInjury: "けがを しています。",
+                msgHelp: "たすけが ひつようです。",
+                msgPlace: "いま いる ばしょは",
+                msgPlaceEnd: "です。",
+
+                sourceTitle: "じょうほうの もと",
+                sourceNote: "この ページは さいがいの ときに ぶじを しらせる ほうほうについての じょうほうを さんこうに しています。",
+                source1: "しゅしょうかんてい：さいがいへの そなえ",
+                source2: "NTTひがしにほん：さいがいよう でんごんばん web171"
+            },
+
+            en: {
+                label: "During a disaster",
+                title: "Safety Check Form",
+                statusTitle: "Please choose your current situation",
+                safe: "I am safe",
+                shelter: "I am at an evacuation shelter",
+                injury: "I am injured",
+                help: "I need help",
+                placeTitle: "Current location",
+                placeholder: "Example: university, shelter, home",
+                makeButton: "Create message",
+                resultTitle: "Created message",
+                defaultMessage: "Your safety message will appear here.",
+                copyButton: "Copy",
+                copied: "Copied.",
+                back: "Back to top page",
+
+                msgStart: "This is my current situation.",
+                msgSafe: "I am safe.",
+                msgShelter: "I am at an evacuation shelter now.",
+                msgInjury: "I am injured.",
+                msgHelp: "I need help.",
+                msgPlace: "My current location is",
+                msgPlaceEnd: ".",
+
+                sourceTitle: "Sources",
+                sourceNote: "This page refers to official disaster preparedness information and information about safety confirmation services.",
+                source1: "Prime Minister's Office: Disaster preparedness",
+                source2: "NTT East: Disaster Message Board web171"
+            },
+
+            zh: {
+                label: "灾害时查看",
+                title: "安全确认表",
+                statusTitle: "请选择现在的情况",
+                safe: "我很安全",
+                shelter: "我在避难所",
+                injury: "我受伤了",
+                help: "我需要帮助",
+                placeTitle: "现在所在的位置",
+                placeholder: "例：大学、避难所、家",
+                makeButton: "生成文章",
+                resultTitle: "生成的文章",
+                defaultMessage: "这里会显示安全确认文章。",
+                copyButton: "复制",
+                copied: "已复制。",
+                back: "返回首页",
+
+                msgStart: "这是我现在的情况。",
+                msgSafe: "我很安全。",
+                msgShelter: "我现在在避难所。",
+                msgInjury: "我受伤了。",
+                msgHelp: "我需要帮助。",
+                msgPlace: "我现在的位置是",
+                msgPlaceEnd: "。",
+
+                sourceTitle: "参考资料",
+                sourceNote: "本页面参考日本官方防灾信息及灾害时安全确认服务的相关资料。",
+                source1: "首相官邸：灾害准备",
+                source2: "NTT东日本：灾害留言板web171"
+            },
+
+            ne: {
+                label: "विपद्को समयमा हेर्ने",
+                title: "सुरक्षा確認 फारम",
+                statusTitle: "अहिलेको अवस्था छान्नुहोस्",
+                safe: "म सुरक्षित छु",
+                shelter: "म शरणस्थलमा छु",
+                injury: "मलाई चोट लागेको छ",
+                help: "मलाई सहयोग चाहिएको छ",
+                placeTitle: "अहिले भएको ठाउँ",
+                placeholder: "उदाहरण：विश्वविद्यालय, शरणस्थल, घर",
+                makeButton: "सन्देश बनाउने",
+                resultTitle: "बनाइएको सन्देश",
+                defaultMessage: "यहाँ सुरक्षा सन्देश देखिन्छ।",
+                copyButton: "कपी गर्ने",
+                copied: "कपी भयो।",
+                back: "मुख्य पृष्ठमा फर्कने",
+
+                msgStart: "यो मेरो अहिलेको अवस्था हो।",
+                msgSafe: "म सुरक्षित छु।",
+                msgShelter: "म अहिले शरणस्थलमा छु।",
+                msgInjury: "मलाई चोट लागेको छ।",
+                msgHelp: "मलाई सहयोग चाहिएको छ।",
+                msgPlace: "म अहिले भएको ठाउँ",
+                msgPlaceEnd: "हो।",
+
+                sourceTitle: "जानकारीका स्रोतहरू",
+                sourceNote: "यो पृष्ठ विपद्को तयारी र सुरक्षाको खबर दिने सेवासम्बन्धी आधिकारिक जानकारीमा आधारित छ।",
+                source1: "जापान प्रधानमन्त्री कार्यालय: विपद्को तयारी",
+                source2: "NTT पूर्वी जापान: विपद् सन्देश बोर्ड web171"
+            },
+
+            ko: {
+                label: "재해 시 확인하기",
+                title: "안부 확인 폼",
+                statusTitle: "현재 상황을 선택하세요",
+                safe: "무사합니다",
+                shelter: "대피소에 있습니다",
+                injury: "다쳤습니다",
+                help: "도움이 필요합니다",
+                placeTitle: "현재 위치",
+                placeholder: "예: 대학교, 대피소, 집",
+                makeButton: "문장 만들기",
+                resultTitle: "작성된 문장",
+                defaultMessage: "여기에 안부 확인 문장이 표시됩니다.",
+                copyButton: "복사하기",
+                copied: "복사했습니다.",
+                back: "첫 화면으로 돌아가기",
+
+                msgStart: "저의 현재 상황입니다.",
+                msgSafe: "저는 무사합니다.",
+                msgShelter: "지금 대피소에 있습니다.",
+                msgInjury: "다쳤습니다.",
+                msgHelp: "도움이 필요합니다.",
+                msgPlace: "현재 위치는",
+                msgPlaceEnd: "입니다.",
+
+                sourceTitle: "참고 자료",
+                sourceNote: "이 페이지는 일본의 공식 방재 정보와 재해 시 안부 확인 서비스에 관한 자료를 참고하여 작성했습니다.",
+                source1: "일본 총리관저: 재해 대비",
+                source2: "NTT 동일본: 재해용 전언판 web171"
+            }
+        };
+
+        function getLangData() {
+            const lang = localStorage.getItem("selectedLanguage") || "ja";
+            return safetyTranslations[lang] || safetyTranslations.ja;
+        }
+
+        function applySafetyLanguage() {
+            const t = getLangData();
+
+            document.getElementById("safety-label").textContent = t.label;
+            document.getElementById("safety-title").textContent = t.title;
+            document.getElementById("status-title").textContent = t.statusTitle;
+
+            document.getElementById("safe-text").textContent = t.safe;
+            document.getElementById("shelter-text").textContent = t.shelter;
+            document.getElementById("injury-text").textContent = t.injury;
+            document.getElementById("help-text").textContent = t.help;
+
+            document.getElementById("place-title").textContent = t.placeTitle;
+            document.getElementById("place-input").placeholder = t.placeholder;
+            document.getElementById("make-button").textContent = t.makeButton;
+
+            document.getElementById("result-title").textContent = t.resultTitle;
+            document.getElementById("result-message").textContent = t.defaultMessage;
+            document.getElementById("copy-button").textContent = t.copyButton;
+            document.getElementById("back-button").textContent = t.back;
+
+            document.getElementById("source-title").textContent = t.sourceTitle;
+            document.getElementById("source-note").textContent = t.sourceNote;
+            document.getElementById("source1").textContent = t.source1;
+            document.getElementById("source2").textContent = t.source2;
+        }
+
+        function makeMessage() {
+            const t = getLangData();
+            const messages = [t.msgStart];
+
+            if (document.getElementById("safe-check").checked) {
+                messages.push(t.msgSafe);
+            }
+
+            if (document.getElementById("shelter-check").checked) {
+                messages.push(t.msgShelter);
+            }
+
+            if (document.getElementById("injury-check").checked) {
+                messages.push(t.msgInjury);
+            }
+
+            if (document.getElementById("help-check").checked) {
+                messages.push(t.msgHelp);
+            }
+
+            const place = document.getElementById("place-input").value.trim();
+
+            if (place !== "") {
+                messages.push(t.msgPlace + "「" + place + "」" + t.msgPlaceEnd);
+            }
+
+            document.getElementById("result-message").textContent =
+                messages.join("\n");
+
+            document.getElementById("copy-notice").textContent = "";
+        }
+
+        function copyMessage() {
+            const t = getLangData();
+            const message = document.getElementById("result-message").textContent;
+
+            navigator.clipboard.writeText(message).then(() => {
+                document.getElementById("copy-notice").textContent = t.copied;
+            });
+        }
+
+        applySafetyLanguage();
+    </script>
+</body>
+</html>

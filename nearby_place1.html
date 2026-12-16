@@ -1,0 +1,1324 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>近くの避難場所を探す</title>
+
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        .nearby-card {
+            background: #fff;
+            border: 2px solid #d6e3da;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 15px;
+        }
+
+            .nearby-card h3 {
+                color: #116336;
+                font-size: 18px;
+                margin: 0 0 12px;
+            }
+
+            .nearby-card p {
+                font-size: 15px;
+                line-height: 1.7;
+                margin: 8px 0;
+            }
+
+        .nearby-label {
+            display: block;
+            margin: 13px 0 8px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .nearby-select,
+        .nearby-input {
+            box-sizing: border-box;
+            display: block;
+            width: 100%;
+            padding: 13px;
+            border: 2px solid #cddbd1;
+            border-radius: 10px;
+            background: #fff;
+            font-size: 16px;
+        }
+
+        .nearby-button {
+            box-sizing: border-box;
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #116336;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+            .nearby-button:disabled {
+                opacity: 0.65;
+                cursor: not-allowed;
+            }
+
+        .nearby-radio {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 10px;
+            margin-top: 8px;
+            border: 1px solid #d6e3da;
+            border-radius: 10px;
+            line-height: 1.6;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+            .nearby-radio input {
+                width: 20px;
+                height: 20px;
+                margin-top: 2px;
+                flex-shrink: 0;
+                accent-color: #116336;
+            }
+
+        #city-input-box {
+            margin-top: 12px;
+        }
+
+            #city-input-box[hidden] {
+                display: none;
+            }
+
+        #nearby-map {
+            width: 100%;
+            height: 360px;
+            margin: 15px 0;
+            border-radius: 12px;
+            z-index: 1;
+        }
+
+        .nearby-note {
+            color: #555;
+            font-size: 14px !important;
+        }
+
+        .nearby-result {
+            padding: 15px 0;
+            border-bottom: 1px solid #d6e3da;
+        }
+
+            .nearby-result:last-child {
+                border-bottom: none;
+            }
+
+            .nearby-result h3 {
+                margin: 0 0 8px;
+                line-height: 1.5;
+            }
+
+        .nearby-distance,
+        #result-count,
+        #search-area {
+            color: #116336;
+            font-weight: bold;
+        }
+
+        .nearby-warning {
+            border-left: 5px solid #d74747;
+        }
+
+        .nearby-source,
+        .nearby-popup-link {
+            color: #116336;
+            overflow-wrap: anywhere;
+        }
+
+        .nearby-popup-link {
+            font-weight: bold;
+        }
+
+        #search-status {
+            font-size: 15px;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+
+        <header class="header">
+            <p class="label" id="page-label">
+                災害前に確認する
+            </p>
+
+            <h1 id="page-title">
+                近くの避難場所を探す
+            </h1>
+        </header>
+
+        <section class="section">
+
+            <div class="nearby-card">
+                <h3 id="search-title">
+                    避難場所を検索する
+                </h3>
+
+                <label for="disaster-select"
+                       class="nearby-label"
+                       id="disaster-label">
+                    災害の種類
+                </label>
+
+                <select id="disaster-select"
+                        class="nearby-select">
+                    <option value="skhb04">地震</option>
+                    <option value="skhb01">洪水</option>
+                    <option value="skhb05">津波</option>
+                </select>
+
+                <p class="nearby-label" id="mode-label">
+                    検索する範囲
+                </p>
+
+                <label class="nearby-radio">
+                    <input type="radio"
+                           name="search-mode"
+                           value="city"
+                           checked>
+                    <span id="mode-city">
+                        入力した市区町村のみ
+                    </span>
+                </label>
+
+                <label class="nearby-radio">
+                    <input type="radio"
+                           name="search-mode"
+                           value="wide">
+                    <span id="mode-wide">
+                        周辺の市区町村も含める
+                    </span>
+                </label>
+
+                <div id="city-input-box">
+                    <label for="municipality-input"
+                           class="nearby-label"
+                           id="city-label">
+                        市区町村名を入力
+                    </label>
+
+                    <input type="text"
+                           id="municipality-input"
+                           class="nearby-input"
+                           placeholder="例：平塚市"
+                           maxlength="60"
+                           autocomplete="address-level2">
+                </div>
+
+                <p class="nearby-note" id="mode-note">
+                    指定した市区町村の避難場所を探します。
+                </p>
+
+                <button type="button"
+                        id="location-button"
+                        class="nearby-button">
+                    現在地から避難場所を探す
+                </button>
+
+                <p id="search-status" role="status">
+                    条件を選んで検索してください。
+                </p>
+
+                <p id="search-area"></p>
+            </div>
+
+            <div class="nearby-card">
+                <h3 id="map-title">
+                    避難場所の地図
+                </h3>
+
+                <div id="nearby-map"></div>
+
+                <p class="nearby-note" id="map-note">
+                    青い丸は現在地、緑の丸は避難場所です。
+                </p>
+            </div>
+
+            <div class="nearby-card">
+                <h3 id="result-title">
+                    近くの避難場所
+                </h3>
+
+                <p class="nearby-note" id="distance-note">
+                    現在地から直線距離が近い順に表示します。
+                    徒歩ルートはGoogleマップで確認できます。
+                </p>
+
+                <p id="result-count"></p>
+
+                <div id="result-list">
+                    <p id="empty-message">
+                        まだ検索していません。
+                    </p>
+                </div>
+            </div>
+
+            <div class="nearby-card nearby-warning">
+                <h3 id="warning-title">
+                    避難するときの注意
+                </h3>
+
+                <p id="warning-text">
+                    最も近い避難場所が必ず安全とは限りません。
+                    災害の種類や自治体の避難情報を確認してください。
+                    市区町村を越えた避難が必要な場合もあります。
+                    Googleマップの徒歩経路には
+                    浸水や通行止めが反映されない場合があります。
+                </p>
+            </div>
+
+        </section>
+
+        <section class="section">
+            <h2 id="source-title">
+                参考資料
+            </h2>
+
+            <div class="nearby-card">
+                <a class="nearby-source"
+                   id="source-link"
+                   href="https://www.gsi.go.jp/bousaichiri/hinanbasho.html"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    国土地理院：指定緊急避難場所データ
+                </a>
+
+                <p class="nearby-note" id="source-note">
+                    国土地理院が公開する指定緊急避難場所の
+                    データを使用しています。
+                </p>
+            </div>
+        </section>
+
+        <a href="shelter_place1.html"
+           id="back-button"
+           class="back-button">
+            避難場所の確認にもどる
+        </a>
+
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        // ==================================
+        // 1. 6言語対応
+        // ==================================
+
+        const translations = {
+            ja: {
+                label: "災害前に確認する",
+                title: "近くの避難場所を探す",
+                search: "避難場所を検索する",
+                disaster: "災害の種類",
+                types: ["地震", "洪水", "津波"],
+                modeLabel: "検索する範囲",
+                modeCity: "入力した市区町村のみ",
+                modeWide: "周辺の市区町村も含める",
+                cityLabel: "市区町村名を入力",
+                placeholder: "例：平塚市",
+                cityNote: "指定した市区町村の避難場所を探します。",
+                wideNote: "市区町村の境界に関係なく、現在地周辺の避難場所を探します。",
+                button: "現在地から避難場所を探す",
+                initial: "条件を選んで検索してください。",
+                emptyCity: "市区町村名を入力してください。",
+                locating: "現在地を取得しています...",
+                loading: "避難場所を検索しています...",
+                done: "検索が完了しました。",
+                denied: "位置情報を取得できませんでした。位置情報の許可とHTTPS接続を確認してください。",
+                failed: "避難場所データを取得できませんでした。通信環境を確認してください。",
+                none: "該当する避難場所が見つかりませんでした。自治体の公式情報も確認してください。",
+                map: "避難場所の地図",
+                mapNote: "青い丸は現在地、緑の丸は避難場所です。",
+                result: "近くの避難場所",
+                distanceNote: "現在地から直線距離が近い順に表示します。徒歩ルートはGoogleマップで確認できます。",
+                empty: "まだ検索していません。",
+                area: "検索範囲",
+                wideArea: "現在地周辺（市区町村の制限なし）",
+                count: "表示件数",
+                address: "住所",
+                unknownAddress: "住所情報なし",
+                straight: "直線距離",
+                route: "徒歩ルートを確認",
+                warningTitle: "避難するときの注意",
+                warning: "最も近い避難場所が必ず安全とは限りません。災害の種類や自治体の避難情報を確認してください。市区町村を越えた避難が必要な場合もあります。Googleマップの徒歩経路には浸水や通行止めが反映されない場合があります。",
+                source: "参考資料",
+                sourceLink: "国土地理院：指定緊急避難場所データ",
+                sourceNote: "国土地理院が公開する指定緊急避難場所のデータを使用しています。",
+                back: "避難場所の確認にもどる",
+                current: "現在地",
+                unnamed: "避難場所"
+            },
+
+            easy: {
+                label: "さいがいのまえに みる",
+                title: "ちかくの にげる ばしょ",
+                search: "にげる ばしょを さがす",
+                disaster: "さいがいの しゅるい",
+                types: ["じしん", "こうずい", "つなみ"],
+                modeLabel: "さがす はんい",
+                modeCity: "えらんだ まちだけ",
+                modeWide: "ちかくの ほかの まちも みる",
+                cityLabel: "まちの なまえ",
+                placeholder: "れい：平塚市",
+                cityNote: "いれた まちの なかを さがします。",
+                wideNote: "ほかの まちも ふくめて ちかくを さがします。",
+                button: "いま いる ところから さがす",
+                initial: "えらんでから ボタンを おしてください。",
+                emptyCity: "まちの なまえを いれてください。",
+                locating: "いま いる ところを しらべています...",
+                loading: "にげる ばしょを さがしています...",
+                done: "さがしおわりました。",
+                denied: "いま いる ばしょが わかりません。せっていを たしかめてください。",
+                failed: "じょうほうを とれませんでした。",
+                none: "ばしょが みつかりませんでした。まちの じょうほうも みてください。",
+                map: "にげる ばしょの ちず",
+                mapNote: "あおは いま いる ところ、みどりは にげる ばしょです。",
+                result: "ちかくの にげる ばしょ",
+                distanceNote: "いま いる ところから ちかい じゅんに みせます。",
+                empty: "まだ さがしていません。",
+                area: "さがす ばしょ",
+                wideArea: "いま いる ところの ちかく",
+                count: "ばしょの かず",
+                address: "じゅうしょ",
+                unknownAddress: "じゅうしょが わかりません",
+                straight: "ちょくせんの きょり",
+                route: "あるく みちを みる",
+                warningTitle: "にげるときの ちゅうい",
+                warning: "いちばん ちかい ばしょが あんぜんとは かぎりません。ほかの まちに にげることも あります。",
+                source: "さんこう じょうほう",
+                sourceLink: "こくどちりいん：にげる ばしょ",
+                sourceNote: "くにの ひなん じょうほうを つかっています。",
+                back: "まえの ページにもどる",
+                current: "いま いる ところ",
+                unnamed: "にげる ばしょ"
+            },
+
+            en: {
+                label: "Before a disaster",
+                title: "Find Nearby Evacuation Sites",
+                search: "Search evacuation sites",
+                disaster: "Disaster type",
+                types: ["Earthquake", "Flood", "Tsunami"],
+                modeLabel: "Search area",
+                modeCity: "Only the entered municipality",
+                modeWide: "Include nearby municipalities",
+                cityLabel: "Enter municipality",
+                placeholder: "e.g. 平塚市 (Hiratsuka City)",
+                cityNote: "Find sites in the entered municipality.",
+                wideNote: "Find nearby sites across municipal boundaries.",
+                button: "Find sites near my location",
+                initial: "Select conditions and search.",
+                emptyCity: "Please enter a municipality.",
+                locating: "Getting your location...",
+                loading: "Searching for evacuation sites...",
+                done: "Search completed.",
+                denied: "Location unavailable. Check permission and HTTPS.",
+                failed: "Could not load site data. Check your connection.",
+                none: "No matching sites found. Check official local information.",
+                map: "Evacuation map",
+                mapNote: "Blue is your location; green indicates evacuation sites.",
+                result: "Nearby evacuation sites",
+                distanceNote: "Sorted by straight-line distance. Check walking routes in Google Maps.",
+                empty: "Not searched yet.",
+                area: "Search area",
+                wideArea: "Nearby area (no municipality restriction)",
+                count: "Sites shown",
+                address: "Address",
+                unknownAddress: "Address unavailable",
+                straight: "Straight-line distance",
+                route: "View walking route",
+                warningTitle: "Important safety information",
+                warning: "The nearest site is not always safe. Evacuation across municipalities may be necessary. Google Maps may not reflect closures or flooding.",
+                source: "Sources",
+                sourceLink: "GSI: Designated emergency evacuation sites",
+                sourceNote: "Uses published GSI emergency evacuation site data.",
+                back: "Back to evacuation places",
+                current: "Your location",
+                unnamed: "Evacuation site"
+            },
+
+            zh: {
+                label: "灾害前确认",
+                title: "搜索附近的避难场所",
+                search: "搜索避难场所",
+                disaster: "灾害类型",
+                types: ["地震", "洪水", "海啸"],
+                modeLabel: "搜索范围",
+                modeCity: "仅搜索输入的市区町村",
+                modeWide: "包括周边市区町村",
+                cityLabel: "输入市区町村名称",
+                placeholder: "例如：平塚市",
+                cityNote: "搜索输入的市区町村内的避难场所。",
+                wideNote: "不受市区町村边界限制，搜索附近的场所。",
+                button: "搜索当前位置附近的避难场所",
+                initial: "请选择条件后搜索。",
+                emptyCity: "请输入市区町村名称。",
+                locating: "正在获取当前位置...",
+                loading: "正在搜索避难场所...",
+                done: "搜索完成。",
+                denied: "无法获取位置，请检查权限及HTTPS连接。",
+                failed: "无法获取数据，请检查网络。",
+                none: "未找到符合条件的场所，请查看当地政府信息。",
+                map: "避难场所地图",
+                mapNote: "蓝色为当前位置，绿色为避难场所。",
+                result: "附近的避难场所",
+                distanceNote: "按直线距离排序，步行路线请在Google地图中确认。",
+                empty: "尚未搜索。",
+                area: "搜索范围",
+                wideArea: "当前位置周边（不限市区町村）",
+                count: "显示数量",
+                address: "地址",
+                unknownAddress: "无地址信息",
+                straight: "直线距离",
+                route: "查看步行路线",
+                warningTitle: "避难注意事项",
+                warning: "最近的场所不一定安全，有时需要跨市区町村避难。地图可能未反映道路封闭或积水。",
+                source: "参考资料",
+                sourceLink: "日本国土地理院：指定紧急避难场所",
+                sourceNote: "使用公开的指定紧急避难场所数据。",
+                back: "返回避难场所页面",
+                current: "当前位置",
+                unnamed: "避难场所"
+            },
+
+            ne: {
+                label: "विपद् अघि हेर्ने",
+                title: "नजिकका सुरक्षित स्थान खोज्ने",
+                search: "सुरक्षित स्थान खोज्ने",
+                disaster: "विपद्को प्रकार",
+                types: ["भूकम्प", "बाढी", "सुनामी"],
+                modeLabel: "खोजी क्षेत्र",
+                modeCity: "लेखिएको नगरपालिकामा मात्र",
+                modeWide: "वरपरका नगरपालिका पनि",
+                cityLabel: "नगरपालिकाको नाम",
+                placeholder: "उदाहरण: 平塚市",
+                cityNote: "लेखिएको नगरपालिकामा खोज्नुहोस्।",
+                wideNote: "नगरपालिकाको सीमाबाहिर पनि खोज्नुहोस्।",
+                button: "हालको स्थानबाट खोज्ने",
+                initial: "विकल्प छानेर खोज्नुहोस्।",
+                emptyCity: "कृपया नगरपालिकाको नाम लेख्नुहोस्।",
+                locating: "स्थान पत्ता लगाउँदै...",
+                loading: "सुरक्षित स्थान खोज्दै...",
+                done: "खोजी पूरा भयो।",
+                denied: "स्थान पत्ता लागेन। अनुमति र HTTPS जाँच्नुहोस्।",
+                failed: "जानकारी प्राप्त भएन। इन्टरनेट जाँच्नुहोस्।",
+                none: "मिल्दो स्थान भेटिएन। स्थानीय सरकारी सूचना हेर्नुहोस्।",
+                map: "सुरक्षित स्थानको नक्सा",
+                mapNote: "नीलो हालको स्थान हो, हरियो सुरक्षित स्थान हो।",
+                result: "नजिकका सुरक्षित स्थान",
+                distanceNote: "सीधा दूरीको आधारमा क्रमबद्ध छ। हिँड्ने बाटो Google Maps मा हेर्नुहोस्।",
+                empty: "अझै खोजिएको छैन।",
+                area: "खोजी क्षेत्र",
+                wideArea: "हालको स्थान वरपर",
+                count: "देखाइएका स्थान",
+                address: "ठेगाना",
+                unknownAddress: "ठेगाना छैन",
+                straight: "सीधा दूरी",
+                route: "हिँड्ने बाटो हेर्ने",
+                warningTitle: "सुरक्षासम्बन्धी सूचना",
+                warning: "सबैभन्दा नजिकको स्थान सधैँ सुरक्षित हुँदैन। अर्को नगरपालिकामा जानुपर्ने हुन सक्छ। सडक बन्द वा डुबान हुन सक्छ।",
+                source: "स्रोतहरू",
+                sourceLink: "जापानको भूस्थानिक सूचना निकाय",
+                sourceNote: "प्रकाशित आपतकालीन सुरक्षित स्थानको तथ्याङ्क प्रयोग गरिएको छ।",
+                back: "अघिल्लो पृष्ठमा फर्कने",
+                current: "हालको स्थान",
+                unnamed: "सुरक्षित स्थान"
+            },
+
+            ko: {
+                label: "재해 전에 확인하기",
+                title: "가까운 대피 장소 찾기",
+                search: "대피 장소 검색",
+                disaster: "재해 종류",
+                types: ["지진", "홍수", "쓰나미"],
+                modeLabel: "검색 범위",
+                modeCity: "입력한 시구정촌만",
+                modeWide: "주변 시구정촌도 포함",
+                cityLabel: "시구정촌 이름 입력",
+                placeholder: "예: 平塚市",
+                cityNote: "입력한 시구정촌의 대피 장소를 검색합니다.",
+                wideNote: "시구정촌 경계에 관계없이 주변을 검색합니다.",
+                button: "현재 위치에서 대피 장소 찾기",
+                initial: "조건을 선택하고 검색하세요.",
+                emptyCity: "시구정촌 이름을 입력하세요.",
+                locating: "현재 위치 확인 중...",
+                loading: "대피 장소 검색 중...",
+                done: "검색이 완료되었습니다.",
+                denied: "위치를 확인할 수 없습니다. 권한과 HTTPS를 확인하세요.",
+                failed: "데이터를 가져오지 못했습니다. 인터넷 연결을 확인하세요.",
+                none: "해당 장소를 찾지 못했습니다. 지자체 공식 정보를 확인하세요.",
+                map: "대피 장소 지도",
+                mapNote: "파란색은 현재 위치, 녹색은 대피 장소입니다.",
+                result: "가까운 대피 장소",
+                distanceNote: "직선거리 순으로 표시합니다. 도보 경로는 Google 지도에서 확인하세요.",
+                empty: "아직 검색하지 않았습니다.",
+                area: "검색 범위",
+                wideArea: "현재 위치 주변（시구정촌 제한 없음）",
+                count: "표시된 장소",
+                address: "주소",
+                unknownAddress: "주소 정보 없음",
+                straight: "직선거리",
+                route: "도보 경로 확인",
+                warningTitle: "대피 시 주의사항",
+                warning: "가장 가까운 장소가 반드시 안전한 것은 아닙니다. 다른 시구정촌으로 대피해야 할 수도 있습니다. Google 지도에는 도로 통제나 침수가 반영되지 않을 수 있습니다.",
+                source: "참고 자료",
+                sourceLink: "국토지리원: 지정 긴급 대피 장소",
+                sourceNote: "공개된 지정 긴급 대피 장소 데이터를 사용합니다.",
+                back: "대피 장소 페이지로 돌아가기",
+                current: "현재 위치",
+                unnamed: "대피 장소"
+            }
+        };
+
+        // ==================================
+        // 2. 言語設定を反映
+        // ==================================
+
+        const savedLanguage =
+            localStorage.getItem("selectedLanguage") || "ja";
+
+        const lang = translations[savedLanguage]
+            ? savedLanguage : "ja";
+
+        const t = translations[lang];
+
+        document.documentElement.lang =
+            lang === "easy" ? "ja" : lang;
+
+        const textFields = {
+            "page-label": "label",
+            "page-title": "title",
+            "search-title": "search",
+            "disaster-label": "disaster",
+            "mode-label": "modeLabel",
+            "mode-city": "modeCity",
+            "mode-wide": "modeWide",
+            "city-label": "cityLabel",
+            "location-button": "button",
+            "search-status": "initial",
+            "map-title": "map",
+            "map-note": "mapNote",
+            "result-title": "result",
+            "distance-note": "distanceNote",
+            "empty-message": "empty",
+            "warning-title": "warningTitle",
+            "warning-text": "warning",
+            "source-title": "source",
+            "source-link": "sourceLink",
+            "source-note": "sourceNote",
+            "back-button": "back"
+        };
+
+        for (const [id, key] of Object.entries(textFields)) {
+            const element = document.getElementById(id);
+
+            if (element) {
+                element.textContent = t[key];
+            }
+        }
+
+        const disasterSelect =
+            document.getElementById("disaster-select");
+
+        const municipalityInput =
+            document.getElementById("municipality-input");
+
+        const searchButton =
+            document.getElementById("location-button");
+
+        const modeNote =
+            document.getElementById("mode-note");
+
+        const cityInputBox =
+            document.getElementById("city-input-box");
+
+        const resultList =
+            document.getElementById("result-list");
+
+        const resultCount =
+            document.getElementById("result-count");
+
+        const searchArea =
+            document.getElementById("search-area");
+
+        municipalityInput.placeholder = t.placeholder;
+
+        [...disasterSelect.options].forEach((option, index) => {
+            option.textContent = t.types[index];
+        });
+
+        // ==================================
+        // 3. 検索モード
+        // ==================================
+
+        function getSearchMode() {
+            return document.querySelector(
+                'input[name="search-mode"]:checked'
+            ).value;
+        }
+
+        function updateSearchMode() {
+            const cityMode = getSearchMode() === "city";
+
+            cityInputBox.hidden = !cityMode;
+
+            municipalityInput.disabled = !cityMode;
+
+            modeNote.textContent =
+                cityMode ? t.cityNote : t.wideNote;
+        }
+
+        document.querySelectorAll(
+            'input[name="search-mode"]'
+        ).forEach(radio => {
+            radio.addEventListener("change", () => {
+                updateSearchMode();
+
+                // 検索済みなら表示範囲を再計算
+                if (currentPosition && cachedSites.length) {
+                    renderResults();
+                }
+            });
+        });
+
+        updateSearchMode();
+
+        // ==================================
+        // 4. 地図を作成
+        // ==================================
+
+        const map = L.map("nearby-map").setView(
+            [35.327, 139.349],
+            12
+        );
+
+        L.tileLayer(
+            "https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png",
+            {
+                maxZoom: 18,
+                attribution: "地理院タイル"
+            }
+        ).addTo(map);
+
+        const markers = L.layerGroup().addTo(map);
+
+        let currentPosition = null;
+        let cachedSites = [];
+        let searchVersion = 0;
+
+        // ==================================
+        // 5. 距離計算
+        // ==================================
+
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371000;
+            const rad = Math.PI / 180;
+
+            const dLat = (lat2 - lat1) * rad;
+            const dLon = (lon2 - lon1) * rad;
+
+            const a =
+                Math.sin(dLat / 2) ** 2 +
+                Math.cos(lat1 * rad) *
+                Math.cos(lat2 * rad) *
+                Math.sin(dLon / 2) ** 2;
+
+            return R * 2 * Math.atan2(
+                Math.sqrt(a),
+                Math.sqrt(1 - a)
+            );
+        }
+
+        function distanceText(meters) {
+            if (meters < 1000) {
+                return Math.round(meters) + " m";
+            }
+
+            return (meters / 1000).toFixed(2) + " km";
+        }
+
+        // ==================================
+        // 6. 地理院タイルの座標計算
+        // ==================================
+
+        function tileXY(lat, lon, zoom) {
+            const n = 2 ** zoom;
+            const latRad = lat * Math.PI / 180;
+
+            return {
+                x: Math.floor(
+                    (lon + 180) / 360 * n
+                ),
+                y: Math.floor(
+                    (1 - Math.asinh(Math.tan(latRad)) / Math.PI)
+                    / 2 * n
+                )
+            };
+        }
+
+        // ==================================
+        // 7. 国土地理院データを取得
+        // ==================================
+
+        async function fetchSites(type, lat, lon) {
+            const zoom = 10;
+            const center = tileXY(lat, lon, zoom);
+            const requests = [];
+
+            // 現在地周辺の9タイルを取得
+            for (let dx = -1; dx <= 1; dx++) {
+                for (let dy = -1; dy <= 1; dy++) {
+                    const x = center.x + dx;
+                    const y = center.y + dy;
+
+                    if (
+                        x < 0 || x >= 2 ** zoom ||
+                        y < 0 || y >= 2 ** zoom
+                    ) {
+                        continue;
+                    }
+
+                    const url =
+                        "https://cyberjapandata.gsi.go.jp/xyz/" +
+                        type + "/" + zoom + "/" + x + "/" + y + ".geojson";
+
+                    requests.push(
+                        fetch(url).then(async response => {
+                            if (response.status === 404) {
+                                return [];
+                            }
+
+                            if (!response.ok) {
+                                throw new Error("HTTP " + response.status);
+                            }
+
+                            const data = await response.json();
+
+                            return Array.isArray(data.features)
+                                ? data.features
+                                : [];
+                        })
+                    );
+                }
+            }
+
+            const results = await Promise.allSettled(requests);
+
+            const successful = results.filter(
+                result => result.status === "fulfilled"
+            );
+
+            if (!successful.length) {
+                throw new Error("GSI data unavailable");
+            }
+
+            const features =
+                successful.flatMap(result => result.value);
+
+            const unique = new Set();
+            const sites = [];
+
+            for (const feature of features) {
+                if (feature.geometry?.type !== "Point") {
+                    continue;
+                }
+
+                const coords = feature.geometry.coordinates;
+
+                if (
+                    !Array.isArray(coords) ||
+                    coords.length < 2
+                ) {
+                    continue;
+                }
+
+                const siteLon = Number(coords[0]);
+                const siteLat = Number(coords[1]);
+
+                if (
+                    !Number.isFinite(siteLat) ||
+                    !Number.isFinite(siteLon)
+                ) {
+                    continue;
+                }
+
+                const p = feature.properties || {};
+
+                const name = String(
+                    p.name ||
+                    p.NAME ||
+                    p["名称"] ||
+                    p["施設名"] ||
+                    t.unnamed
+                );
+
+                const address = String(
+                    p.address ||
+                    p.ADDRESS ||
+                    p["住所"] ||
+                    p["所在地"] ||
+                    ""
+                ).trim();
+
+                const key =
+                    name + "|" +
+                    siteLat.toFixed(6) + "|" +
+                    siteLon.toFixed(6);
+
+                if (unique.has(key)) {
+                    continue;
+                }
+
+                unique.add(key);
+
+                sites.push({
+                    name,
+                    address,
+                    lat: siteLat,
+                    lon: siteLon,
+                    distance: calculateDistance(
+                        lat, lon, siteLat, siteLon
+                    )
+                });
+            }
+
+            return sites.sort(
+                (a, b) => a.distance - b.distance
+            );
+        }
+
+        // ==================================
+        // 8. 市区町村の表記を統一
+        // ==================================
+
+        function normalizeText(value) {
+            return String(value)
+                .normalize("NFKC")
+                .replace(/\s+/g, "")
+                .replace(/ヶ/g, "ケ")
+                .replace(/ヵ/g, "カ")
+                .toLowerCase()
+                .trim();
+        }
+
+        function normalizeCity(value) {
+            const aliases = {
+                "ひらつかし": "平塚市",
+                "hiratsuka": "平塚市",
+                "hiratsukacity": "平塚市",
+                "平塚": "平塚市"
+            };
+
+            const normalized = normalizeText(value);
+
+            return aliases[normalized] || normalized;
+        }
+
+        function matchesCity(address, city) {
+            if (!address || !city) {
+                return false;
+            }
+
+            return normalizeText(address).includes(
+                normalizeText(normalizeCity(city))
+            );
+        }
+
+        // ==================================
+        // 9. Googleマップ徒歩経路
+        // ==================================
+
+        function walkingRouteURL(site) {
+            const params = new URLSearchParams({
+                api: "1",
+                origin:
+                    currentPosition.lat + "," +
+                    currentPosition.lon,
+                destination:
+                    site.lat + "," + site.lon,
+                travelmode: "walking"
+            });
+
+            return "https://www.google.com/maps/dir/?" +
+                params.toString();
+        }
+
+        // ==================================
+        // 10. 表示用関数
+        // ==================================
+
+        function setStatus(message) {
+            document.getElementById(
+                "search-status"
+            ).textContent = message;
+        }
+
+        function addParagraph(parent, value, className = "") {
+            const p = document.createElement("p");
+
+            p.textContent = value;
+
+            if (className) {
+                p.className = className;
+            }
+
+            parent.appendChild(p);
+        }
+
+        function addMarker(lat, lon, isCurrent = false) {
+            return L.circleMarker(
+                [lat, lon],
+                {
+                    radius: isCurrent ? 9 : 8,
+                    color: "#ffffff",
+                    weight: 2,
+                    fillColor:
+                        isCurrent ? "#1769c2" : "#148344",
+                    fillOpacity: 1
+                }
+            ).addTo(markers);
+        }
+
+        // ==================================
+        // 11. 地図と結果を表示
+        // ==================================
+
+        function renderResults() {
+            if (!currentPosition) {
+                return;
+            }
+
+            markers.clearLayers();
+            resultList.replaceChildren();
+
+            const mode = getSearchMode();
+            const city = municipalityInput.value.trim();
+
+            // 市区町村内なら住所で絞り込む
+            // 広域検索なら市区町村で絞らない
+            let filtered;
+
+            if (mode === "city") {
+                if (!city) {
+                    setStatus(t.emptyCity);
+                    municipalityInput.focus();
+                    return;
+                }
+
+                filtered = cachedSites.filter(site =>
+                    matchesCity(site.address, city)
+                );
+
+            } else {
+                filtered = cachedSites;
+            }
+
+            // 近い順で最大10件
+            const shown = filtered
+                .slice()
+                .sort((a, b) => a.distance - b.distance)
+                .slice(0, 10);
+
+            searchArea.textContent =
+                t.area + "：" + (
+                    mode === "city" ? city : t.wideArea
+                );
+
+            resultCount.textContent =
+                t.count + "：" + shown.length;
+
+            const bounds = [
+                [currentPosition.lat, currentPosition.lon]
+            ];
+
+            // 現在地は青
+            addMarker(
+                currentPosition.lat,
+                currentPosition.lon,
+                true
+            ).bindPopup(t.current);
+
+            if (!shown.length) {
+                addParagraph(resultList, t.none);
+
+                map.setView(
+                    [currentPosition.lat, currentPosition.lon],
+                    13
+                );
+
+                return;
+            }
+
+            shown.forEach((site, index) => {
+                const address =
+                    site.address || t.unknownAddress;
+
+                const url = walkingRouteURL(site);
+
+                // 避難場所は緑
+                const marker = addMarker(
+                    site.lat, site.lon
+                );
+
+                const popup = document.createElement("div");
+
+                const name = document.createElement("strong");
+                name.textContent = site.name;
+                popup.appendChild(name);
+
+                addParagraph(
+                    popup,
+                    t.address + "：" + address
+                );
+
+                addParagraph(
+                    popup,
+                    t.straight + "：" + distanceText(
+                        site.distance
+                    )
+                );
+
+                const popupLink =
+                    document.createElement("a");
+
+                popupLink.href = url;
+                popupLink.target = "_blank";
+                popupLink.rel = "noopener noreferrer";
+                popupLink.className =
+                    "nearby-popup-link";
+                popupLink.textContent = t.route;
+
+                popup.appendChild(popupLink);
+                marker.bindPopup(popup);
+
+                // 避難場所の一覧
+                const card = document.createElement("div");
+                card.className = "nearby-result";
+
+                const title = document.createElement("h3");
+                title.textContent =
+                    (index + 1) + ". " + site.name;
+
+                card.appendChild(title);
+
+                addParagraph(
+                    card,
+                    t.address + "：" + address
+                );
+
+                addParagraph(
+                    card,
+                    t.straight + "：" + distanceText(
+                        site.distance
+                    ),
+                    "nearby-distance"
+                );
+
+                const routeButton =
+                    document.createElement("a");
+
+                routeButton.className = "nearby-button";
+                routeButton.href = url;
+                routeButton.target = "_blank";
+                routeButton.rel = "noopener noreferrer";
+                routeButton.textContent = t.route;
+
+                card.appendChild(routeButton);
+                resultList.appendChild(card);
+
+                bounds.push([site.lat, site.lon]);
+            });
+
+            map.fitBounds(bounds, {
+                padding: [25, 25],
+                maxZoom: 14
+            });
+        }
+
+        // ==================================
+        // 12. 避難場所データの検索
+        // ==================================
+
+        async function searchSites() {
+            if (!currentPosition) {
+                return;
+            }
+
+            const mode = getSearchMode();
+            const city = municipalityInput.value.trim();
+
+            if (mode === "city" && !city) {
+                setStatus(t.emptyCity);
+                municipalityInput.focus();
+                return;
+            }
+
+            const requestId = ++searchVersion;
+
+            searchButton.disabled = true;
+            setStatus(t.loading);
+
+            resultList.replaceChildren();
+            resultCount.textContent = "";
+
+            try {
+                cachedSites = await fetchSites(
+                    disasterSelect.value,
+                    currentPosition.lat,
+                    currentPosition.lon
+                );
+
+                if (requestId !== searchVersion) {
+                    return;
+                }
+
+                renderResults();
+                setStatus(t.done);
+
+            } catch (error) {
+                if (requestId !== searchVersion) {
+                    return;
+                }
+
+                console.error(error);
+                setStatus(t.failed);
+
+                resultList.replaceChildren();
+                resultCount.textContent = "";
+
+            } finally {
+                if (requestId === searchVersion) {
+                    searchButton.disabled = false;
+                }
+            }
+        }
+
+        // ==================================
+        // 13. 現在地の取得
+        // ==================================
+
+        function getCurrentLocation() {
+            const mode = getSearchMode();
+
+            if (
+                mode === "city" &&
+                !municipalityInput.value.trim()
+            ) {
+                setStatus(t.emptyCity);
+                municipalityInput.focus();
+                return;
+            }
+
+            if (!navigator.geolocation) {
+                setStatus(t.denied);
+                return;
+            }
+
+            ++searchVersion;
+
+            searchButton.disabled = true;
+            setStatus(t.locating);
+
+            navigator.geolocation.getCurrentPosition(
+                position => {
+                    currentPosition = {
+                        lat: position.coords.latitude,
+                        lon: position.coords.longitude
+                    };
+
+                    searchButton.disabled = false;
+                    searchSites();
+                },
+
+                error => {
+                    console.error(error);
+                    searchButton.disabled = false;
+                    setStatus(t.denied);
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 0
+                }
+            );
+        }
+
+        // ==================================
+        // 14. ボタン操作
+        // ==================================
+
+        // 検索ボタン
+        searchButton.addEventListener(
+            "click",
+            getCurrentLocation
+        );
+
+        // 災害の種類を変更したら再検索
+        disasterSelect.addEventListener(
+            "change",
+            () => {
+                if (currentPosition) {
+                    searchSites();
+                }
+            }
+        );
+
+        // 市区町村名を入力してEnter
+        municipalityInput.addEventListener(
+            "keydown",
+            event => {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    getCurrentLocation();
+                }
+            }
+        );
+
+        // 市区町村名を編集した場合
+        municipalityInput.addEventListener(
+            "change",
+            () => {
+                if (
+                    currentPosition &&
+                    cachedSites.length &&
+                    getSearchMode() === "city"
+                ) {
+                    renderResults();
+                }
+            }
+        );
+
+        // 地図のレイアウト
+        window.addEventListener("load", () => {
+            map.invalidateSize();
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,754 @@
+﻿
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>防災用語</title>
+    <link rel="stylesheet" href="style1.css">
+
+    <style>
+        .term-intro {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .term-group {
+            margin-bottom: 26px;
+        }
+
+            .term-group h2 {
+                margin-bottom: 14px;
+            }
+
+        .term-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .term-card {
+            background: white;
+            border: 2px solid #d6e3da;
+            border-radius: 13px;
+            padding: 16px 18px;
+            box-sizing: border-box;
+        }
+
+        .term-title {
+            font-size: 17px;
+            font-weight: bold;
+            color: #116336;
+            margin: 0 0 8px;
+            line-height: 1.5;
+        }
+
+        .term-text {
+            color: #253449;
+            font-size: 15px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .term-important {
+            border-left: 5px solid #116336;
+        }
+
+        .term-reference {
+            background: white;
+            border: 1px solid #d6e3da;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+            .term-reference p {
+                font-size: 14px;
+                color: #555;
+                line-height: 1.8;
+            }
+
+            .term-reference ul {
+                padding-left: 22px;
+            }
+
+            .term-reference li {
+                margin-bottom: 12px;
+                line-height: 1.7;
+            }
+
+            .term-reference a {
+                color: #116336;
+                overflow-wrap: anywhere;
+            }
+
+        .term-note {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .term-count {
+            font-size: 14px;
+            color: #116336;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+
+        <header class="header">
+            <p class="label" id="terms-label">
+                災害前に確認する
+            </p>
+            <h1 id="terms-title">防災用語</h1>
+        </header>
+
+        <section class="section">
+            <p class="term-intro" id="terms-intro">
+                災害のニュースや避難情報で使われる
+                言葉の意味を確認しましょう。
+            </p>
+            <p class="term-count" id="terms-count"></p>
+        </section>
+
+        <section class="section term-group">
+            <h2 id="evacuation-title">
+                避難に関する言葉
+            </h2>
+            <div class="term-list" id="evacuation-list"></div>
+        </section>
+
+        <section class="section term-group">
+            <h2 id="warning-title">
+                警報・避難情報
+            </h2>
+            <div class="term-list" id="warning-list"></div>
+        </section>
+
+        <section class="section term-group">
+            <h2 id="disaster-title">
+                災害の種類・特徴
+            </h2>
+            <div class="term-list" id="disaster-list"></div>
+        </section>
+
+        <section class="section term-group">
+            <h2 id="life-title">
+                災害時の生活に関する言葉
+            </h2>
+            <div class="term-list" id="life-list"></div>
+        </section>
+
+        <section class="section">
+            <h2 id="reference-title">
+                参考資料
+            </h2>
+
+            <div class="term-reference">
+                <p id="reference-note">
+                    このページの説明は、気象庁や
+                    防災庁などの公式資料を参考に、
+                    分かりやすくまとめています。
+                </p>
+
+                <ul>
+                    <li>
+                        <a href="https://www.bousai.go.jp/oukyu/hinanjouhou/r3_hinanjouhou_guideline/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="reference-1">
+                            防災庁：避難情報に関するガイドライン
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.jma.go.jp/jma/kishou/know/bosai/keiho-update2026/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="reference-2">
+                            気象庁：新たな防災気象情報について
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.jma.go.jp/jma/kishou/know/jishin/joho/tsunamiinfo.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="reference-3">
+                            気象庁：津波警報・注意報について
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.bousai.go.jp/taisaku/hinanbasyo.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="reference-4">
+                            防災庁：避難場所に関すること
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <p class="term-note" id="terms-note">
+                ※ 実際に災害が発生したときは、
+                この用語集だけで判断せず、
+                自治体や気象庁の最新情報を確認してください。
+            </p>
+        </section>
+
+        <a class="back-button"
+           href="index1.html"
+           id="back-button">
+            トップページにもどる
+        </a>
+
+    </main>
+
+    <script>
+        // ========================================
+        // 1. ページ全体の6言語翻訳
+        // ========================================
+
+        const pageTranslations = {
+            ja: {
+                label: "災害前に確認する",
+                title: "防災用語",
+                intro: "災害のニュースや避難情報で使われる言葉の意味を確認しましょう。",
+                evacuation: "避難に関する言葉",
+                warning: "警報・避難情報",
+                disaster: "災害の種類・特徴",
+                life: "災害時の生活に関する言葉",
+                count: "用語数",
+                reference: "参考資料",
+                referenceNote: "このページの説明は、気象庁や防災庁などの公式資料を参考に、分かりやすくまとめています。",
+                references: [
+                    "防災庁：避難情報に関するガイドライン",
+                    "気象庁：新たな防災気象情報について",
+                    "気象庁：津波警報・注意報について",
+                    "防災庁：避難場所に関すること"
+                ],
+                note: "※ 実際に災害が発生したときは、この用語集だけで判断せず、自治体や気象庁の最新情報を確認してください。",
+                back: "トップページにもどる"
+            },
+
+            easy: {
+                label: "さいがいのまえに みる",
+                title: "ぼうさいのことば",
+                intro: "さいがいの ニュースに でてくる ことばを せつめいします。",
+                evacuation: "にげる ときの ことば",
+                warning: "あぶないことを しらせる ことば",
+                disaster: "さいがいの ことば",
+                life: "さいがいの ときの せいかつ",
+                count: "ことばの かず",
+                reference: "じょうほうの もと",
+                referenceNote: "くにの こうしきの じょうほうを さんこうに して つくりました。",
+                references: [
+                    "ぼうさいちょう：ひなんの じょうほう",
+                    "きしょうちょう：あたらしい ぼうさいの じょうほう",
+                    "きしょうちょう：つなみの じょうほう",
+                    "ぼうさいちょう：にげる ばしょ"
+                ],
+                note: "※ さいがいの ときは、やくしょや きしょうちょうの あたらしい じょうほうを みてください。",
+                back: "トップページにもどる"
+            },
+
+            en: {
+                label: "Before a disaster",
+                title: "Disaster Prevention Terms",
+                intro: "Learn important words used in disaster news and evacuation information.",
+                evacuation: "Evacuation terms",
+                warning: "Warnings and evacuation information",
+                disaster: "Types and features of disasters",
+                life: "Life during a disaster",
+                count: "Number of terms",
+                reference: "Sources",
+                referenceNote: "These explanations are simplified from official Japanese disaster information.",
+                references: [
+                    "Japan Disaster Management Agency: Evacuation guidelines",
+                    "Japan Meteorological Agency: Updated weather warnings",
+                    "Japan Meteorological Agency: Tsunami warnings",
+                    "Japan Disaster Management Agency: Evacuation sites"
+                ],
+                note: "During an actual disaster, always check the latest information from local authorities and the Japan Meteorological Agency.",
+                back: "Back to top page"
+            },
+
+            zh: {
+                label: "灾害前确认",
+                title: "防灾用语",
+                intro: "了解灾害新闻和避难信息中常见的词语。",
+                evacuation: "避难相关用语",
+                warning: "警报与避难信息",
+                disaster: "灾害类型与特点",
+                life: "灾害期间的生活",
+                count: "词语数量",
+                reference: "参考资料",
+                referenceNote: "本页面参考日本政府官方防灾资料，并进行了简明说明。",
+                references: [
+                    "日本防灾厅：避难信息指南",
+                    "日本气象厅：新版防灾气象信息",
+                    "日本气象厅：海啸警报与注意报",
+                    "日本防灾厅：避难场所"
+                ],
+                note: "实际发生灾害时，请务必确认当地政府和日本气象厅发布的最新信息。",
+                back: "返回首页"
+            },
+
+            ne: {
+                label: "विपद् अघि हेर्ने",
+                title: "विपद् सम्बन्धी शब्दहरू",
+                intro: "विपद् समाचार र सुरक्षित स्थानसम्बन्धी सूचनामा प्रयोग हुने महत्त्वपूर्ण शब्दहरू बुझ्नुहोस्।",
+                evacuation: "सुरक्षित स्थानमा जाने शब्दहरू",
+                warning: "चेतावनी र आपतकालीन सूचना",
+                disaster: "विपद्का प्रकार र विशेषता",
+                life: "विपद्को समयमा जीवन",
+                count: "शब्दहरूको संख्या",
+                reference: "जानकारीका स्रोतहरू",
+                referenceNote: "यी विवरण जापानका आधिकारिक विपद् स्रोतहरूका आधारमा सरल बनाइएका हुन्।",
+                references: [
+                    "जापान विपद् व्यवस्थापन निकाय: सुरक्षित स्थानसम्बन्धी निर्देशिका",
+                    "जापान मौसम विज्ञान निकाय: नयाँ मौसम चेतावनी",
+                    "जापान मौसम विज्ञान निकाय: सुनामी चेतावनी",
+                    "जापान विपद् व्यवस्थापन निकाय: सुरक्षित स्थान"
+                ],
+                note: "विपद्को समयमा स्थानीय सरकार र जापान मौसम विज्ञान निकायको पछिल्लो सूचना हेर्नुहोस्।",
+                back: "मुख्य पृष्ठमा फर्कने"
+            },
+
+            ko: {
+                label: "재해 전에 확인하기",
+                title: "방재 용어",
+                intro: "재해 뉴스와 대피 정보에서 사용하는 중요한 단어를 알아보세요.",
+                evacuation: "대피 관련 용어",
+                warning: "경보 및 대피 정보",
+                disaster: "재해의 종류와 특징",
+                life: "재해 시 생활 관련 용어",
+                count: "용어 수",
+                reference: "참고 자료",
+                referenceNote: "이 페이지는 일본 정부의 공식 방재 자료를 참고하여 쉽게 정리했습니다.",
+                references: [
+                    "일본 방재청: 대피 정보 지침",
+                    "일본 기상청: 새로운 방재 기상 정보",
+                    "일본 기상청: 쓰나미 경보 및 주의보",
+                    "일본 방재청: 대피 장소"
+                ],
+                note: "실제 재해가 발생하면 지자체와 일본 기상청의 최신 정보를 반드시 확인하세요.",
+                back: "첫 화면으로 돌아가기"
+            }
+        };
+
+        // ========================================
+        // 2. 防災用語データ
+        // 各言語は [用語, 説明] の順番
+        // ========================================
+
+        const terms = [
+
+            // -------- 避難関連：7語 --------
+
+            {
+                id: "hinan",
+                category: "evacuation",
+                ja: ["避難", "危険な場所から離れ、安全を確保することです。安全な場所へ移動するほか、安全な建物内にとどまる場合もあります。"],
+                easy: ["ひなん", "あぶない ばしょから はなれて、あんぜんに なることです。あんぜんな ばしょへ いったり、たてものの なかに いたり します。"],
+                en: ["Evacuation", "Taking action to stay safe from danger. This may mean moving to a safer place or staying in a safe part of a building."],
+                zh: ["避难", "采取行动远离危险、确保安全，包括前往安全地点或留在建筑物内的安全区域。"],
+                ne: ["सुरक्षित स्थानमा जाने (Evacuation)", "खतराबाट बच्न सुरक्षित स्थानमा जाने वा सुरक्षित भवनभित्र रहने कार्य।"],
+                ko: ["대피", "위험을 피하고 안전을 확보하는 행동입니다. 안전한 장소로 이동하거나 건물 안의 안전한 곳에 머무를 수도 있습니다."]
+            },
+
+            {
+                id: "hinanjyo",
+                category: "evacuation",
+                ja: ["指定避難所", "自宅で生活できなくなった人などが、一時的に滞在して生活するために自治体が指定した施設です。"],
+                easy: ["してい ひなんじょ", "いえで くらせない ときに、しばらく すごす ための ばしょです。"],
+                en: ["Designated evacuation shelter", "A facility designated by local authorities where people can temporarily stay when they cannot live at home."],
+                zh: ["指定避难所", "由地方政府指定、供无法在家生活的人临时停留和生活的设施。"],
+                ne: ["तोकिएको आश्रयस्थल", "घरमा बस्न नसक्ने व्यक्तिले केही समय बस्न सक्ने स्थानीय सरकारले तोकेको भवन।"],
+                ko: ["지정 대피소", "집에서 생활할 수 없는 사람들이 일정 기간 머물 수 있도록 지자체가 지정한 시설입니다."]
+            },
+
+            {
+                id: "hinanbasho",
+                category: "evacuation",
+                important: true,
+                ja: ["指定緊急避難場所", "津波・洪水・地震などの危険から緊急的に逃れるための場所です。対応する災害の種類を確認する必要があります。"],
+                easy: ["してい きんきゅう ひなんばしょ", "つなみや こうずいなどから、すぐ にげる ための ばしょです。さいがいの しゅるいを かくにんします。"],
+                en: ["Designated emergency evacuation site", "A place for immediate escape from dangers such as tsunamis, floods or earthquakes. Check which hazards the site is designated for."],
+                zh: ["指定紧急避难场所", "在海啸、洪水或地震等危险发生时紧急避险的地点。需要确认该场所适用的灾害类型。"],
+                ne: ["तोकिएको आपतकालीन सुरक्षित स्थान", "सुनामी, बाढी वा भूकम्पजस्ता खतराबाट तुरुन्त बच्न जाने स्थान। कुन विपद्का लागि उपयुक्त हो जाँच्नुहोस्।"],
+                ko: ["지정 긴급 대피 장소", "쓰나미·홍수·지진 등의 위험에서 긴급히 피하는 장소입니다. 해당 장소가 어떤 재해에 대응하는지 확인해야 합니다."]
+            },
+
+            {
+                id: "level",
+                category: "evacuation",
+                important: true,
+                ja: ["警戒レベル", "大雨などの災害の危険度と避難行動の目安を、1から5の5段階で示すものです。レベル4までに危険な場所から全員避難することが基本です。"],
+                easy: ["けいかい レベル", "さいがいの あぶなさを 1から5で しらせます。レベル4までに あぶない ばしょから にげます。"],
+                en: ["Alert level", "A five-level scale showing danger and recommended action during disasters such as heavy rain. Everyone in a dangerous area should evacuate by Level 4."],
+                zh: ["警戒等级", "通过1至5级表示大雨等灾害的危险程度及应采取的行动。处于危险地区的人员应在4级之前完成避难。"],
+                ne: ["सतर्कता स्तर", "१ देखि ५ सम्मको स्तरले विपद्को खतरा र गर्नुपर्ने कार्य देखाउँछ। जोखिमयुक्त ठाउँका सबै व्यक्तिले स्तर ४ सम्ममा सुरक्षित स्थानमा जानुपर्छ।"],
+                ko: ["경계 레벨", "호우 등 재해의 위험도와 대피 행동을 1~5단계로 나타냅니다. 위험한 장소에 있는 모든 사람은 레벨 4까지 대피해야 합니다."]
+            },
+
+            {
+                id: "elderly",
+                category: "evacuation",
+                important: true,
+                ja: ["高齢者等避難（警戒レベル3）", "高齢者や障害のある人など、避難に時間がかかる人は危険な場所から避難する段階です。ほかの人も準備を進めます。"],
+                easy: ["こうれいしゃとう ひなん（レベル3）", "にげるのに じかんが かかる ひとは にげます。ほかの ひとも じゅんびします。"],
+                en: ["Evacuation of older people and others (Level 3)", "People who need more time to evacuate should leave dangerous areas. Others should prepare to evacuate."],
+                zh: ["老年人等避难（警戒等级3）", "老年人、残障人士等需要较长避难时间的人应离开危险地区，其他人员也应开始准备。"],
+                ne: ["वृद्ध तथा सहायता चाहिने व्यक्तिको निकासी (स्तर ३)", "सुरक्षित स्थानमा जान बढी समय चाहिने व्यक्तिले जोखिमयुक्त क्षेत्र छोड्नुपर्छ। अरूले पनि तयारी गर्नुपर्छ।"],
+                ko: ["고령자 등 대피(경계 레벨 3)", "대피에 시간이 필요한 고령자나 장애인 등은 위험한 장소에서 대피해야 합니다. 다른 사람들도 대피를 준비합니다."]
+            },
+
+            {
+                id: "instruction",
+                category: "evacuation",
+                important: true,
+                ja: ["避難指示（警戒レベル4）", "危険な場所にいる人は全員避難する段階です。避難場所などへ安全に移動してください。"],
+                easy: ["ひなん しじ（レベル4）", "あぶない ばしょに いる ひとは、みんな にげてください。"],
+                en: ["Evacuation order (Level 4)", "Everyone in a dangerous area should evacuate. Move to a safe place as soon as possible."],
+                zh: ["避难指示（警戒等级4）", "处于危险地区的所有人员都应避难，请尽快转移到安全地点。"],
+                ne: ["स्थान खाली गर्ने आदेश (स्तर ४)", "जोखिमयुक्त क्षेत्रमा रहेका सबै व्यक्तिले सुरक्षित स्थानमा जानुपर्छ।"],
+                ko: ["대피 지시(경계 레벨 4)", "위험한 장소에 있는 모든 사람은 대피해야 합니다. 가능한 한 빨리 안전한 장소로 이동하세요."]
+            },
+
+            {
+                id: "emergency",
+                category: "evacuation",
+                important: true,
+                ja: ["緊急安全確保（警戒レベル5）", "災害が発生または切迫し、命が危険な状況です。移動が危険な場合は、建物の上階など少しでも安全な場所で直ちに命を守る行動を取ります。必ず発令される情報ではありません。"],
+                easy: ["きんきゅう あんぜん かくほ（レベル5）", "いのちが あぶないです。そとに でると あぶない ときは、たてものの うえの かいなど、すこしでも あんぜんな ばしょへ いきます。"],
+                en: ["Emergency safety measures (Level 5)", "A disaster is occurring or imminent. Protect your life immediately. If going outside is dangerous, move to a safer place such as an upper floor. This alert is not always issued."],
+                zh: ["紧急确保安全（警戒等级5）", "灾害已经发生或迫在眉睫，生命面临危险。若外出危险，应立即前往建筑物上层等相对安全的地方。该信息不一定会发布。"],
+                ne: ["तत्काल जीवन सुरक्षा (स्तर ५)", "विपद् भइरहेको वा हुनै लागेको अवस्था हो। बाहिर जान जोखिमपूर्ण भए भवनको माथिल्लो तलाजस्ता तुलनात्मक रूपमा सुरक्षित ठाउँमा तुरुन्त जानुहोस्। यो सूचना सधैँ जारी हुँदैन।"],
+                ko: ["긴급 안전 확보(경계 레벨 5)", "재해가 발생했거나 임박해 생명이 위험한 상황입니다. 밖으로 나가는 것이 위험하면 건물의 위층 등 조금이라도 안전한 곳에서 즉시 생명을 지키세요. 반드시 발표되는 정보는 아닙니다."]
+            },
+
+            // -------- 警報関連：5語 --------
+
+            {
+                id: "keihou",
+                category: "warning",
+                ja: ["警報", "重大な災害が起こるおそれがあるときに、注意や警戒を呼びかける情報です。種類や警戒レベルも確認してください。"],
+                easy: ["けいほう", "おおきな さいがいが おこるかもしれない ときに でる じょうほうです。"],
+                en: ["Warning", "An official alert issued when a serious disaster may occur. Check the warning type and alert level."],
+                zh: ["警报", "当可能发生严重灾害时发布的警戒信息。请同时确认警报种类和警戒等级。"],
+                ne: ["चेतावनी", "गम्भीर विपद् हुन सक्ने अवस्थामा जारी गरिने आधिकारिक सूचना। चेतावनीको प्रकार र स्तर जाँच्नुहोस्।"],
+                ko: ["경보", "중대한 재해가 발생할 우려가 있을 때 발표하는 정보입니다. 종류와 경계 레벨도 확인하세요."]
+            },
+
+            {
+                id: "chuihou",
+                category: "warning",
+                ja: ["注意報", "災害が起こるおそれがあるときに、注意を呼びかける情報です。今後の情報も確認してください。"],
+                easy: ["ちゅういほう", "さいがいが おこるかもしれません。これからの じょうほうも みてください。"],
+                en: ["Advisory", "An official notice that hazardous weather or conditions may cause a disaster. Continue checking updates."],
+                zh: ["注意报", "当存在发生灾害的可能性时发布的提醒信息。请持续关注最新消息。"],
+                ne: ["सावधानी सूचना", "विपद् हुन सक्ने अवस्थामा सावधान गराउने सूचना। नयाँ जानकारी जाँचिरहनुहोस्।"],
+                ko: ["주의보", "재해가 발생할 우려가 있을 때 주의를 당부하는 정보입니다. 최신 소식을 계속 확인하세요."]
+            },
+
+            {
+                id: "tsunamiwarning",
+                category: "warning",
+                important: true,
+                ja: ["津波警報・大津波警報", "危険な津波が予想されるときに発表されます。沿岸部や川沿いにいる人は、直ちに高台や津波避難ビルなど安全な場所へ避難してください。"],
+                easy: ["つなみ けいほう・おおつなみ けいほう", "あぶない つなみが きます。うみや かわの ちかくから、すぐ たかい ところへ にげてください。"],
+                en: ["Tsunami warning / Major tsunami warning", "Dangerous tsunamis are expected. Immediately leave coastal and riverside areas for high ground or a designated tsunami evacuation building."],
+                zh: ["海啸警报・大海啸警报", "预计将发生危险海啸。沿海或河流附近人员应立即前往高处或指定的海啸避难建筑。"],
+                ne: ["सुनामी चेतावनी / ठूलो सुनामी चेतावनी", "खतरनाक सुनामी आउन सक्छ। समुद्र वा नदी नजिक भए तुरुन्त अग्लो र सुरक्षित ठाउँमा जानुहोस्।"],
+                ko: ["쓰나미 경보·대형 쓰나미 경보", "위험한 쓰나미가 예상됩니다. 해안이나 강 주변에서는 즉시 높은 곳 또는 쓰나미 대피 건물로 대피하세요."]
+            },
+
+            {
+                id: "earthquakealert",
+                category: "warning",
+                ja: ["緊急地震速報", "強い揺れが来ると予想されるときに、できるだけ早く知らせる情報です。揺れが来るまで時間がない場合もあるため、すぐに身を守ってください。"],
+                easy: ["きんきゅう じしん そくほう", "つよい じしんが くるかもしれません。すぐ あたまや からだを まもります。"],
+                en: ["Earthquake Early Warning", "A warning that strong shaking may arrive soon. Protect yourself immediately; there may be little or no time before the shaking."],
+                zh: ["紧急地震速报", "预测强烈摇晃即将到来时发出的紧急信息。可能没有充足时间，请立即保护自身安全。"],
+                ne: ["भूकम्पको पूर्वचेतावनी", "कडा कम्पन आउन सक्ने सूचना। समय धेरै नहुन सक्छ, त्यसैले तुरुन्त आफ्नो शरीर जोगाउनुहोस्।"],
+                ko: ["긴급 지진 속보", "강한 흔들림이 곧 올 것으로 예상될 때 알려 주는 정보입니다. 시간이 거의 없을 수 있으니 즉시 몸을 보호하세요."]
+            },
+
+            {
+                id: "heavyRain",
+                category: "warning",
+                ja: ["レベル3大雨警報", "2026年5月からの防災気象情報の一つです。大雨による災害の危険が高まっていることを示します。自治体の避難情報と合わせて確認してください。"],
+                easy: ["レベル3 おおあめ けいほう", "おおあめで あぶなく なっています。やくしょの ひなんの じょうほうも みてください。"],
+                en: ["Level 3 Heavy Rain Warning", "A weather warning used since May 2026 indicating an increased risk from heavy rain. Also check evacuation information from local authorities."],
+                zh: ["3级大雨警报", "2026年5月起使用的气象信息，表示大雨灾害风险正在升高。请同时确认地方政府的避难信息。"],
+                ne: ["स्तर ३ भारी वर्षा चेतावनी", "सन् २०२६ मेदेखि प्रयोग हुने चेतावनी। भारी वर्षाका कारण जोखिम बढेको जनाउँछ। स्थानीय सरकारको निकासी सूचना पनि हेर्नुहोस्।"],
+                ko: ["레벨 3 호우 경보", "2026년 5월부터 사용되는 기상 정보로, 폭우에 따른 재해 위험이 높아졌음을 알립니다. 지자체의 대피 정보도 확인하세요."]
+            },
+
+            // -------- 災害関連：8語 --------
+
+            {
+                id: "yoshin",
+                category: "disaster",
+                ja: ["余震", "大きな地震のあと、その周辺で続いて起こる地震です。繰り返し揺れることがあるため注意が必要です。"],
+                easy: ["よしん", "おおきな じしんの あとに、また じしんが おこることです。"],
+                en: ["Aftershock", "An earthquake that occurs near the area of a previous large earthquake. Further shaking may follow."],
+                zh: ["余震", "大地震之后在附近区域继续发生的地震，可能出现反复摇晃。"],
+                ne: ["परकम्प", "ठूलो भूकम्पपछि नजिकैको क्षेत्रमा आउने अर्को भूकम्प। फेरि कम्पन आउन सक्छ।"],
+                ko: ["여진", "큰 지진이 발생한 뒤 그 주변에서 이어지는 지진입니다. 다시 흔들릴 수 있으니 주의하세요."]
+            },
+
+            {
+                id: "tsunami",
+                category: "disaster",
+                ja: ["津波", "海底で起きた地震などによって発生し、沿岸や川に押し寄せる大きな水の流れです。繰り返し来ることがあります。"],
+                easy: ["つなみ", "うみの そこに じしんが おこると、うみの みずが おしよせることが あります。なんども くることが あります。"],
+                en: ["Tsunami", "Powerful waves and currents caused by events such as undersea earthquakes. They can travel inland and arrive repeatedly."],
+                zh: ["海啸", "海底地震等引发的大规模海水运动，可能冲向沿岸和河流，并多次来袭。"],
+                ne: ["सुनामी", "समुद्रमुनिको भूकम्पजस्ता घटनाले आउने शक्तिशाली छाल तथा पानीको बहाव। यो पटकपटक आउन सक्छ।"],
+                ko: ["쓰나미", "해저 지진 등으로 발생해 해안과 강으로 밀려오는 강한 물결입니다. 여러 번 밀려올 수 있습니다."]
+            },
+
+            {
+                id: "shindo",
+                category: "disaster",
+                ja: ["震度", "ある場所で地震の揺れがどれくらい強かったかを示す数値です。日本では震度0から7までの10段階があります。"],
+                easy: ["しんど", "その ばしょが どれくらい つよく ゆれたかを あらわす すうじです。"],
+                en: ["Seismic intensity (Shindo)", "A measure of how strongly the ground shakes at a particular location. Japan uses ten intensity categories from 0 to 7."],
+                zh: ["震度", "表示某一地点地震摇晃强度的数值。日本使用从0到7的10个震度等级。"],
+                ne: ["कम्पन तीव्रता (Shindo)", "कुनै स्थानमा जमिन कति बलियो हल्लियो भन्ने मापन। जापानमा ० देखि ७ सम्मका १० श्रेणी छन्।"],
+                ko: ["진도", "특정 장소에서 지진으로 얼마나 강하게 흔들렸는지 나타내는 수치입니다. 일본은 0부터 7까지 10단계로 구분합니다."]
+            },
+
+            {
+                id: "magnitude",
+                category: "disaster",
+                ja: ["マグニチュード", "地震そのものの規模を表す数値です。同じ地震でも、場所によって震度は異なります。"],
+                easy: ["マグニチュード", "じしん そのものの おおきさを あらわす すうじです。しんどとは ちがいます。"],
+                en: ["Magnitude", "A number representing the overall size of an earthquake. It is different from seismic intensity, which varies by location."],
+                zh: ["震级（Magnitude）", "表示地震本身规模的数值。与不同地点可能不同的震度并不相同。"],
+                ne: ["म्याग्निच्युड", "भूकम्पको समग्र आकार जनाउने संख्या। स्थानअनुसार फरक हुने कम्पन तीव्रताभन्दा यो अलग हो।"],
+                ko: ["매그니튜드(규모)", "지진 자체의 크기를 나타내는 수치입니다. 장소마다 달라지는 진도와는 다릅니다."]
+            },
+
+            {
+                id: "flood",
+                category: "disaster",
+                ja: ["洪水", "大雨などによって川の水が増え、あふれたりすることで起こる災害です。"],
+                easy: ["こうずい", "おおあめで かわの みずが ふえて、あふれることです。"],
+                en: ["Flood", "A disaster caused by rising river water that may overflow its banks, often after heavy rain."],
+                zh: ["洪水", "大雨等导致河流水位上涨、河水溢出而引发的灾害。"],
+                ne: ["बाढी", "ठूलो वर्षापछि नदीमा पानी बढेर बाहिर फैलिँदा हुने विपद्।"],
+                ko: ["홍수", "폭우 등으로 강물이 불어나 넘치면서 발생하는 재해입니다."]
+            },
+
+            {
+                id: "landslide",
+                category: "disaster",
+                ja: ["土砂災害", "大雨や地震などによって、崖が崩れたり、土や石が流れたりする災害です。"],
+                easy: ["どしゃ さいがい", "おおあめや じしんで、やまや がけの つちが くずれることです。"],
+                en: ["Landslide / Sediment disaster", "A disaster in which soil, rocks or mud move down a slope due to heavy rain or earthquakes."],
+                zh: ["土砂灾害", "大雨或地震等导致山坡崩塌、泥土和石块向下流动的灾害。"],
+                ne: ["पहिरो", "ठूलो वर्षा वा भूकम्पका कारण माटो, ढुङ्गा वा हिलो पहाडबाट तल झर्ने विपद्।"],
+                ko: ["토사 재해", "폭우나 지진 등으로 절벽이 무너지거나 흙과 돌이 흘러내리는 재해입니다."]
+            },
+
+            {
+                id: "inundation",
+                category: "disaster",
+                ja: ["浸水", "洪水や大雨などによって、道路や建物の中に水が入り込むことです。"],
+                easy: ["しんすい", "おおあめ などで、どうろや いえの なかに みずが はいることです。"],
+                en: ["Inundation", "Water covering roads or entering buildings because of flooding or heavy rain."],
+                zh: ["浸水", "由于洪水或大雨，道路或建筑物内部被水淹没的情况。"],
+                ne: ["डुबान", "बाढी वा ठूलो वर्षाका कारण सडक वा भवनभित्र पानी पस्नु।"],
+                ko: ["침수", "홍수나 폭우 등으로 도로나 건물 내부에 물이 들어오는 현상입니다."]
+            },
+
+            {
+                id: "hazardmap",
+                category: "disaster",
+                ja: ["ハザードマップ", "洪水・津波・土砂災害などの危険がある場所や、避難に役立つ情報を示した地図です。"],
+                easy: ["ハザードマップ", "こうずいや つなみで あぶなく なる ばしょを しらべる ちずです。"],
+                en: ["Hazard map", "A map showing areas at risk from floods, tsunamis, landslides and other hazards, along with evacuation information."],
+                zh: ["灾害风险地图", "显示洪水、海啸、土砂灾害等危险区域及避难相关信息的地图。"],
+                ne: ["जोखिम नक्सा (Hazard map)", "बाढी, सुनामी वा पहिरोजस्ता जोखिम भएका क्षेत्र र सुरक्षित स्थानसम्बन्धी जानकारी देखाउने नक्सा।"],
+                ko: ["해저드 맵(재해 위험 지도)", "홍수·쓰나미·토사 재해 등의 위험 지역과 대피에 필요한 정보를 표시한 지도입니다."]
+            },
+
+            // -------- 生活関連：4語 --------
+
+            {
+                id: "anpi",
+                category: "life",
+                ja: ["安否確認", "家族や友人などが無事かどうかを確認することです。電話やメッセージなどで連絡します。"],
+                easy: ["あんぴ かくにん", "かぞくや ともだちが だいじょうぶか しらべることです。"],
+                en: ["Safety confirmation", "Checking whether family members, friends or other people are safe after a disaster."],
+                zh: ["安否确认", "确认家人、朋友等人在灾害后是否安全。"],
+                ne: ["सुरक्षित रहेको पुष्टि", "विपद्पछि परिवार वा साथीहरू सुरक्षित छन् कि छैनन् भनेर जाँच्नु।"],
+                ko: ["안부 확인", "재해 후 가족이나 친구 등이 무사한지 확인하는 것입니다."]
+            },
+
+            {
+                id: "kyusui",
+                category: "life",
+                ja: ["給水", "断水したときなどに、自治体などが飲み水や生活用の水を提供することです。"],
+                easy: ["きゅうすい", "みずが でない ときに、やくしょ などから みずを もらうことです。"],
+                en: ["Emergency water supply", "Water provided by local authorities or other organizations when normal water service is interrupted."],
+                zh: ["应急供水", "停水期间，由地方政府等机构提供饮用水或生活用水。"],
+                ne: ["आपतकालीन पानी वितरण", "धाराको पानी बन्द हुँदा स्थानीय सरकार वा अन्य निकायबाट पानी उपलब्ध गराइने सेवा।"],
+                ko: ["급수", "단수되었을 때 지자체 등이 식수나 생활용수를 제공하는 것입니다."]
+            },
+
+            {
+                id: "lifeline",
+                category: "life",
+                ja: ["ライフライン", "電気・水道・ガスなど、生活に欠かせない設備やサービスのことです。"],
+                easy: ["ライフライン", "でんき・みず・ガスなど、せいかつに ひつような ものです。"],
+                en: ["Lifelines / Essential utilities", "Essential services such as electricity, water and gas needed for daily life."],
+                zh: ["生命线设施", "电力、自来水、燃气等日常生活必不可少的基础服务。"],
+                ne: ["आवश्यक आधारभूत सेवा", "दैनिक जीवनका लागि चाहिने बिजुली, पानी र ग्यासजस्ता सेवाहरू।"],
+                ko: ["라이프라인", "전기·수도·가스 등 일상생활에 꼭 필요한 시설과 서비스를 말합니다."]
+            },
+
+            {
+                id: "homeevacuation",
+                category: "life",
+                ja: ["在宅避難", "自宅に倒壊や浸水などの危険がなく、安全に生活できる場合に、避難所へ行かず自宅で避難生活を続けることです。"],
+                easy: ["ざいたく ひなん", "いえが あんぜんなら、ひなんじょへ いかずに いえで すごすことです。"],
+                en: ["Sheltering at home", "Staying at home during a disaster when the building and surrounding area are safe enough to remain there."],
+                zh: ["居家避难", "当住宅及周边没有倒塌、浸水等危险时，不前往避难所而留在家中生活。"],
+                ne: ["घरमै सुरक्षित रहने", "घर र वरपरको क्षेत्र सुरक्षित भए आश्रयस्थल नगई घरमै बस्ने विकल्प।"],
+                ko: ["재택 대피", "집과 주변이 안전한 경우 대피소에 가지 않고 집에서 대피 생활을 이어가는 것입니다."]
+            }
+        ];
+
+        // ========================================
+        // 3. 言語設定を取得
+        // ========================================
+
+        const selectedLanguage =
+            localStorage.getItem("selectedLanguage") || "ja";
+
+        const currentLanguage =
+            pageTranslations[selectedLanguage]
+                ? selectedLanguage
+                : "ja";
+
+        const t = pageTranslations[currentLanguage];
+
+        document.documentElement.lang =
+            currentLanguage === "easy"
+                ? "ja"
+                : currentLanguage;
+
+        // ========================================
+        // 4. ページ全体を翻訳
+        // ========================================
+
+        function applyTermsLanguage() {
+            const fields = {
+                "terms-label": "label",
+                "terms-title": "title",
+                "terms-intro": "intro",
+                "evacuation-title": "evacuation",
+                "warning-title": "warning",
+                "disaster-title": "disaster",
+                "life-title": "life",
+                "reference-title": "reference",
+                "reference-note": "referenceNote",
+                "terms-note": "note",
+                "back-button": "back"
+            };
+
+            for (const [id, key] of Object.entries(fields)) {
+                const element = document.getElementById(id);
+
+                if (element) {
+                    element.textContent = t[key];
+                }
+            }
+
+            document.getElementById("terms-count").textContent =
+                t.count + "：" + terms.length;
+
+            t.references.forEach((name, index) => {
+                const element = document.getElementById(
+                    "reference-" + (index + 1)
+                );
+
+                if (element) {
+                    element.textContent = name;
+                }
+            });
+        }
+
+        // ========================================
+        // 5. 防災用語カードを作成
+        // ========================================
+
+        function createTermCards() {
+            const categories = {
+                evacuation: document.getElementById("evacuation-list"),
+                warning: document.getElementById("warning-list"),
+                disaster: document.getElementById("disaster-list"),
+                life: document.getElementById("life-list")
+            };
+
+            Object.values(categories).forEach(list => {
+                list.replaceChildren();
+            });
+
+            terms.forEach(term => {
+                const container = categories[term.category];
+
+                if (!container) {
+                    return;
+                }
+
+                const translated =
+                    term[currentLanguage] || term.ja;
+
+                const card = document.createElement("div");
+                card.className = "term-card";
+
+                if (term.important) {
+                    card.classList.add("term-important");
+                }
+
+                card.id = "term-" + term.id;
+
+                const title = document.createElement("p");
+                title.className = "term-title";
+                title.textContent = translated[0];
+
+                const description = document.createElement("p");
+                description.className = "term-text";
+                description.textContent = translated[1];
+
+                card.appendChild(title);
+                card.appendChild(description);
+
+                container.appendChild(card);
+            });
+        }
+
+        // ========================================
+        // 6. 初期表示
+        // ========================================
+
+        applyTermsLanguage();
+        createTermCards();
+
+    </script>
+</body>
+</html>

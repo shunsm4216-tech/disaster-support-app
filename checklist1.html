@@ -1,0 +1,1011 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>持ち物チェック</title>
+    <link rel="stylesheet" href="style1.css">
+
+    <style>
+        .check-intro {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0 0 16px;
+        }
+
+        .check-progress {
+            background: #fff;
+            border: 1px solid #d5e4d9;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 16px;
+        }
+
+        .check-progress-text {
+            font-size: 15px;
+            font-weight: bold;
+            color: #116336;
+            margin: 0 0 10px;
+        }
+
+        .check-progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e4ece7;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .check-progress-fill {
+            width: 0;
+            height: 100%;
+            background: #239653;
+            border-radius: 20px;
+            transition: width 0.2s;
+        }
+
+        .check-category {
+            margin-bottom: 24px;
+        }
+
+        .check-section-note {
+            margin: 5px 0 15px;
+            color: #555;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .check-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-height: 54px;
+            box-sizing: border-box;
+            background: #fff;
+            border: 2px solid #d5e4d9;
+            border-radius: 13px;
+            padding: 16px 18px;
+            cursor: pointer;
+        }
+
+            .check-item input {
+                width: 22px;
+                height: 22px;
+                flex-shrink: 0;
+                accent-color: #19864c;
+                cursor: pointer;
+            }
+
+            .check-item span {
+                color: #102640;
+                font-size: 16px;
+                font-weight: bold;
+                line-height: 1.6;
+            }
+
+            .check-item:has(input:checked) {
+                border-color: #19864c;
+                background: #f1faf4;
+            }
+
+                .check-item:has(input:checked) span {
+                    color: #116336;
+                }
+
+        .check-info {
+            background: #f5faf6;
+            border-left: 4px solid #239653;
+            border-radius: 6px;
+            padding: 14px;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-top: 12px;
+        }
+
+        .check-reference {
+            background: #fff;
+            border: 1px solid #d5e4d9;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+            .check-reference p {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .check-reference ul {
+                padding-left: 22px;
+            }
+
+            .check-reference li {
+                margin-bottom: 12px;
+                line-height: 1.6;
+            }
+
+            .check-reference a {
+                color: #116336;
+                overflow-wrap: anywhere;
+            }
+
+        .check-warning {
+            color: #555;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .check-reset {
+            margin-top: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+
+        <header class="header">
+            <p class="label" id="check-label">
+                災害前に確認する
+            </p>
+
+            <h1 id="check-title">
+                持ち物チェック
+            </h1>
+        </header>
+
+        <section class="section">
+
+            <p class="check-intro" id="check-intro">
+                災害に備えて必要なものを確認しましょう。
+                準備できたものにチェックを入れてください。
+            </p>
+
+            <div class="check-progress">
+
+                <p class="check-progress-text"
+                   id="progress-text"
+                   aria-live="polite">
+                    準備できたもの：0 / 25
+                </p>
+
+                <div class="check-progress-bar"
+                     id="progress-bar"
+                     role="progressbar"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-valuenow="0">
+
+                    <div class="check-progress-fill"
+                         id="progress-fill"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 基本の持ち物 -->
+        <section class="section check-category">
+
+            <h2 id="basic-title">
+                基本の持ち物
+            </h2>
+
+            <p class="check-section-note" id="basic-note">
+                避難するときに必要なものです。
+            </p>
+
+            <div class="check-list" id="basic-list"></div>
+
+        </section>
+
+        <!-- 安全・衛生用品 -->
+        <section class="section check-category">
+
+            <h2 id="safety-title">
+                安全・衛生用品
+            </h2>
+
+            <p class="check-section-note" id="safety-note">
+                けがの予防や避難生活で役立つものです。
+            </p>
+
+            <div class="check-list" id="safety-list"></div>
+
+        </section>
+
+        <!-- 大切なもの -->
+        <section class="section check-category">
+
+            <h2 id="important-title">
+                大切なもの
+            </h2>
+
+            <p class="check-section-note" id="important-note">
+                大切な書類や薬を確認してください。
+                安全に持ち出せるよう準備しましょう。
+            </p>
+
+            <div class="check-list" id="important-list"></div>
+
+        </section>
+
+        <!-- 必要な人だけ -->
+        <section class="section check-category">
+
+            <h2 id="personal-title">
+                必要な人が追加するもの
+            </h2>
+
+            <p class="check-section-note" id="personal-note">
+                自分に必要なものだけを準備してください。
+            </p>
+
+            <div class="check-list" id="personal-list"></div>
+
+        </section>
+
+        <!-- 自宅備蓄 -->
+        <section class="section">
+
+            <h2 id="stock-title">
+                自宅での備蓄について
+            </h2>
+
+            <div class="check-info" id="stock-text">
+                災害に備えて、飲料水は1人1日約3L、
+                食料は最低3日分、できれば1週間分を
+                自宅に備えておきましょう。
+                携帯トイレや生活用品の備蓄も重要です。
+            </div>
+
+        </section>
+
+        <!-- 注意 -->
+        <section class="section">
+
+            <p class="check-warning" id="check-warning">
+                ※ すべての持ち物が全員に必要なわけではありません。
+                荷物を重くしすぎず、避難するときは
+                安全を最優先にしてください。
+            </p>
+
+        </section>
+
+        <!-- 参考資料 -->
+        <section class="section">
+
+            <h2 id="reference-title">
+                参考資料
+            </h2>
+
+            <div class="check-reference">
+
+                <p id="reference-note">
+                    このチェックリストは公的機関の
+                    防災資料を参考に作成しています。
+                </p>
+
+                <ul>
+                    <li>
+                        <a href="https://www.kantei.go.jp/jp/headline/bousai/sonae.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="reference-link-1">
+                            首相官邸：災害への備え
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.bousai.metro.tokyo.lg.jp/bousai/1000027/1000286.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="reference-link-2">
+                            東京都：災害が起きる前に
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.fdma.go.jp/relocation/e-college/cat65/cat63/cat31/4-7.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="reference-link-3">
+                            消防庁：非常持出品の準備
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+
+        </section>
+
+        <button type="button"
+                class="reload-button check-reset"
+                id="reset-button">
+            チェックをリセットする
+        </button>
+
+        <a class="back-button"
+           href="index1.html"
+           id="back-button">
+            トップページにもどる
+        </a>
+
+    </main>
+
+    <script>
+        // ========================================
+        // 1. チェック項目（合計25項目）
+        // ========================================
+
+        const checklistItems = {
+
+            basic: [
+                "water",
+                "food",
+                "battery",
+                "light",
+                "cash",
+                "towel",
+                "phone",
+                "radio"
+            ],
+
+            safety: [
+                "helmet",
+                "whistle",
+                "gloves",
+                "raincoat",
+                "portableToilet",
+                "firstAid",
+                "mask"
+            ],
+
+            important: [
+                "card",
+                "passport",
+                "medicine",
+                "medicineInfo",
+                "healthInsurance",
+                "emergencyContact"
+            ],
+
+            personal: [
+                "sanitary",
+                "glasses",
+                "babySupplies",
+                "dietaryFood"
+            ]
+        };
+
+        // ========================================
+        // 2. 6言語対応
+        // ========================================
+
+        const checklistTranslations = {
+
+            ja: {
+                label: "災害前に確認する",
+                title: "持ち物チェック",
+                intro: "災害に備えて必要なものを確認しましょう。準備できたものにチェックを入れてください。",
+
+                basicTitle: "基本の持ち物",
+                basicNote: "避難するときに必要なものです。",
+
+                safetyTitle: "安全・衛生用品",
+                safetyNote: "けがの予防や避難生活で役立つものです。",
+
+                importantTitle: "大切なもの",
+                importantNote: "大切な書類や薬を確認してください。安全に持ち出せるよう準備しましょう。",
+
+                personalTitle: "必要な人が追加するもの",
+                personalNote: "自分に必要なものだけを準備してください。",
+
+                stockTitle: "自宅での備蓄について",
+                stockText: "災害に備えて、飲料水は1人1日約3L、食料は最低3日分、できれば1週間分を自宅に備えておきましょう。携帯トイレや生活用品の備蓄も重要です。",
+
+                items: {
+                    water: "飲料水",
+                    food: "非常食",
+                    battery: "モバイルバッテリー",
+                    light: "懐中電灯・ライト",
+                    cash: "現金・小銭",
+                    towel: "タオル",
+                    phone: "スマートフォン",
+                    radio: "携帯ラジオ",
+
+                    helmet: "ヘルメット・防災頭巾",
+                    whistle: "防災用ホイッスル",
+                    gloves: "軍手・手袋",
+                    raincoat: "雨具・レインコート",
+                    portableToilet: "携帯トイレ",
+                    firstAid: "救急用品・ばんそうこう",
+                    mask: "マスク",
+
+                    card: "在留カード",
+                    passport: "パスポート",
+                    medicine: "常備薬・処方薬",
+                    medicineInfo: "お薬手帳・薬の情報",
+                    healthInsurance: "健康保険の情報",
+                    emergencyContact: "緊急連絡先のメモ",
+
+                    sanitary: "生理用品",
+                    glasses: "眼鏡・コンタクト用品",
+                    babySupplies: "乳幼児用品",
+                    dietaryFood: "宗教・食事制限に対応した食品"
+                },
+
+                progress: "準備できたもの",
+                warning: "※ すべての持ち物が全員に必要なわけではありません。荷物を重くしすぎず、避難するときは安全を最優先にしてください。",
+                referenceTitle: "参考資料",
+                referenceNote: "このチェックリストは公的機関の防災資料を参考に作成しています。",
+                reference1: "首相官邸：災害への備え",
+                reference2: "東京都：災害が起きる前に",
+                reference3: "消防庁：非常持出品の準備",
+
+                reset: "チェックをリセットする",
+                back: "トップページにもどる",
+                confirm: "すべてのチェックを消しますか？"
+            },
+
+            easy: {
+                label: "さいがいのまえに みる",
+                title: "もっていくもの",
+                intro: "さいがいの ときに ひつような ものを かくにんします。よういしたら チェックを いれてください。",
+
+                basicTitle: "きほんの もの",
+                basicNote: "にげる ときに つかう ものです。",
+
+                safetyTitle: "からだを まもる もの",
+                safetyNote: "けがや びょうきを ふせぐ ものです。",
+
+                importantTitle: "たいせつな もの",
+                importantNote: "カードや くすりを かくにんしてください。",
+
+                personalTitle: "ひつような ひとの もの",
+                personalNote: "じぶんに ひつような ものを えらんでください。",
+
+                stockTitle: "いえに おいておく もの",
+                stockText: "のむ みずは ひとり 1にち 3リットルくらい、たべものは 3にちぶん いじょうを いえに よういしてください。できれば 1しゅうかんぶんが いいです。トイレの ものも よういしてください。",
+
+                items: {
+                    water: "のむ みず",
+                    food: "さいがいの ときの たべもの",
+                    battery: "モバイルバッテリー",
+                    light: "ライト",
+                    cash: "おかね・こぜに",
+                    towel: "タオル",
+                    phone: "スマートフォン",
+                    radio: "ラジオ",
+
+                    helmet: "ヘルメット・ぼうさいずきん",
+                    whistle: "たすけを よぶ ふえ",
+                    gloves: "てぶくろ",
+                    raincoat: "あまぐ・レインコート",
+                    portableToilet: "もちあるける トイレ",
+                    firstAid: "けがの てあてに つかう もの",
+                    mask: "マスク",
+
+                    card: "ざいりゅうカード",
+                    passport: "パスポート",
+                    medicine: "いつも のむ くすり",
+                    medicineInfo: "くすりの じょうほう",
+                    healthInsurance: "けんこうほけんの じょうほう",
+                    emergencyContact: "れんらくさきの メモ",
+
+                    sanitary: "せいりようひん",
+                    glasses: "めがね・コンタクト",
+                    babySupplies: "あかちゃんの もの",
+                    dietaryFood: "じぶんが たべられる たべもの"
+                },
+
+                progress: "よういした もの",
+                warning: "※ ぜんぶ ひつようとは かぎりません。かばんを おもく しすぎないで ください。あんぜんが いちばん たいせつです。",
+                referenceTitle: "じょうほうの もと",
+                referenceNote: "くにや とうきょうとの じょうほうを さんこうに しています。",
+                reference1: "しゅしょうかんてい：さいがいの そなえ",
+                reference2: "とうきょうと：さいがいの まえに",
+                reference3: "しょうぼうちょう：もっていく もの",
+
+                reset: "チェックを けす",
+                back: "トップページにもどる",
+                confirm: "ぜんぶの チェックを けしますか？"
+            },
+
+            en: {
+                label: "Before a disaster",
+                title: "Emergency Items Checklist",
+                intro: "Check the items you may need during a disaster. Tick each item when it is ready.",
+
+                basicTitle: "Basic items",
+                basicNote: "Essential items to take when evacuating.",
+
+                safetyTitle: "Safety and hygiene",
+                safetyNote: "Items for safety and basic hygiene.",
+
+                importantTitle: "Important belongings",
+                importantNote: "Keep important documents and medicine accessible. Take them if it is safe to do so.",
+
+                personalTitle: "Personal needs",
+                personalNote: "Prepare only the items you need.",
+
+                stockTitle: "Supplies to keep at home",
+                stockText: "Store about 3 litres of drinking water per person per day and enough food for at least 3 days, ideally 1 week. Keep emergency toilet supplies and other essentials at home.",
+
+                items: {
+                    water: "Drinking water",
+                    food: "Emergency food",
+                    battery: "Portable power bank",
+                    light: "Flashlight",
+                    cash: "Cash and coins",
+                    towel: "Towel",
+                    phone: "Smartphone",
+                    radio: "Portable radio",
+
+                    helmet: "Helmet or protective headgear",
+                    whistle: "Emergency whistle",
+                    gloves: "Protective gloves",
+                    raincoat: "Raincoat",
+                    portableToilet: "Portable toilet",
+                    firstAid: "First-aid kit and bandages",
+                    mask: "Face masks",
+
+                    card: "Residence card",
+                    passport: "Passport",
+                    medicine: "Regular or prescription medicine",
+                    medicineInfo: "Medication information",
+                    healthInsurance: "Health insurance information",
+                    emergencyContact: "Emergency contact list",
+
+                    sanitary: "Menstrual products",
+                    glasses: "Glasses or contact lens supplies",
+                    babySupplies: "Baby supplies",
+                    dietaryFood: "Food for religious or dietary needs"
+                },
+
+                progress: "Items prepared",
+                warning: "Not every item is necessary for everyone. Avoid carrying too much and prioritize safety when evacuating.",
+                referenceTitle: "Sources",
+                referenceNote: "This checklist is based on official Japanese disaster preparedness information.",
+                reference1: "Prime Minister's Office: Disaster preparedness",
+                reference2: "Tokyo Metropolitan Government: Disaster preparedness",
+                reference3: "Fire and Disaster Management Agency: Emergency supplies",
+
+                reset: "Reset checklist",
+                back: "Back to top page",
+                confirm: "Clear all checked items?"
+            },
+
+            zh: {
+                label: "灾害前确认",
+                title: "应急物品检查",
+                intro: "请确认灾害时可能需要的物品。准备好后勾选。",
+
+                basicTitle: "基本物品",
+                basicNote: "避难时需要携带的基本物品。",
+
+                safetyTitle: "安全与卫生用品",
+                safetyNote: "用于保护身体和维持基本卫生的物品。",
+
+                importantTitle: "重要物品",
+                importantNote: "请提前确认重要证件和药物，并在安全的情况下携带。",
+
+                personalTitle: "个人需要的物品",
+                personalNote: "只选择适合自己需要的物品。",
+
+                stockTitle: "家庭储备",
+                stockText: "建议储备每人每天约3升饮用水，以及至少3天、最好1周的食品。也应储备应急厕所用品和生活必需品。",
+
+                items: {
+                    water: "饮用水",
+                    food: "应急食品",
+                    battery: "移动电源",
+                    light: "手电筒",
+                    cash: "现金和零钱",
+                    towel: "毛巾",
+                    phone: "智能手机",
+                    radio: "便携式收音机",
+
+                    helmet: "头盔或防灾头套",
+                    whistle: "求救哨",
+                    gloves: "防护手套",
+                    raincoat: "雨衣",
+                    portableToilet: "便携式厕所",
+                    firstAid: "急救用品和创可贴",
+                    mask: "口罩",
+
+                    card: "在留卡",
+                    passport: "护照",
+                    medicine: "常备药和处方药",
+                    medicineInfo: "用药信息",
+                    healthInsurance: "医疗保险信息",
+                    emergencyContact: "紧急联系方式",
+
+                    sanitary: "经期用品",
+                    glasses: "眼镜或隐形眼镜用品",
+                    babySupplies: "婴儿用品",
+                    dietaryFood: "符合宗教或饮食限制的食品"
+                },
+
+                progress: "已准备物品",
+                warning: "并非所有物品都适合每个人。不要让背包过重，避难时应优先保证安全。",
+                referenceTitle: "参考资料",
+                referenceNote: "本清单参考日本官方防灾资料编制。",
+                reference1: "首相官邸：灾害准备",
+                reference2: "东京都：灾害发生前的准备",
+                reference3: "日本消防厅：应急物品准备",
+
+                reset: "重置检查",
+                back: "返回首页",
+                confirm: "确定清除所有勾选吗？"
+            },
+
+            ne: {
+                label: "विपद् अघि हेर्ने",
+                title: "आपतकालीन सामानको सूची",
+                intro: "विपद्का बेला आवश्यक पर्न सक्ने सामान जाँच्नुहोस्। तयार भएका सामानमा चिन्ह लगाउनुहोस्।",
+
+                basicTitle: "आधारभूत सामान",
+                basicNote: "सुरक्षित स्थानमा जाँदा लैजाने सामान।",
+
+                safetyTitle: "सुरक्षा र सरसफाइ",
+                safetyNote: "सुरक्षा र आधारभूत सरसफाइका सामान।",
+
+                importantTitle: "महत्त्वपूर्ण सामान",
+                importantNote: "महत्त्वपूर्ण कागजात र औषधि तयार राख्नुहोस्। सुरक्षित भएमा साथ लैजानुहोस्।",
+
+                personalTitle: "व्यक्तिगत आवश्यकता",
+                personalNote: "आफूलाई आवश्यक सामान मात्र तयार गर्नुहोस्।",
+
+                stockTitle: "घरमा राख्ने आपतकालीन सामान",
+                stockText: "प्रति व्यक्ति दैनिक करिब ३ लिटर पिउने पानी र कम्तीमा ३ दिन, सम्भव भए १ हप्ताका लागि खाना राख्नुहोस्। आपतकालीन शौचालय र दैनिक आवश्यक सामान पनि राख्नुहोस्।",
+
+                items: {
+                    water: "पिउने पानी",
+                    food: "आपतकालीन खाना",
+                    battery: "पावर बैंक",
+                    light: "टर्च लाइट",
+                    cash: "नगद र सिक्का",
+                    towel: "तौलिया",
+                    phone: "स्मार्टफोन",
+                    radio: "सानो रेडियो",
+
+                    helmet: "हेल्मेट वा सुरक्षात्मक टोपी",
+                    whistle: "आपतकालीन सिठी",
+                    gloves: "सुरक्षात्मक पञ्जा",
+                    raincoat: "रेनकोट",
+                    portableToilet: "बोक्न मिल्ने शौचालय",
+                    firstAid: "प्राथमिक उपचार सामग्री",
+                    mask: "मास्क",
+
+                    card: "जाइर्यु कार्ड",
+                    passport: "राहदानी",
+                    medicine: "नियमित वा डाक्टरले दिएको औषधि",
+                    medicineInfo: "औषधिको जानकारी",
+                    healthInsurance: "स्वास्थ्य बीमाको जानकारी",
+                    emergencyContact: "आपतकालीन सम्पर्क सूची",
+
+                    sanitary: "महिनावारीका सामग्री",
+                    glasses: "चस्मा वा कन्ट्याक्ट लेन्स",
+                    babySupplies: "शिशुका सामान",
+                    dietaryFood: "धर्म वा खानपानअनुसारको खाना"
+                },
+
+                progress: "तयार भएका सामान",
+                warning: "सबै सामान सबैका लागि आवश्यक हुँदैनन्। झोला धेरै भारी नबनाउनुहोस्। सुरक्षित रूपमा निस्कनु प्राथमिकता हो।",
+                referenceTitle: "जानकारीका स्रोतहरू",
+                referenceNote: "यो सूची जापानका आधिकारिक विपद् तयारी स्रोतमा आधारित छ।",
+                reference1: "प्रधानमन्त्री कार्यालय: विपद् तयारी",
+                reference2: "टोकियो महानगर: विपद् तयारी",
+                reference3: "जापान अग्नि तथा विपद् व्यवस्थापन निकाय: आपतकालीन सामान",
+
+                reset: "चेक हटाउने",
+                back: "मुख्य पृष्ठमा फर्कने",
+                confirm: "सबै चिन्ह हटाउने?"
+            },
+
+            ko: {
+                label: "재해 전에 확인하기",
+                title: "비상 준비물 체크",
+                intro: "재해 시 필요한 물품을 확인하세요. 준비한 물품에 체크하세요.",
+
+                basicTitle: "기본 준비물",
+                basicNote: "대피할 때 가져갈 기본 물품입니다.",
+
+                safetyTitle: "안전 및 위생용품",
+                safetyNote: "신체 보호와 기본 위생을 위한 물품입니다.",
+
+                importantTitle: "중요한 물건",
+                importantNote: "중요한 서류와 약을 확인하고, 안전한 경우 대피할 때 가져가세요.",
+
+                personalTitle: "개인별 추가 준비물",
+                personalNote: "자신에게 필요한 물품만 준비하세요.",
+
+                stockTitle: "집에 비축할 물품",
+                stockText: "1인당 하루 약 3L의 식수와 최소 3일, 가능하면 1주일분의 식량을 비축하세요. 비상 화장실과 생활필수품도 준비하세요.",
+
+                items: {
+                    water: "식수",
+                    food: "비상식량",
+                    battery: "보조 배터리",
+                    light: "손전등",
+                    cash: "현금과 동전",
+                    towel: "수건",
+                    phone: "스마트폰",
+                    radio: "휴대용 라디오",
+
+                    helmet: "헬멧 또는 방재 두건",
+                    whistle: "구조 요청용 호루라기",
+                    gloves: "보호 장갑",
+                    raincoat: "우비",
+                    portableToilet: "휴대용 화장실",
+                    firstAid: "구급용품과 반창고",
+                    mask: "마스크",
+
+                    card: "재류카드",
+                    passport: "여권",
+                    medicine: "상비약 및 처방약",
+                    medicineInfo: "복약 정보",
+                    healthInsurance: "건강보험 정보",
+                    emergencyContact: "비상 연락처 메모",
+
+                    sanitary: "생리용품",
+                    glasses: "안경 및 콘택트렌즈 용품",
+                    babySupplies: "유아용품",
+                    dietaryFood: "종교 및 식단 제한에 맞는 식품"
+                },
+
+                progress: "준비한 물품",
+                warning: "모든 물품이 모든 사람에게 필요한 것은 아닙니다. 가방을 너무 무겁게 만들지 말고 대피 시 안전을 최우선으로 하세요.",
+                referenceTitle: "참고 자료",
+                referenceNote: "일본의 공식 방재 자료를 참고하여 작성했습니다.",
+                reference1: "총리관저: 재해 대비",
+                reference2: "도쿄도: 재해 전 대비",
+                reference3: "소방청: 비상 준비물",
+
+                reset: "체크 초기화",
+                back: "첫 화면으로 돌아가기",
+                confirm: "모든 체크를 삭제하시겠습니까?"
+            }
+        };
+
+        // ========================================
+        // 3. 言語設定
+        // ========================================
+
+        const selectedLanguage =
+            localStorage.getItem("selectedLanguage") || "ja";
+
+        const lang = checklistTranslations[selectedLanguage]
+            ? selectedLanguage
+            : "ja";
+
+        const t = checklistTranslations[lang];
+
+        document.documentElement.lang =
+            lang === "easy" ? "ja" : lang;
+
+        // ========================================
+        // 4. 翻訳を反映
+        // ========================================
+
+        function applyChecklistLanguage() {
+
+            const fields = {
+                "check-label": "label",
+                "check-title": "title",
+                "check-intro": "intro",
+
+                "basic-title": "basicTitle",
+                "basic-note": "basicNote",
+
+                "safety-title": "safetyTitle",
+                "safety-note": "safetyNote",
+
+                "important-title": "importantTitle",
+                "important-note": "importantNote",
+
+                "personal-title": "personalTitle",
+                "personal-note": "personalNote",
+
+                "stock-title": "stockTitle",
+                "stock-text": "stockText",
+
+                "check-warning": "warning",
+
+                "reference-title": "referenceTitle",
+                "reference-note": "referenceNote",
+                "reference-link-1": "reference1",
+                "reference-link-2": "reference2",
+                "reference-link-3": "reference3",
+
+                "reset-button": "reset",
+                "back-button": "back"
+            };
+
+            for (const [id, key] of Object.entries(fields)) {
+                const element = document.getElementById(id);
+
+                if (element) {
+                    element.textContent = t[key];
+                }
+            }
+        }
+
+        // ========================================
+        // 5. チェックを保存・読み込み
+        // ========================================
+
+        const STORAGE_KEY = "disasterChecklist1";
+
+        function loadChecks() {
+            try {
+                const data = JSON.parse(
+                    localStorage.getItem(STORAGE_KEY) || "{}"
+                );
+
+                if (
+                    data &&
+                    typeof data === "object" &&
+                    !Array.isArray(data)
+                ) {
+                    return data;
+                }
+
+            } catch (error) {
+                console.warn("保存データを読み込めません", error);
+            }
+
+            return {};
+        }
+
+        let savedChecks = loadChecks();
+
+        function saveChecks() {
+            try {
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(savedChecks)
+                );
+
+            } catch (error) {
+                console.warn("チェックを保存できません", error);
+            }
+        }
+
+        // ========================================
+        // 6. チェック項目を作る
+        // ========================================
+
+        function createChecklist() {
+
+            const sections = [
+                ["basic", "basic-list"],
+                ["safety", "safety-list"],
+                ["important", "important-list"],
+                ["personal", "personal-list"]
+            ];
+
+            sections.forEach(([sectionKey, listId]) => {
+
+                const list = document.getElementById(listId);
+                list.replaceChildren();
+
+                checklistItems[sectionKey].forEach(itemKey => {
+
+                    const label = document.createElement("label");
+                    label.className = "check-item";
+
+                    const checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    checkbox.dataset.item = itemKey;
+
+                    checkbox.checked =
+                        savedChecks[itemKey] === true;
+
+                    const text = document.createElement("span");
+                    text.id = "item-" + itemKey;
+                    text.textContent =
+                        t.items[itemKey] || itemKey;
+
+                    checkbox.addEventListener("change", () => {
+                        savedChecks[itemKey] = checkbox.checked;
+
+                        saveChecks();
+                        updateProgress();
+                    });
+
+                    label.appendChild(checkbox);
+                    label.appendChild(text);
+
+                    list.appendChild(label);
+                });
+            });
+
+            updateProgress();
+        }
+
+        // ========================================
+        // 7. チェックの進捗
+        // ========================================
+
+        function updateProgress() {
+
+            const checkboxes = document.querySelectorAll(
+                ".check-list input[type='checkbox']"
+            );
+
+            const total = checkboxes.length;
+
+            let checked = 0;
+
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    checked++;
+                }
+            });
+
+            const percent =
+                total > 0 ? (checked / total) * 100 : 0;
+
+            document.getElementById("progress-text").textContent =
+                t.progress + "：" + checked + " / " + total;
+
+            document.getElementById("progress-fill").style.width =
+                percent + "%";
+
+            document.getElementById("progress-bar")
+                .setAttribute(
+                    "aria-valuenow",
+                    String(Math.round(percent))
+                );
+        }
+
+        // ========================================
+        // 8. リセット
+        // ========================================
+
+        function clearChecks() {
+
+            if (!confirm(t.confirm)) {
+                return;
+            }
+
+            document.querySelectorAll(
+                ".check-list input[type='checkbox']"
+            ).forEach(checkbox => {
+                checkbox.checked = false;
+            });
+
+            savedChecks = {};
+
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (error) {
+                console.warn("チェックを削除できません", error);
+            }
+
+            updateProgress();
+        }
+
+        document.getElementById("reset-button")
+            .addEventListener("click", clearChecks);
+
+        // ========================================
+        // 9. 初期表示
+        // ========================================
+
+        applyChecklistLanguage();
+        createChecklist();
+
+    </script>
+</body>
+</html>

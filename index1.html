@@ -1,0 +1,374 @@
+﻿
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>留学生向け防災情報支援</title>
+    <link rel="stylesheet" href="style1.css" />
+
+    <style>
+        /* 翻訳についての注意書きのみ追加 */
+        .translation-notice {
+            background: #f5faf6;
+            border: 1px solid #d6e3da;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 22px;
+        }
+
+            .translation-notice h2 {
+                font-size: 17px;
+                color: #116336;
+                margin: 0 0 10px;
+                line-height: 1.5;
+            }
+
+            .translation-notice p {
+                font-size: 14px;
+                color: #444;
+                line-height: 1.8;
+                margin: 0;
+            }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+        <header class="header">
+            <p class="label" id="label-text">日本語</p>
+            <h1 id="main-title">留学生向け防災情報支援</h1>
+        </header>
+
+        <div class="language-select">
+            <button class="language-option active" data-lang="ja">日本語</button>
+            <button class="language-option" data-lang="easy">やさしい日本語</button>
+            <button class="language-option" data-lang="en">English</button>
+            <button class="language-option" data-lang="zh">中文</button>
+            <button class="language-option" data-lang="ne">नेपाली</button>
+            <button class="language-option" data-lang="ko">한국어</button>
+        </div>
+
+        <section class="section emergency-section">
+            <h2 id="section-now">すぐに確認する</h2>
+
+            <div class="button-grid">
+                <a class="menu-button emergency wide" href="disaster_info1.html" id="btn-disaster">
+                    災害情報を確認
+                </a>
+
+                <a class="menu-button sos wide" href="sos1.html" id="btn-sos">
+                    SOS・緊急連絡
+                </a>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 id="section-before">災害前に確認する</h2>
+
+            <div class="button-grid">
+                <a class="menu-button" href="checklist1.html" id="btn-checklist">持ち物チェック</a>
+                <a class="menu-button" href="terms1.html" id="btn-terms">防災用語</a>
+                <a class="menu-button" href="shelter_place1.html" id="btn-shelter">避難場所</a>
+                <a class="menu-button"
+                   href="emergency_contact1.html"
+                   id="btn-contact">緊急連絡先</a>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 id="section-during">災害時に見る</h2>
+
+            <div class="button-grid">
+                <a class="menu-button" href="earthquake1.html" id="btn-earthquake">地震のとき</a>
+                <a class="menu-button" href="typhoon1.html" id="btn-typhoon">台風のとき</a>
+                <a class="menu-button" href="tsunami1.html" id="btn-tsunami">津波のとき</a>
+                <a class="menu-button danger" href="safety_check1.html" id="btn-safety">安否連絡</a>
+                <a class="menu-button" href="qa1.html" id="btn-qa">困ったときQ&A</a>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 id="section-after">災害後・避難後に見る</h2>
+
+            <div class="button-grid">
+                <a class="menu-button" href="shelter_rules1.html" id="btn-rules">避難所マナー</a>
+                <a class="menu-button"
+                   href="life_support1.html"
+                   id="btn-life">生活で困ったとき</a>
+                <a class="menu-button"
+                   href="card_passport1.html"
+                   id="btn-card-passport">在留カード・パスポート</a>
+                <a class="menu-button"
+                   href="food_medicine_religion1.html"
+                   id="btn-food-medicine-religion">食事・薬・宗教の相談</a>
+            </div>
+        </section>
+
+        <!-- 追加：翻訳についての注意 -->
+        <section class="section">
+            <div class="translation-notice">
+                <h2 id="translation-notice-title">
+                    翻訳についての注意
+                </h2>
+
+                <p id="translation-notice-text">
+                    このアプリの翻訳には、不正確な表現が含まれる場合があります。
+                    災害時は、気象庁や自治体が発表する最新の公式情報も確認してください。
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const translations = {
+            ja: {
+                label: "日本語",
+                title: "留学生向け<br>防災情報支援",
+
+                sectionNow: "すぐに確認する",
+                disaster: "災害情報を確認",
+                sos: "SOS・緊急連絡",
+
+                sectionBefore: "災害前に確認する",
+                checklist: "持ち物チェック",
+                terms: "防災用語",
+                shelter: "避難場所",
+                contact: "緊急連絡先",
+
+                sectionDuring: "災害時に見る",
+                earthquake: "地震のとき",
+                typhoon: "台風のとき",
+                tsunami: "津波のとき",
+                safety: "安否連絡",
+                qa: "困ったときQ&A",
+
+                sectionAfter: "災害後・避難後に見る",
+                rules: "避難所マナー",
+                life: "生活で困ったとき",
+                card: "在留カード・パスポート",
+                food: "食事・薬・宗教の相談",
+
+                noticeTitle: "翻訳についての注意",
+                noticeText: "このアプリの翻訳には、不正確な表現が含まれる場合があります。災害時は、気象庁や自治体が発表する最新の公式情報も確認してください。"
+            },
+
+            easy: {
+                label: "やさしい日本語",
+                title: "りゅうがくせいのための<br>ぼうさいじょうほう",
+
+                sectionNow: "すぐに みる",
+                disaster: "さいがいじょうほうを みる",
+                sos: "SOS・きんきゅうれんらく",
+
+                sectionBefore: "さいがいのまえに みる",
+                checklist: "もっていくもの",
+                terms: "ぼうさいのことば",
+                shelter: "にげるばしょ",
+                contact: "れんらくさき",
+
+                sectionDuring: "さいがいのときに みる",
+                earthquake: "じしんのとき",
+                typhoon: "たいふうのとき",
+                tsunami: "つなみのとき",
+                safety: "ぶじをつたえる",
+                qa: "こまったとき",
+
+                sectionAfter: "にげたあとに みる",
+                rules: "ひなんじょのルール",
+                life: "せいかつで こまったとき",
+                card: "ざいりゅうカード・パスポート",
+                food: "たべもの・くすり・しゅうきょう",
+
+                noticeTitle: "ことばに ついての ちゅうい",
+                noticeText: "この アプリの ことばは、まちがっている ことが あります。さいがいの ときは、きしょうちょうや やくしょの あたらしい じょうほうも みてください。"
+            },
+
+            en: {
+                label: "English",
+                title: "Disaster Support<br>for International Students",
+
+                sectionNow: "Check now",
+                disaster: "Disaster information",
+                sos: "SOS / Emergency contact",
+
+                sectionBefore: "Before a disaster",
+                checklist: "Emergency items",
+                terms: "Disaster words",
+                shelter: "Evacuation places",
+                contact: "Emergency contacts",
+
+                sectionDuring: "During a disaster",
+                earthquake: "Earthquake",
+                typhoon: "Typhoon",
+                tsunami: "Tsunami",
+                safety: "Safety message",
+                qa: "Help / Q&A",
+
+                sectionAfter: "After evacuation",
+                rules: "Shelter rules",
+                life: "Daily life support",
+                card: "Residence card / Passport",
+                food: "Food / Medicine / Religion",
+
+                noticeTitle: "Translation Notice",
+                noticeText: "Some translations in this app may be inaccurate. During a disaster, also check the latest official information from the Japan Meteorological Agency and local authorities."
+            },
+
+            zh: {
+                label: "中文",
+                title: "面向留学生的<br>防灾信息支援",
+
+                sectionNow: "立即确认",
+                disaster: "查看灾害信息",
+                sos: "SOS・紧急联系",
+
+                sectionBefore: "灾害前确认",
+                checklist: "随身物品检查",
+                terms: "防灾用语",
+                shelter: "避难场所",
+                contact: "紧急联系",
+
+                sectionDuring: "灾害时查看",
+                earthquake: "地震时",
+                typhoon: "台风时",
+                tsunami: "海啸时",
+                safety: "安全确认",
+                qa: "遇到困难时 Q&A",
+
+                sectionAfter: "避难后查看",
+                rules: "避难所规则",
+                life: "生活遇到困难时",
+                card: "在留卡・护照",
+                food: "饮食・药品・宗教咨询",
+
+                noticeTitle: "翻译注意事项",
+                noticeText: "本应用的部分翻译可能不够准确。发生灾害时，请同时确认日本气象厅及当地政府发布的最新官方信息。"
+            },
+
+            ne: {
+                label: "नेपाली",
+                title: "अन्तर्राष्ट्रिय विद्यार्थीका लागि<br>विपद् जानकारी सहयोग",
+
+                sectionNow: "तुरुन्त हेर्ने",
+                disaster: "विपद् जानकारी हेर्ने",
+                sos: "SOS・आपतकालीन सम्पर्क",
+
+                sectionBefore: "विपद् अघि हेर्ने",
+                checklist: "सामान जाँच",
+                terms: "विपद् शब्दहरू",
+                shelter: "सुरक्षित स्थान",
+                contact: "आपतकालीन सम्पर्क",
+
+                sectionDuring: "विपद्को समयमा हेर्ने",
+                earthquake: "भूकम्प हुँदा",
+                typhoon: "टाइफुन हुँदा",
+                tsunami: "सुनामी हुँदा",
+                safety: "सुरक्षा सन्देश",
+                qa: "समस्या हुँदा Q&A",
+
+                sectionAfter: "शरण लिएपछि हेर्ने",
+                rules: "शरणस्थलका नियम",
+                life: "जीवनमा समस्या हुँदा",
+                card: "रेसिडेन्स कार्ड・पासपोर्ट",
+                food: "खाना・औषधि・धर्मसम्बन्धी सल्लाह",
+
+                noticeTitle: "अनुवाद सम्बन्धी सूचना",
+                noticeText: "यस एपमा भएका केही अनुवादहरू गलत हुन सक्छन्। विपद्को समयमा जापान मौसम विज्ञान निकाय र स्थानीय सरकारबाट जारी गरिएको पछिल्लो आधिकारिक जानकारी पनि जाँच्नुहोस्।"
+            },
+
+            ko: {
+                label: "한국어",
+                title: "유학생을 위한<br>방재 정보 지원",
+
+                sectionNow: "바로 확인하기",
+                disaster: "재해 정보 확인",
+                sos: "SOS・긴급 연락",
+
+                sectionBefore: "재해 전에 확인하기",
+                checklist: "준비물 체크",
+                terms: "방재 용어",
+                shelter: "대피 장소",
+                contact: "긴급 연락처",
+
+                sectionDuring: "재해 시 확인하기",
+                earthquake: "지진 발생 시",
+                typhoon: "태풍 발생 시",
+                tsunami: "쓰나미 발생 시",
+                safety: "안부 확인",
+                qa: "곤란할 때 Q&A",
+
+                sectionAfter: "대피 후 확인하기",
+                rules: "대피소 매너",
+                life: "생활에 어려움이 있을 때",
+                card: "재류카드・여권",
+                food: "식사・약・종교 상담",
+
+                noticeTitle: "번역에 관한 주의사항",
+                noticeText: "이 앱의 일부 번역은 정확하지 않을 수 있습니다. 재해 발생 시 일본 기상청과 지자체가 발표하는 최신 공식 정보도 확인하세요."
+            }
+        };
+
+        function changeLanguage(lang) {
+            const t = translations[lang];
+
+            document.getElementById("label-text").textContent = t.label;
+            document.getElementById("main-title").innerHTML = t.title;
+
+            document.getElementById("section-now").textContent = t.sectionNow;
+            document.getElementById("btn-disaster").textContent = t.disaster;
+            document.getElementById("btn-sos").textContent = t.sos;
+
+            document.getElementById("section-before").textContent = t.sectionBefore;
+            document.getElementById("btn-checklist").textContent = t.checklist;
+            document.getElementById("btn-terms").textContent = t.terms;
+            document.getElementById("btn-shelter").textContent = t.shelter;
+            document.getElementById("btn-contact").textContent = t.contact;
+
+            document.getElementById("section-during").textContent = t.sectionDuring;
+            document.getElementById("btn-earthquake").textContent = t.earthquake;
+            document.getElementById("btn-typhoon").textContent = t.typhoon;
+            document.getElementById("btn-tsunami").textContent = t.tsunami;
+            document.getElementById("btn-safety").textContent = t.safety;
+            document.getElementById("btn-qa").textContent = t.qa;
+
+            document.getElementById("section-after").textContent = t.sectionAfter;
+            document.getElementById("btn-rules").textContent = t.rules;
+            document.getElementById("btn-life").textContent = t.life;
+            document.getElementById("btn-card-passport").textContent = t.card;
+            document.getElementById("btn-food-medicine-religion").textContent = t.food;
+
+            // 追加：翻訳についての注意書き
+            document.getElementById("translation-notice-title").textContent =
+                t.noticeTitle;
+
+            document.getElementById("translation-notice-text").textContent =
+                t.noticeText;
+
+            const buttons = document.querySelectorAll(".language-option");
+
+            buttons.forEach(button => {
+                button.classList.remove("active");
+
+                if (button.dataset.lang === lang) {
+                    button.classList.add("active");
+                }
+            });
+
+            localStorage.setItem("selectedLanguage", lang);
+        }
+
+        const languageButtons = document.querySelectorAll(".language-option");
+
+        languageButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                changeLanguage(button.dataset.lang);
+            });
+        });
+
+        const savedLanguage = localStorage.getItem("selectedLanguage") || "ja";
+        changeLanguage(savedLanguage);
+    </script>
+</body>
+</html>

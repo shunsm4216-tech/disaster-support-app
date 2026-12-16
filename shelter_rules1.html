@@ -1,0 +1,399 @@
+﻿
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>避難所マナー</title>
+    <link rel="stylesheet" href="style1.css" />
+
+    <style>
+        /* 参考資料：他ページと共通のデザイン */
+        .check-reference {
+            background: #fff;
+            border: 1px solid #d5e4d9;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+            .check-reference p {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .check-reference ul {
+                padding-left: 22px;
+            }
+
+            .check-reference li {
+                margin-bottom: 12px;
+                line-height: 1.6;
+            }
+
+            .check-reference a {
+                color: #116336;
+                overflow-wrap: anywhere;
+            }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+        <header class="header">
+            <p class="label" id="rules-label">災害後・避難後に見る</p>
+            <h1 id="rules-title">避難所マナー</h1>
+        </header>
+
+        <section class="section">
+            <h2 id="basic-title">避難所で気をつけること</h2>
+
+            <div class="rule-list">
+                <div class="rule-card">
+                    <p class="rule-title" id="rule-reception-title">受付をする</p>
+                    <p class="rule-text" id="rule-reception-text">
+                        避難所に着いたら、受付で名前や連絡先を書きます。
+                    </p>
+                </div>
+
+                <div class="rule-card">
+                    <p class="rule-title" id="rule-quiet-title">静かに過ごす</p>
+                    <p class="rule-text" id="rule-quiet-text">
+                        多くの人が一緒に過ごすため、大きな声や音に気をつけます。
+                    </p>
+                </div>
+
+                <div class="rule-card">
+                    <p class="rule-title" id="rule-area-title">決められた場所で過ごす</p>
+                    <p class="rule-text" id="rule-area-text">
+                        自分に割り当てられた場所で過ごし、通路をふさがないようにします。
+                    </p>
+                </div>
+
+                <div class="rule-card">
+                    <p class="rule-title" id="rule-trash-title">ごみを分ける</p>
+                    <p class="rule-text" id="rule-trash-text">
+                        ごみは避難所のルールにしたがって分けて捨てます。
+                    </p>
+                </div>
+
+                <div class="rule-card">
+                    <p class="rule-title" id="rule-photo-title">写真を勝手に撮らない</p>
+                    <p class="rule-text" id="rule-photo-text">
+                        他の人の写真や動画を、許可なく撮らないようにします。
+                    </p>
+                </div>
+
+                <div class="rule-card">
+                    <p class="rule-title" id="rule-help-title">困ったら相談する</p>
+                    <p class="rule-text" id="rule-help-text">
+                        食事、薬、宗教、言葉などで困ったときは、スタッフに相談します。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 id="phrase-title">相談するときの文</h2>
+
+            <div class="info-box">
+                <p id="phrase-text1">すみません。相談したいことがあります。</p>
+                <p id="phrase-text2">日本語があまり分かりません。</p>
+            </div>
+        </section>
+
+        <!-- 参考資料 -->
+        <section class="section">
+            <h2 id="source-title">参考資料</h2>
+
+            <div class="check-reference">
+                <p id="source-note">
+                    このページは、政府広報オンラインと内閣府の
+                    避難所での生活に関する公式情報を参考に作成しています。
+                </p>
+
+                <ul>
+                    <li>
+                        <a href="https://www.gov-online.go.jp/tokusyu/bousai/shelter.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source1">
+                            政府広報オンライン：避難所での生活ルール
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.bousai.go.jp/taisaku/hinanjo/index.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source2">
+                            内閣府：避難所の生活環境対策
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <a class="back-button" href="index1.html" id="back-button">
+            トップページにもどる
+        </a>
+    </main>
+
+    <script>
+        const rulesTranslations = {
+            ja: {
+                label: "災害後・避難後に見る",
+                title: "避難所マナー",
+                basicTitle: "避難所で気をつけること",
+
+                receptionTitle: "受付をする",
+                receptionText: "避難所に着いたら、受付で名前や連絡先を書きます。",
+
+                quietTitle: "静かに過ごす",
+                quietText: "多くの人が一緒に過ごすため、大きな声や音に気をつけます。",
+
+                areaTitle: "決められた場所で過ごす",
+                areaText: "自分に割り当てられた場所で過ごし、通路をふさがないようにします。",
+
+                trashTitle: "ごみを分ける",
+                trashText: "ごみは避難所のルールにしたがって分けて捨てます。",
+
+                photoTitle: "写真を勝手に撮らない",
+                photoText: "他の人の写真や動画を、許可なく撮らないようにします。",
+
+                helpTitle: "困ったら相談する",
+                helpText: "食事、薬、宗教、言葉などで困ったときは、スタッフに相談します。",
+
+                phraseTitle: "相談するときの文",
+                phraseText1: "すみません。相談したいことがあります。",
+                phraseText2: "日本語があまり分かりません。",
+
+                sourceTitle: "参考資料",
+                sourceNote: "このページは、政府広報オンラインと内閣府の避難所での生活に関する公式情報を参考に作成しています。",
+                source1: "政府広報オンライン：避難所での生活ルール",
+                source2: "内閣府：避難所の生活環境対策",
+
+                back: "トップページにもどる"
+            },
+
+            easy: {
+                label: "にげたあとに みる",
+                title: "ひなんじょのルール",
+                basicTitle: "ひなんじょで きをつけること",
+
+                receptionTitle: "うけつけをする",
+                receptionText: "ひなんじょに ついたら、なまえや れんらくさきを かきます。",
+
+                quietTitle: "しずかに すごす",
+                quietText: "たくさんの人が います。大きなこえや 音に きをつけます。",
+
+                areaTitle: "きめられた ばしょで すごす",
+                areaText: "じぶんの ばしょで すごします。とおりみちを ふさがないようにします。",
+
+                trashTitle: "ごみを わける",
+                trashText: "ごみは ひなんじょの ルールで わけて すてます。",
+
+                photoTitle: "かってに 写真を とらない",
+                photoText: "ほかの人の 写真や どうがを、きょかなく とりません。",
+
+                helpTitle: "こまったら そうだんする",
+                helpText: "たべもの、くすり、しゅうきょう、ことばで こまったら、スタッフに そうだんします。",
+
+                phraseTitle: "そうだんするときの ことば",
+                phraseText1: "すみません。そうだんしたいです。",
+                phraseText2: "日本語が あまり わかりません。",
+
+                sourceTitle: "じょうほうの もと",
+                sourceNote: "この ページは せいふと ないかくふの ひなんじょでの せいかつについての じょうほうを さんこうに しています。",
+                source1: "せいふこうほう：ひなんじょの ルール",
+                source2: "ないかくふ：ひなんじょの せいかつについて",
+
+                back: "トップページにもどる"
+            },
+
+            en: {
+                label: "After evacuation",
+                title: "Shelter Rules",
+                basicTitle: "Things to be careful about",
+
+                receptionTitle: "Check in at reception",
+                receptionText: "When you arrive at the shelter, write your name and contact information.",
+
+                quietTitle: "Stay quiet",
+                quietText: "Many people stay together, so be careful with loud voices and noise.",
+
+                areaTitle: "Stay in your assigned area",
+                areaText: "Stay in the area given to you and do not block walkways.",
+
+                trashTitle: "Separate trash",
+                trashText: "Separate and throw away trash according to the shelter rules.",
+
+                photoTitle: "Do not take photos without permission",
+                photoText: "Do not take photos or videos of other people without permission.",
+
+                helpTitle: "Ask staff if you need help",
+                helpText: "If you have problems with food, medicine, religion, or language, ask the staff.",
+
+                phraseTitle: "Useful phrases",
+                phraseText1: "Excuse me. I need help.",
+                phraseText2: "I do not understand Japanese well.",
+
+                sourceTitle: "Sources",
+                sourceNote: "This page is based on official information about evacuation shelter rules and living conditions from the Japanese government.",
+                source1: "Government of Japan: Rules for living in evacuation shelters",
+                source2: "Cabinet Office: Living conditions in evacuation shelters",
+
+                back: "Back to top page"
+            },
+
+            zh: {
+                label: "避难后查看",
+                title: "避难所规则",
+                basicTitle: "在避难所需要注意的事",
+
+                receptionTitle: "先去登记",
+                receptionText: "到达避难所后，在接待处填写姓名和联系方式。",
+
+                quietTitle: "保持安静",
+                quietText: "很多人在一起生活，所以要注意不要大声说话或制造噪音。",
+
+                areaTitle: "在指定区域生活",
+                areaText: "请在分配给自己的区域内生活，不要堵住通道。",
+
+                trashTitle: "垃圾分类",
+                trashText: "垃圾请按照避难所的规则分类丢弃。",
+
+                photoTitle: "不要随便拍照",
+                photoText: "不要未经允许拍摄他人的照片或视频。",
+
+                helpTitle: "有困难时咨询工作人员",
+                helpText: "如果在食物、药、宗教或语言方面遇到困难，请咨询工作人员。",
+
+                phraseTitle: "咨询时可以使用的句子",
+                phraseText1: "不好意思。我想咨询一下。",
+                phraseText2: "我不太懂日语。",
+
+                sourceTitle: "参考资料",
+                sourceNote: "本页面参考日本政府关于避难所生活规则和生活环境的官方资料。",
+                source1: "日本政府宣传网站：避难所生活规则",
+                source2: "日本内阁府：避难所生活环境对策",
+
+                back: "返回首页"
+            },
+
+            ne: {
+                label: "शरण लिएपछि हेर्ने",
+                title: "शरणस्थलका नियम",
+                basicTitle: "शरणस्थलमा ध्यान दिनुपर्ने कुरा",
+
+                receptionTitle: "रिसेप्सनमा दर्ता गर्ने",
+                receptionText: "शरणस्थल पुगेपछि आफ्नो नाम र सम्पर्क जानकारी लेख्नुहोस्।",
+
+                quietTitle: "शान्त भएर बस्ने",
+                quietText: "धेरै मानिसहरू सँगै बस्छन्, त्यसैले ठूलो आवाज वा हल्ला नगर्नुहोस्।",
+
+                areaTitle: "तोकिएको ठाउँमा बस्ने",
+                areaText: "आफूलाई दिइएको ठाउँमा बस्नुहोस् र बाटो नरोक्नुहोस्।",
+
+                trashTitle: "फोहोर छुट्याउने",
+                trashText: "फोहोर शरणस्थलको नियम अनुसार छुट्याएर फाल्नुहोस्।",
+
+                photoTitle: "अनुमति बिना फोटो नखिच्ने",
+                photoText: "अरू मानिसको फोटो वा भिडियो अनुमति बिना नखिच्नुहोस्।",
+
+                helpTitle: "समस्या भए स्टाफसँग सल्लाह गर्ने",
+                helpText: "खाना, औषधि, धर्म, वा भाषाको समस्या भए स्टाफसँग सल्लाह गर्नुहोस्।",
+
+                phraseTitle: "सल्लाह गर्दा प्रयोग गर्ने वाक्य",
+                phraseText1: "माफ गर्नुहोस्। मलाई सल्लाह चाहिएको छ।",
+                phraseText2: "मलाई जापानी भाषा धेरै बुझ्दिन।",
+
+                sourceTitle: "जानकारीका स्रोतहरू",
+                sourceNote: "यो पृष्ठ जापान सरकारको आश्रयस्थलका नियम र बसोबासको अवस्थासम्बन्धी आधिकारिक जानकारीमा आधारित छ।",
+                source1: "जापान सरकार: आश्रयस्थलमा बस्ने नियमहरू",
+                source2: "जापान मन्त्रिपरिषद् कार्यालय: आश्रयस्थलको जीवन वातावरण",
+
+                back: "मुख्य पृष्ठमा फर्कने"
+            },
+
+            ko: {
+                label: "대피 후 확인하기",
+                title: "대피소 매너",
+                basicTitle: "대피소에서 주의할 점",
+
+                receptionTitle: "접수를 한다",
+                receptionText: "대피소에 도착하면 접수처에서 이름과 연락처를 씁니다.",
+
+                quietTitle: "조용히 지낸다",
+                quietText: "많은 사람이 함께 지내기 때문에 큰 목소리나 소음에 주의합니다.",
+
+                areaTitle: "정해진 장소에서 지낸다",
+                areaText: "자신에게 배정된 장소에서 지내고, 통로를 막지 않도록 합니다.",
+
+                trashTitle: "쓰레기를 분리한다",
+                trashText: "쓰레기는 대피소의 규칙에 따라 분리해서 버립니다.",
+
+                photoTitle: "사진을 함부로 찍지 않는다",
+                photoText: "다른 사람의 사진이나 영상을 허락 없이 찍지 않습니다.",
+
+                helpTitle: "곤란할 때는 상담한다",
+                helpText: "식사, 약, 종교, 언어 문제로 어려움이 있을 때는 직원에게 상담합니다.",
+
+                phraseTitle: "상담할 때 사용할 문장",
+                phraseText1: "죄송합니다. 상담하고 싶은 것이 있습니다.",
+                phraseText2: "일본어를 잘 모릅니다.",
+
+                sourceTitle: "참고 자료",
+                sourceNote: "이 페이지는 일본 정부의 대피소 생활 규칙과 생활 환경에 관한 공식 자료를 참고하여 작성했습니다.",
+                source1: "일본 정부 홍보: 대피소 생활 규칙",
+                source2: "일본 내각부: 대피소 생활 환경 대책",
+
+                back: "첫 화면으로 돌아가기"
+            }
+        };
+
+        function applyRulesLanguage() {
+            const lang = localStorage.getItem("selectedLanguage") || "ja";
+            const t = rulesTranslations[lang] || rulesTranslations.ja;
+
+            document.documentElement.lang =
+                lang === "easy" ? "ja" : lang;
+
+            document.getElementById("rules-label").textContent = t.label;
+            document.getElementById("rules-title").textContent = t.title;
+            document.getElementById("basic-title").textContent = t.basicTitle;
+
+            document.getElementById("rule-reception-title").textContent = t.receptionTitle;
+            document.getElementById("rule-reception-text").textContent = t.receptionText;
+
+            document.getElementById("rule-quiet-title").textContent = t.quietTitle;
+            document.getElementById("rule-quiet-text").textContent = t.quietText;
+
+            document.getElementById("rule-area-title").textContent = t.areaTitle;
+            document.getElementById("rule-area-text").textContent = t.areaText;
+
+            document.getElementById("rule-trash-title").textContent = t.trashTitle;
+            document.getElementById("rule-trash-text").textContent = t.trashText;
+
+            document.getElementById("rule-photo-title").textContent = t.photoTitle;
+            document.getElementById("rule-photo-text").textContent = t.photoText;
+
+            document.getElementById("rule-help-title").textContent = t.helpTitle;
+            document.getElementById("rule-help-text").textContent = t.helpText;
+
+            document.getElementById("phrase-title").textContent = t.phraseTitle;
+            document.getElementById("phrase-text1").textContent = t.phraseText1;
+            document.getElementById("phrase-text2").textContent = t.phraseText2;
+
+            // 参考資料の6言語表示
+            document.getElementById("source-title").textContent = t.sourceTitle;
+            document.getElementById("source-note").textContent = t.sourceNote;
+            document.getElementById("source1").textContent = t.source1;
+            document.getElementById("source2").textContent = t.source2;
+
+            document.getElementById("back-button").textContent = t.back;
+        }
+
+        applyRulesLanguage();
+    </script>
+</body>
+</html>

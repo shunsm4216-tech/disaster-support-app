@@ -1,0 +1,437 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台風のとき</title>
+    <link rel="stylesheet" href="style1.css">
+
+    <style>
+        .typhoon-card {
+            padding: 18px;
+            margin-bottom: 14px;
+            background: white;
+            border: 2px solid #d6e3da;
+            border-radius: 14px;
+        }
+
+            .typhoon-card h3 {
+                margin: 0 0 12px;
+                color: #116336;
+                font-size: 21px;
+                line-height: 1.5;
+            }
+
+            .typhoon-card p {
+                margin: 10px 0;
+                font-size: 17px;
+                line-height: 1.7;
+            }
+
+        .typhoon-warning {
+            border-left: 5px solid #c83b3b;
+        }
+
+        .typhoon-links a {
+            display: block;
+            margin: 12px 0;
+            color: #116336;
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        /* 参考資料：持ち物チェックと同じデザイン */
+        .check-reference {
+            background: #fff;
+            border: 1px solid #d5e4d9;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+            .check-reference p {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .check-reference ul {
+                padding-left: 22px;
+            }
+
+            .check-reference li {
+                margin-bottom: 12px;
+                line-height: 1.6;
+            }
+
+            .check-reference a {
+                color: #116336;
+                overflow-wrap: anywhere;
+            }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+        <header class="header">
+            <p class="label" id="page-label">災害時に見る</p>
+            <h1 id="page-title">台風のとき</h1>
+        </header>
+
+        <section class="section">
+            <h2 id="section-title">台風が来たら</h2>
+            <div id="typhoon-content"></div>
+        </section>
+
+        <!-- 参考資料：共通デザイン -->
+        <section class="section">
+            <h2 id="source-title">参考資料</h2>
+
+            <div class="check-reference">
+                <p id="source-note">
+                    このページは気象庁の台風への備えや
+                    防災気象情報を参考に作成しています。
+                </p>
+
+                <ul>
+                    <li>
+                        <a href="https://www.jma.go.jp/jma/kishou/know/ame_chuui/ame_chuui_p10.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source1">
+                            気象庁：自分で行う災害への備え
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.data.jma.go.jp/fukuoka/yoho/kisyousaigai_sonae_typhoon.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source2">
+                            気象庁：台風への備え
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.jma.go.jp/bosai/map.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="source3">
+                            気象庁：最新の防災気象情報
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <a class="back-button" href="index1.html" id="back-button">
+            トップページにもどる
+        </a>
+    </main>
+
+    <script>
+        const typhoonTranslations = {
+            ja: {
+                label: "災害時に見る",
+                title: "台風のとき",
+                section: "台風が来たら",
+
+                steps: [
+                    {
+                        title: "① 台風が来る前",
+                        items: [
+                            "気象庁の台風情報や警報を確認します。",
+                            "窓を閉め、風で飛びそうな物を片づけます。",
+                            "水、食べ物、ライト、スマホの充電などを準備します。"
+                        ]
+                    },
+                    {
+                        title: "② 台風が近づいているとき",
+                        items: [
+                            "不要な外出を控え、安全な屋内で過ごします。",
+                            "川、海、崖など危険な場所には近づきません。",
+                            "窓ガラスの近くを避け、安全な場所にいます。"
+                        ]
+                    },
+                    {
+                        title: "③ 避難が必要なとき",
+                        items: [
+                            "自治体の避難情報を確認します。",
+                            "危険な場所にいる場合は、雨や風が強くなる前に安全な場所へ移動します。",
+                            "すでに外へ出ることが危険な場合は、建物内のより安全な場所で身を守ります。"
+                        ],
+                        warning: true
+                    }
+                ],
+
+                source: "参考資料",
+                sourceNote: "このページは気象庁の台風への備えや防災気象情報を参考に作成しています。",
+                link1: "気象庁：自分で行う災害への備え",
+                link2: "気象庁：台風への備え",
+                link3: "気象庁：最新の防災気象情報",
+                back: "トップページにもどる"
+            },
+
+            easy: {
+                label: "さいがいのときに みる",
+                title: "たいふうのとき",
+                section: "たいふうが きたら",
+
+                steps: [
+                    {
+                        title: "① たいふうが くるまえ",
+                        items: [
+                            "たいふうや けいほうの じょうほうを みます。",
+                            "まどを しめて、かぜで とびそうな ものを しまいます。",
+                            "みず、たべもの、ライト、スマホの じゅうでんを じゅんびします。"
+                        ]
+                    },
+                    {
+                        title: "② たいふうが ちかづいたとき",
+                        items: [
+                            "ひつようが なければ、そとに でません。",
+                            "かわ、うみ、がけの ちかくに いきません。",
+                            "まどから はなれた あんぜんな ばしょに います。"
+                        ]
+                    },
+                    {
+                        title: "③ にげる ひつようが あるとき",
+                        items: [
+                            "すんでいる まちの ひなんじょうほうを みます。",
+                            "あぶない ばしょに いるときは、あめや かぜが つよくなるまえに にげます。",
+                            "そとに でるのが あぶないときは、たてものの なかの より あんぜんな ばしょに います。"
+                        ],
+                        warning: true
+                    }
+                ],
+
+                source: "じょうほうの もと",
+                sourceNote: "この ページは きしょうちょうの たいふうへの そなえや あたらしい きしょうじょうほうを さんこうに しています。",
+                link1: "きしょうちょう：さいがいへの そなえ",
+                link2: "きしょうちょう：たいふうへの そなえ",
+                link3: "きしょうちょう：あたらしい きしょうじょうほう",
+                back: "トップページにもどる"
+            },
+
+            en: {
+                label: "During a disaster",
+                title: "During a Typhoon",
+                section: "What to do during a typhoon",
+
+                steps: [
+                    {
+                        title: "① Before a typhoon arrives",
+                        items: [
+                            "Check typhoon forecasts and warnings from the Japan Meteorological Agency.",
+                            "Close windows and bring loose outdoor items inside.",
+                            "Prepare water, food, a flashlight, and a charged phone."
+                        ]
+                    },
+                    {
+                        title: "② When a typhoon approaches",
+                        items: [
+                            "Avoid unnecessary trips outside. Stay in a safe building.",
+                            "Stay away from rivers, the sea, and steep slopes.",
+                            "Stay away from windows and move to a safer area."
+                        ]
+                    },
+                    {
+                        title: "③ When evacuation is necessary",
+                        items: [
+                            "Check evacuation information from your local government.",
+                            "If your location is dangerous, move to safety before rain and wind become severe.",
+                            "If going outside is already dangerous, move to a safer place inside the building."
+                        ],
+                        warning: true
+                    }
+                ],
+
+                source: "Sources",
+                sourceNote: "This page is based on information from the Japan Meteorological Agency about typhoon preparedness and disaster weather information.",
+                link1: "JMA: Preparing for disasters",
+                link2: "JMA: Preparing for typhoons",
+                link3: "JMA: Latest weather warnings",
+                back: "Back to top page"
+            },
+
+            zh: {
+                label: "灾害时查看",
+                title: "台风来临时",
+                section: "台风来临时应该怎么做",
+
+                steps: [
+                    {
+                        title: "① 台风来临前",
+                        items: [
+                            "查看日本气象厅发布的台风预报和警报。",
+                            "关好窗户，把室外容易被风吹走的物品收起来。",
+                            "准备好饮用水、食物、手电筒，并给手机充电。"
+                        ]
+                    },
+                    {
+                        title: "② 台风接近时",
+                        items: [
+                            "尽量避免不必要的外出，待在安全的室内。",
+                            "不要靠近河流、海边和陡坡等危险区域。",
+                            "远离窗户，待在较安全的地方。"
+                        ]
+                    },
+                    {
+                        title: "③ 需要避难时",
+                        items: [
+                            "查看当地政府发布的避难信息。",
+                            "如果所在位置有危险，请在风雨变强之前转移到安全的地方。",
+                            "如果外出已经很危险，请在建筑物内选择更安全的地方避险。"
+                        ],
+                        warning: true
+                    }
+                ],
+
+                source: "参考资料",
+                sourceNote: "本页面参考了日本气象厅发布的台风防范措施及防灾气象信息。",
+                link1: "日本气象厅：灾害防范准备",
+                link2: "日本气象厅：台风防范",
+                link3: "日本气象厅：最新防灾气象信息",
+                back: "返回首页"
+            },
+
+            ne: {
+                label: "विपद्को समयमा हेर्ने",
+                title: "टाइफुन आउँदा",
+                section: "टाइफुन आउँदा के गर्ने",
+
+                steps: [
+                    {
+                        title: "① टाइफुन आउनुअघि",
+                        items: [
+                            "जापान मौसम निकायको टाइफुन पूर्वानुमान र चेतावनी हेर्नुहोस्।",
+                            "झ्याल बन्द गर्नुहोस् र हावाले उडाउन सक्ने सामान भित्र राख्नुहोस्।",
+                            "पानी, खाना, टर्च तयार राख्नुहोस् र फोन चार्ज गर्नुहोस्।"
+                        ]
+                    },
+                    {
+                        title: "② टाइफुन नजिकिँदा",
+                        items: [
+                            "आवश्यक नभए बाहिर ननिस्कनुहोस्। सुरक्षित भवनभित्र बस्नुहोस्।",
+                            "नदी, समुद्र र भिरालो ठाउँ नजिक नजानुहोस्।",
+                            "झ्यालबाट टाढा सुरक्षित ठाउँमा बस्नुहोस्।"
+                        ]
+                    },
+                    {
+                        title: "③ सुरक्षित ठाउँमा जानुपर्ने भए",
+                        items: [
+                            "स्थानीय सरकारको सुरक्षित स्थानमा जाने सूचना हेर्नुहोस्।",
+                            "आफ्नो ठाउँ खतरनाक भए, पानी र हावा धेरै बढ्नुअघि सुरक्षित ठाउँमा जानुहोस्।",
+                            "बाहिर निस्कनै खतरनाक भए, भवनभित्र अझ सुरक्षित ठाउँमा बस्नुहोस्।"
+                        ],
+                        warning: true
+                    }
+                ],
+
+                source: "जानकारीका स्रोतहरू",
+                sourceNote: "यो पृष्ठ जापान मौसम विज्ञान निकायको टाइफुन तयारी तथा विपद्सम्बन्धी मौसम जानकारीका आधारमा तयार गरिएको हो।",
+                link1: "जापान मौसम निकाय: विपद्को तयारी",
+                link2: "जापान मौसम निकाय: टाइफुनको तयारी",
+                link3: "जापान मौसम निकाय: नयाँ मौसम जानकारी",
+                back: "मुख्य पृष्ठमा फर्कने"
+            },
+
+            ko: {
+                label: "재해 시 확인하기",
+                title: "태풍이 왔을 때",
+                section: "태풍이 오면 해야 할 일",
+
+                steps: [
+                    {
+                        title: "① 태풍이 오기 전",
+                        items: [
+                            "일본 기상청의 태풍 예보와 경보를 확인합니다.",
+                            "창문을 닫고 바람에 날릴 수 있는 물건을 실내로 옮깁니다.",
+                            "물, 음식, 손전등을 준비하고 휴대전화를 충전합니다."
+                        ]
+                    },
+                    {
+                        title: "② 태풍이 접근할 때",
+                        items: [
+                            "불필요한 외출을 삼가고 안전한 실내에 머뭅니다.",
+                            "강, 바다, 절벽 등 위험한 곳에 가까이 가지 않습니다.",
+                            "창문에서 떨어진 안전한 장소에 머뭅니다."
+                        ]
+                    },
+                    {
+                        title: "③ 대피가 필요할 때",
+                        items: [
+                            "지방자치단체의 대피 정보를 확인합니다.",
+                            "위험한 장소에 있다면 비바람이 강해지기 전에 안전한 곳으로 이동합니다.",
+                            "이미 밖으로 나가는 것이 위험하다면 건물 안에서 더 안전한 장소로 이동합니다."
+                        ],
+                        warning: true
+                    }
+                ],
+
+                source: "참고 자료",
+                sourceNote: "이 페이지는 일본 기상청의 태풍 대비 및 방재 기상 정보를 참고하여 작성했습니다.",
+                link1: "일본 기상청: 재해 대비",
+                link2: "일본 기상청: 태풍 대비",
+                link3: "일본 기상청: 최신 방재 기상 정보",
+                back: "첫 화면으로 돌아가기"
+            }
+        };
+
+        function applyTyphoonLanguage() {
+            const savedLang =
+                localStorage.getItem("selectedLanguage") || "ja";
+
+            const lang = typhoonTranslations[savedLang]
+                ? savedLang
+                : "ja";
+
+            const t = typhoonTranslations[lang];
+
+            document.documentElement.lang =
+                lang === "easy" ? "ja" : lang;
+
+            document.getElementById("page-label").textContent = t.label;
+            document.getElementById("page-title").textContent = t.title;
+            document.getElementById("section-title").textContent = t.section;
+
+            document.getElementById("source-title").textContent = t.source;
+            document.getElementById("source-note").textContent = t.sourceNote;
+            document.getElementById("source1").textContent = t.link1;
+            document.getElementById("source2").textContent = t.link2;
+            document.getElementById("source3").textContent = t.link3;
+
+            document.getElementById("back-button").textContent = t.back;
+
+            const container =
+                document.getElementById("typhoon-content");
+
+            container.replaceChildren();
+
+            t.steps.forEach(step => {
+                const card = document.createElement("div");
+                card.className = "typhoon-card";
+
+                if (step.warning) {
+                    card.classList.add("typhoon-warning");
+                }
+
+                const heading = document.createElement("h3");
+                heading.textContent = step.title;
+                card.appendChild(heading);
+
+                step.items.forEach(item => {
+                    const p = document.createElement("p");
+                    p.textContent = "・" + item;
+                    card.appendChild(p);
+                });
+
+                container.appendChild(card);
+            });
+        }
+
+        applyTyphoonLanguage();
+    </script>
+</body>
+</html>
+

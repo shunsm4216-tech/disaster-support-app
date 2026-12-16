@@ -1,0 +1,307 @@
+﻿
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地震のとき</title>
+    <link rel="stylesheet" href="style1.css">
+
+    <style>
+        .eq-card {
+            margin-bottom: 14px;
+            padding: 18px;
+            background: white;
+            border: 2px solid #d6e3da;
+            border-radius: 14px;
+        }
+
+            .eq-card h3 {
+                margin: 0 0 12px;
+                color: #116336;
+                font-size: 21px;
+            }
+
+            .eq-card p {
+                margin: 9px 0;
+                font-size: 17px;
+                line-height: 1.7;
+            }
+
+        .eq-warning {
+            border-left: 5px solid #c83b3b;
+        }
+
+        .eq-source {
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+            .eq-source a {
+                display: block;
+                margin: 10px 0;
+                color: #116336;
+            }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+
+        <header class="header">
+            <p class="label" id="page-label">災害時に見る</p>
+            <h1 id="page-title">地震のとき</h1>
+        </header>
+
+        <section class="section">
+            <h2 id="section-title">地震が起きたら</h2>
+
+            <div class="eq-card eq-warning">
+                <h3 id="step1-title">① 揺れているとき</h3>
+                <p id="step1-a">頭を守り、安全な場所で身を低くします。</p>
+                <p id="step1-b">丈夫な机があれば、その下に入ります。</p>
+                <p id="step1-c">慌てて外へ飛び出さないでください。</p>
+            </div>
+
+            <div class="eq-card">
+                <h3 id="step2-title">② 揺れが収まったら</h3>
+                <p id="step2-a">周囲の安全を確認します。</p>
+                <p id="step2-b">安全にできる場合は火の始末をします。</p>
+                <p id="step2-c">テレビやスマホなどで正しい情報を確認します。</p>
+            </div>
+
+            <div class="eq-card">
+                <h3 id="step3-title">③ 避難するとき</h3>
+                <p id="step3-a">安全を確認し、必要に応じて避難します。</p>
+                <p id="step3-b">避難するときは原則として歩いて移動します。</p>
+                <p id="step3-c">持ち物を最小限にして行動します。</p>
+            </div>
+
+            <div class="eq-card eq-warning">
+                <h3 id="step4-title">海の近くにいる場合</h3>
+                <p id="step4-a">強い揺れや長く続く揺れを感じたら、すぐに高い場所へ避難してください。</p>
+                <p id="step4-b">津波警報の発表を待たないでください。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 id="source-title">参考資料</h2>
+
+            <div class="eq-card eq-source">
+                <a href="https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   id="source-link1">
+                    気象庁：緊急地震速報を見聞きしたときは
+                </a>
+
+                <a href="https://www.jma.go.jp/jma/kishou/know/faq/faq7.html"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   id="source-link2">
+                    気象庁：地震について
+                </a>
+            </div>
+        </section>
+
+        <a class="back-button" href="index1.html" id="back-button">
+            トップページにもどる
+        </a>
+
+    </main>
+
+    <script>
+    const earthquakeTranslations = {
+      ja: {
+        label: "災害時に見る",
+        title: "地震のとき",
+        section: "地震が起きたら",
+        s1: "① 揺れているとき",
+        s1a: "頭を守り、安全な場所で身を低くします。",
+        s1b: "丈夫な机があれば、その下に入ります。",
+        s1c: "慌てて外へ飛び出さないでください。",
+        s2: "② 揺れが収まったら",
+        s2a: "周囲の安全を確認します。",
+        s2b: "安全にできる場合は火の始末をします。",
+        s2c: "テレビやスマホなどで正しい情報を確認します。",
+        s3: "③ 避難するとき",
+        s3a: "安全を確認し、必要に応じて避難します。",
+        s3b: "避難するときは原則として歩いて移動します。",
+        s3c: "持ち物を最小限にして行動します。",
+        s4: "海の近くにいる場合",
+        s4a: "強い揺れや長く続く揺れを感じたら、すぐに高い場所へ避難してください。",
+        s4b: "津波警報の発表を待たないでください。",
+        source: "参考資料",
+        link1: "気象庁：緊急地震速報を見聞きしたときは",
+        link2: "気象庁：地震について",
+        back: "トップページにもどる"
+      },
+
+      easy: {
+        label: "さいがいのときに みる",
+        title: "じしんのとき",
+        section: "じしんが おきたら",
+        s1: "① ゆれているとき",
+        s1a: "あたまを まもって、からだを ひくくします。",
+        s1b: "じょうぶな つくえが あれば、そのしたに はいります。",
+        s1c: "あわてて そとに でないでください。",
+        s2: "② ゆれが とまったら",
+        s2a: "まわりが あんぜんか たしかめます。",
+        s2b: "あんぜんなら、ひを けします。",
+        s2c: "テレビや スマホで ただしい じょうほうを みます。",
+        s3: "③ にげるとき",
+        s3a: "あんぜんを たしかめて、ひつようなときは にげます。",
+        s3b: "にげるときは、できるだけ あるいて いきます。",
+        s3c: "もっていくものは すくなくします。",
+        s4: "うみの ちかくに いるとき",
+        s4a: "つよく ゆれたときや、ながく ゆれたときは、すぐに たかい ところへ にげます。",
+        s4b: "つなみの けいほうを またないでください。",
+        source: "さんこうにした じょうほう",
+        link1: "きしょうちょう：じしんのときの こうどう",
+        link2: "きしょうちょう：じしんについて",
+        back: "トップページにもどる"
+      },
+
+      en: {
+        label: "During a disaster",
+        title: "During an Earthquake",
+        section: "What to do during an earthquake",
+        s1: "① During shaking",
+        s1a: "Protect your head and get low in a safe place.",
+        s1b: "Take cover under a sturdy desk if available.",
+        s1c: "Do not rush outside.",
+        s2: "② After shaking stops",
+        s2a: "Check your surroundings for danger.",
+        s2b: "Turn off flames if it is safe to do so.",
+        s2c: "Check reliable information on your phone or TV.",
+        s3: "③ When evacuating",
+        s3a: "Check for danger and evacuate if necessary.",
+        s3b: "In general, evacuate on foot.",
+        s3c: "Carry only essential belongings.",
+        s4: "If you are near the coast",
+        s4a: "After strong or long shaking, move to higher ground immediately.",
+        s4b: "Do not wait for a tsunami warning.",
+        source: "Official sources",
+        link1: "JMA: What to do during an earthquake",
+        link2: "JMA: Earthquake information",
+        back: "Back to top page"
+      },
+
+      zh: {
+        label: "灾害时查看",
+        title: "发生地震时",
+        section: "地震发生时应该怎么做",
+        s1: "① 地震摇晃时",
+        s1a: "保护头部，在安全的地方降低身体重心。",
+        s1b: "如果附近有结实的桌子，请躲到桌子下面。",
+        s1c: "不要慌忙冲到室外。",
+        s2: "② 摇晃停止后",
+        s2a: "确认周围是否安全。",
+        s2b: "在确保安全的情况下关闭火源。",
+        s2c: "通过手机或电视确认可靠的信息。",
+        s3: "③ 避难时",
+        s3a: "确认安全状况，必要时进行避难。",
+        s3b: "原则上步行避难。",
+        s3c: "只携带必要的物品。",
+        s4: "如果在海边",
+        s4a: "感到强烈或持续较长时间的摇晃时，请立即前往高处避难。",
+        s4b: "不要等待海啸警报发布。",
+        source: "参考资料",
+        link1: "日本气象厅：地震时的行动",
+        link2: "日本气象厅：地震相关信息",
+        back: "返回首页"
+      },
+
+      ne: {
+        label: "विपद्को समयमा हेर्ने",
+        title: "भूकम्प आउँदा",
+        section: "भूकम्प आएमा के गर्ने",
+        s1: "① जमिन हल्लिरहेको बेला",
+        s1a: "टाउको जोगाउनुहोस् र सुरक्षित ठाउँमा निहुरिनुहोस्।",
+        s1b: "बलियो टेबल भए त्यसको मुनि बस्नुहोस्।",
+        s1c: "आत्तिएर बाहिर नदौडनुहोस्।",
+        s2: "② हल्लिन बन्द भएपछि",
+        s2a: "वरिपरि सुरक्षित छ कि छैन जाँच गर्नुहोस्।",
+        s2b: "सुरक्षित भए आगो निभाउनुहोस्।",
+        s2c: "मोबाइल वा टिभीबाट भरपर्दो जानकारी हेर्नुहोस्।",
+        s3: "③ सुरक्षित ठाउँमा जाँदा",
+        s3a: "खतरा जाँच गर्नुहोस् र आवश्यक परे सुरक्षित ठाउँमा जानुहोस्।",
+        s3b: "सामान्यतया पैदल जानुहोस्।",
+        s3c: "आवश्यक सामान मात्र लैजानुहोस्।",
+        s4: "समुद्र नजिक हुनुहुन्छ भने",
+        s4a: "ठूलो वा लामो समयसम्म भूकम्पको धक्का महसुस भए तुरुन्त अग्लो ठाउँमा जानुहोस्।",
+        s4b: "सुनामीको चेतावनी नपर्खनुहोस्।",
+        source: "आधिकारिक स्रोतहरू",
+        link1: "जापान मौसम निकाय: भूकम्पको समयमा गर्ने काम",
+        link2: "जापान मौसम निकाय: भूकम्प जानकारी",
+        back: "मुख्य पृष्ठमा फर्कने"
+      },
+
+      ko: {
+        label: "재해 시 확인하기",
+        title: "지진이 발생했을 때",
+        section: "지진이 발생하면 해야 할 일",
+        s1: "① 흔들리는 동안",
+        s1a: "머리를 보호하고 안전한 장소에서 몸을 낮춥니다.",
+        s1b: "튼튼한 책상이 있다면 그 아래로 들어갑니다.",
+        s1c: "당황해서 밖으로 뛰어나가지 마세요.",
+        s2: "② 흔들림이 멈춘 후",
+        s2a: "주변이 안전한지 확인합니다.",
+        s2b: "안전할 경우 불을 끕니다.",
+        s2c: "휴대전화나 TV에서 신뢰할 수 있는 정보를 확인합니다.",
+        s3: "③ 대피할 때",
+        s3a: "안전을 확인하고 필요한 경우 대피합니다.",
+        s3b: "원칙적으로 걸어서 대피합니다.",
+        s3c: "꼭 필요한 물건만 가지고 이동합니다.",
+        s4: "바닷가 근처에 있다면",
+        s4a: "강한 흔들림이나 오래 지속되는 흔들림을 느끼면 즉시 높은 곳으로 대피하세요.",
+        s4b: "쓰나미 경보를 기다리지 마세요.",
+        source: "공식 참고 자료",
+        link1: "일본 기상청: 지진 발생 시 행동",
+        link2: "일본 기상청: 지진 정보",
+        back: "첫 화면으로 돌아가기"
+      }
+    };
+
+    function applyEarthquakeLanguage() {
+      const saved = localStorage.getItem("selectedLanguage") || "ja";
+      const lang = earthquakeTranslations[saved] ? saved : "ja";
+      const t = earthquakeTranslations[lang];
+
+      document.documentElement.lang = lang === "easy" ? "ja" : lang;
+
+      const ids = {
+        "page-label": "label",
+        "page-title": "title",
+        "section-title": "section",
+        "step1-title": "s1",
+        "step1-a": "s1a",
+        "step1-b": "s1b",
+        "step1-c": "s1c",
+        "step2-title": "s2",
+        "step2-a": "s2a",
+        "step2-b": "s2b",
+        "step2-c": "s2c",
+        "step3-title": "s3",
+        "step3-a": "s3a",
+        "step3-b": "s3b",
+        "step3-c": "s3c",
+        "step4-title": "s4",
+        "step4-a": "s4a",
+        "step4-b": "s4b",
+        "source-title": "source",
+        "source-link1": "link1",
+        "source-link2": "link2",
+        "back-button": "back"
+      };
+
+      for (const [id, key] of Object.entries(ids)) {
+        document.getElementById(id).textContent = t[key];
+      }
+    }
+
+    applyEarthquakeLanguage();
+    </script>
+</body>
+</html>

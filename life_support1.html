@@ -1,0 +1,1051 @@
+﻿
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生活で困ったとき</title>
+    <link rel="stylesheet" href="style1.css">
+
+    <style>
+        .life-card {
+            background: #fff;
+            border: 2px solid #d6e3da;
+            border-radius: 14px;
+            padding: 17px;
+            margin-bottom: 15px;
+        }
+
+            .life-card h3 {
+                color: #116336;
+                font-size: 19px;
+                line-height: 1.5;
+                margin: 0 0 12px;
+            }
+
+            .life-card p {
+                font-size: 16px;
+                line-height: 1.8;
+                margin: 0 0 12px;
+            }
+
+        .life-label {
+            display: block;
+            margin: 12px 0 8px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .life-input,
+        .life-select {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            border: 2px solid #cddbd1;
+            border-radius: 10px;
+            background: white;
+            font-size: 16px;
+        }
+
+        .life-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f0f7f2;
+            border-radius: 10px;
+            padding: 13px;
+            margin-top: 11px;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+            .life-step input {
+                width: 22px;
+                height: 22px;
+                flex-shrink: 0;
+                margin-top: 3px;
+                accent-color: #116336;
+            }
+
+        .life-button {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            padding: 15px 12px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 12px;
+            background: #116336;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .life-secondary {
+            background: white;
+            color: #116336;
+            border: 2px solid #116336;
+        }
+
+        .life-note {
+            color: #555;
+            font-size: 14px !important;
+        }
+
+        .life-warning {
+            border-left: 5px solid #c83b3b;
+        }
+
+        .life-source {
+            display: block;
+            margin-top: 12px;
+            color: #116336;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        #life-progress {
+            color: #116336;
+            font-weight: bold;
+            margin-top: 16px;
+        }
+
+        #search-status {
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+
+        <header class="header">
+            <p class="label" id="page-label">
+                災害後・避難後に見る
+            </p>
+            <h1 id="page-title">生活で困ったとき</h1>
+        </header>
+
+        <section class="section">
+            <h2 id="section-title">
+                災害後の手続きを確認
+            </h2>
+
+            <div class="life-card">
+                <p id="intro-text">
+                    困っていることを選ぶと、
+                    必要な手続きを確認できます。
+                </p>
+
+                <label class="life-label"
+                       for="problem-select"
+                       id="problem-label">
+                    困っていることを選ぶ
+                </label>
+
+                <select class="life-select" id="problem-select">
+                    <option value="damage">家が災害で壊れた</option>
+                    <option value="rent">借りている部屋に住めない</option>
+                    <option value="money">生活再建の支援を受けたい</option>
+                    <option value="language">日本の行政手続きが分からない</option>
+                </select>
+            </div>
+
+            <div class="life-card">
+                <h3 id="result-title"></h3>
+                <p id="result-description"></p>
+                <div id="steps-container"></div>
+                <p id="life-progress" role="status"></p>
+
+                <a class="life-button"
+                   id="official-button"
+                   href="https://www.gov-online.go.jp/article/202003/entry-9034.html"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    国の公式情報を確認
+                </a>
+
+                <button class="life-button life-secondary"
+                        id="reset-button"
+                        type="button">
+                    この項目をリセット
+                </button>
+
+                <p class="life-note" id="save-note">
+                    チェックはブラウザ内に保存されます。
+                    自動で申請されることはありません。
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 id="municipality-heading">
+                自治体の窓口を探す
+            </h2>
+
+            <div class="life-card">
+                <p id="municipality-description">
+                    市区町村名を入力すると、
+                    選択した困りごとに関係する
+                    自治体の公式情報を検索できます。
+                </p>
+
+                <label class="life-label"
+                       for="municipality-input"
+                       id="municipality-label">
+                    市区町村名
+                </label>
+
+                <input type="text"
+                       class="life-input"
+                       id="municipality-input"
+                       maxlength="60"
+                       placeholder="例：平塚市"
+                       autocomplete="address-level2">
+
+                <button type="button"
+                        class="life-button"
+                        id="municipality-search">
+                    自治体の公式情報を探す
+                </button>
+
+                <p id="search-status" role="status"></p>
+
+                <p class="life-note" id="municipality-note">
+                    Google検索が開きます。
+                    検索結果が自治体の公式サイトか確認してください。
+                </p>
+
+                <p class="life-note" id="damage-note">
+                    罹災証明書については、
+                    被災した住宅がある市区町村に
+                    確認してください。
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="life-card life-warning">
+                <h3 id="warning-title">
+                    利用するときの注意
+                </h3>
+
+                <p id="warning-text">
+                    支援制度には条件があります。
+                    留学生が利用できるかどうかは、
+                    自治体や担当機関に確認してください。
+                </p>
+
+                <p id="warning-text2">
+                    被害を受けた建物には、安全が確認されるまで
+                    無理に入らないでください。
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 id="source-title">参考資料</h2>
+
+            <div class="life-card">
+                <a class="life-source"
+                   href="https://www.gov-online.go.jp/article/202003/entry-9034.html"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   id="source1">
+                    政府広報：住まいが被害を受けたとき
+                </a>
+
+                <a class="life-source"
+                   href="https://www.bousai.go.jp/about/shien/shien.html"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   id="source2">
+                    防災情報：被災者支援
+                </a>
+
+                <a class="life-source"
+                   href="https://www.moj.go.jp/isa/support/portal/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   id="source3">
+                    出入国在留管理庁：外国人生活支援
+                </a>
+            </div>
+        </section>
+
+        <a href="index1.html"
+           class="back-button"
+           id="back-button">
+            トップページにもどる
+        </a>
+
+    </main>
+
+    <script>
+        // ========================================
+        // 1. 6言語対応
+        // ========================================
+
+        const ui = {
+            ja: {
+                label: "災害後・避難後に見る",
+                title: "生活で困ったとき",
+                section: "災害後の手続きを確認",
+                intro: "困っていることを選ぶと、必要な手続きを確認できます。",
+                problem: "困っていることを選ぶ",
+                official: "国の公式情報を確認",
+                reset: "この項目をリセット",
+                save: "チェックはブラウザ内に保存されます。自動で申請されることはありません。",
+                progress: "確認した項目",
+                municipality: "自治体の窓口を探す",
+                municipalityDesc: "市区町村名を入力すると、選択した困りごとに関係する自治体の公式情報を検索できます。",
+                municipalityLabel: "市区町村名",
+                placeholder: "例：平塚市",
+                search: "自治体の公式情報を探す",
+                empty: "市区町村名を入力してください。",
+                note: "Google検索が開きます。検索結果が自治体の公式サイトか確認してください。",
+                damageNote: "罹災証明書については、被災した住宅がある市区町村に確認してください。",
+                warningTitle: "利用するときの注意",
+                warning: "支援制度には条件があります。留学生が利用できるかどうかは自治体や担当機関に確認してください。",
+                warning2: "被害を受けた建物には、安全が確認されるまで無理に入らないでください。",
+                source: "参考資料",
+                source1: "政府広報：住まいが被害を受けたとき",
+                source2: "防災情報：被災者支援",
+                source3: "出入国在留管理庁：外国人生活支援",
+                back: "トップページにもどる"
+            },
+
+            easy: {
+                label: "さいがいの あとに みる",
+                title: "せいかつで こまったとき",
+                section: "さいがいの あとの てつづき",
+                intro: "こまっていることを えらぶと、なにを するか わかります。",
+                problem: "こまっていることを えらぶ",
+                official: "くにの じょうほうを みる",
+                reset: "チェックを けす",
+                save: "チェックは この ブラウザに のこります。もうしこみは されません。",
+                progress: "たしかめた こと",
+                municipality: "まちの やくしょを さがす",
+                municipalityDesc: "まちの なまえを いれると、てつづきの じょうほうを さがせます。",
+                municipalityLabel: "まちの なまえ",
+                placeholder: "れい：ひらつかし",
+                search: "まちの じょうほうを さがす",
+                empty: "まちの なまえを いれてください。",
+                note: "Googleで さがします。まちの やくしょの ページか たしかめてください。",
+                damageNote: "いえが こわれた しょうめいは、その いえが ある まちに きいてください。",
+                warningTitle: "きをつけること",
+                warning: "たすけを うけるには きまりが あります。うけられるか やくしょで たしかめてください。",
+                warning2: "こわれた いえには あんぜんが わかるまで はいらないでください。",
+                source: "さんこう じょうほう",
+                source1: "せいふ：いえが こわれたとき",
+                source2: "ぼうさい：さいがいの たすけ",
+                source3: "にゅうかん：がいこくじんの せいかつ",
+                back: "トップページにもどる"
+            },
+
+            en: {
+                label: "After a disaster",
+                title: "Help with Daily Life",
+                section: "Disaster recovery procedures",
+                intro: "Select your problem to see the steps you should check.",
+                problem: "Select your situation",
+                official: "View national guidance",
+                reset: "Reset this checklist",
+                save: "Checklist progress is stored in this browser. No applications are submitted.",
+                progress: "Steps checked",
+                municipality: "Find local government information",
+                municipalityDesc: "Enter a municipality to search for official local information about your selected problem.",
+                municipalityLabel: "City, ward, town or village",
+                placeholder: "e.g. Hiratsuka City",
+                search: "Search local government information",
+                empty: "Please enter a municipality.",
+                note: "Google Search will open. Verify that the result is an official local government website.",
+                damageNote: "For a disaster damage certificate, contact the municipality where the damaged home is located.",
+                warningTitle: "Important information",
+                warning: "Assistance has eligibility requirements. International students should check their eligibility with the relevant authority.",
+                warning2: "Do not enter a damaged building until it is safe.",
+                source: "Official sources",
+                source1: "Government of Japan: Home damage",
+                source2: "Disaster management: Victim assistance",
+                source3: "Immigration Services Agency: Living in Japan",
+                back: "Back to top page"
+            },
+
+            zh: {
+                label: "灾害后查看",
+                title: "生活遇到困难时",
+                section: "灾后手续指南",
+                intro: "选择遇到的问题，查看需要确认的手续。",
+                problem: "选择遇到的问题",
+                official: "查看国家官方指南",
+                reset: "重置检查清单",
+                save: "勾选状态保存在本浏览器中，不会自动提交申请。",
+                progress: "已确认的项目",
+                municipality: "查找当地政府信息",
+                municipalityDesc: "输入市区町村名称，搜索与当前问题有关的官方信息。",
+                municipalityLabel: "市区町村名称",
+                placeholder: "例如：平塚市",
+                search: "搜索当地政府官方信息",
+                empty: "请输入市区町村名称。",
+                note: "将打开Google搜索。请确认搜索结果是否为当地政府官方网站。",
+                damageNote: "有关罹灾证明书，请联系受损住宅所在地的市区町村。",
+                warningTitle: "注意事项",
+                warning: "支援制度有申请条件。留学生是否符合条件，请向有关部门确认。",
+                warning2: "在确认安全前，请勿进入受损建筑。",
+                source: "参考资料",
+                source1: "日本政府：住宅受灾时",
+                source2: "日本防灾信息：受灾者支援",
+                source3: "出入国在留管理厅：外国人生活支援",
+                back: "返回首页"
+            },
+
+            ne: {
+                label: "विपद् पछि हेर्ने",
+                title: "जीवनयापनमा समस्या पर्दा",
+                section: "विपद्पछिको प्रक्रिया",
+                intro: "आफ्नो समस्या छानेर आवश्यक चरणहरू हेर्नुहोस्।",
+                problem: "समस्या छान्नुहोस्",
+                official: "सरकारी जानकारी हेर्ने",
+                reset: "यो सूची रिसेट गर्ने",
+                save: "चिह्न लगाएको अवस्था ब्राउजरमा सुरक्षित हुन्छ। आवेदन पठाइँदैन।",
+                progress: "जाँचिएका चरणहरू",
+                municipality: "स्थानीय सरकारको जानकारी खोज्ने",
+                municipalityDesc: "आफ्नो नगर वा गाउँको नाम लेखेर सम्बन्धित आधिकारिक जानकारी खोज्नुहोस्।",
+                municipalityLabel: "नगर वा गाउँको नाम",
+                placeholder: "उदाहरण: 平塚市",
+                search: "स्थानीय सरकारको जानकारी खोज्ने",
+                empty: "कृपया नगर वा गाउँको नाम लेख्नुहोस्।",
+                note: "Google खोज खुल्नेछ। नतिजा आधिकारिक सरकारी साइट हो कि होइन जाँच्नुहोस्।",
+                damageNote: "क्षतिको प्रमाणपत्रका लागि क्षति भएको घर रहेको नगरपालिकामा सम्पर्क गर्नुहोस्।",
+                warningTitle: "महत्त्वपूर्ण जानकारी",
+                warning: "सहायताका लागि सर्तहरू हुन्छन्। विद्यार्थीले सम्बन्धित कार्यालयमा योग्यता जाँच्नुपर्छ।",
+                warning2: "सुरक्षित नभएसम्म क्षतिग्रस्त भवनभित्र नजानुहोस्।",
+                source: "आधिकारिक स्रोतहरू",
+                source1: "जापान सरकार: घरमा भएको क्षति",
+                source2: "विपद् जानकारी: पीडित सहायता",
+                source3: "अध्यागमन सेवा निकाय: जीवनयापन सहायता",
+                back: "मुख्य पृष्ठमा फर्कने"
+            },
+
+            ko: {
+                label: "재해 후 확인하기",
+                title: "생활에 어려움이 있을 때",
+                section: "재해 후 행정 절차",
+                intro: "어려운 상황을 선택하여 필요한 절차를 확인하세요.",
+                problem: "어려운 상황 선택",
+                official: "정부 공식 안내 확인",
+                reset: "체크 목록 초기화",
+                save: "체크 상태는 브라우저에 저장됩니다. 신청이 자동 제출되지는 않습니다.",
+                progress: "확인한 항목",
+                municipality: "지자체 정보 찾기",
+                municipalityDesc: "시구정촌 이름을 입력하여 선택한 문제와 관련된 지자체 공식 정보를 검색합니다.",
+                municipalityLabel: "시구정촌 이름",
+                placeholder: "예: 平塚市",
+                search: "지자체 공식 정보 검색",
+                empty: "시구정촌 이름을 입력하세요.",
+                note: "Google 검색이 열립니다. 지자체의 공식 웹사이트인지 확인하세요.",
+                damageNote: "이재증명서는 피해를 입은 주택이 있는 지자체에 문의하세요.",
+                warningTitle: "주의사항",
+                warning: "지원 제도에는 자격 조건이 있습니다. 유학생도 관계 기관에 지원 대상인지 확인해야 합니다.",
+                warning2: "안전이 확인될 때까지 손상된 건물에 들어가지 마세요.",
+                source: "공식 참고 자료",
+                source1: "일본 정부: 주택 피해 안내",
+                source2: "재해 정보: 피해자 지원",
+                source3: "출입국재류관리청: 외국인 생활 지원",
+                back: "첫 화면으로 돌아가기"
+            }
+        };
+
+        // ========================================
+        // 2. 困りごと別の案内：6言語
+        // ========================================
+
+        const cases = {
+            ja: {
+                damage: {
+                    title: "家が災害で壊れた",
+                    desc: "住宅に被害がある場合は、罹災証明書などの手続きを確認します。",
+                    steps: [
+                        "安全な場所に移動する",
+                        "安全な場合に限り被害を写真に残す",
+                        "市区町村に罹災証明書の申請方法を確認する",
+                        "利用できる住宅・生活再建支援を確認する"
+                    ]
+                },
+                rent: {
+                    title: "借りている部屋に住めなくなった",
+                    desc: "大家・管理会社への連絡や住まいの支援を確認します。",
+                    steps: [
+                        "危険な建物には入らない",
+                        "大家・管理会社に連絡する",
+                        "大学の学生支援窓口に相談する",
+                        "自治体に一時的な住まいの支援を確認する"
+                    ]
+                },
+                money: {
+                    title: "生活再建の支援を受けたい",
+                    desc: "住宅などの被害状況に応じた公的支援を確認します。",
+                    steps: [
+                        "住宅などの被害状況を整理する",
+                        "自治体で利用可能な支援制度を確認する",
+                        "必要書類と申請期限を確認する",
+                        "対象となる場合は申請する"
+                    ]
+                },
+                language: {
+                    title: "日本の行政手続きが分からない",
+                    desc: "多言語の公的案内や大学の支援を活用します。",
+                    steps: [
+                        "外国人生活支援ポータルサイトを確認する",
+                        "大学の留学生担当窓口に相談する",
+                        "自治体の多言語相談窓口を探す",
+                        "申請先と必要書類を確認する"
+                    ]
+                }
+            },
+
+            easy: {
+                damage: {
+                    title: "いえが こわれた",
+                    desc: "いえが こわれたときの てつづきを しらべます。",
+                    steps: [
+                        "あんぜんな ところに いく",
+                        "あんぜんなら しゃしんを とる",
+                        "やくしょに りさいしょうめいしょを きく",
+                        "いえや せいかつの たすけを しらべる"
+                    ]
+                },
+                rent: {
+                    title: "かりた へやに すめない",
+                    desc: "へやを かんりする ひとや やくしょに そうだんします。",
+                    steps: [
+                        "あぶない いえに はいらない",
+                        "おおやさんに れんらくする",
+                        "だいがくに そうだんする",
+                        "やくしょで すむ ところを そうだんする"
+                    ]
+                },
+                money: {
+                    title: "せいかつの たすけが ほしい",
+                    desc: "おかねなどの たすけを しらべます。",
+                    steps: [
+                        "どんな ひがいが あったか たしかめる",
+                        "やくしょで たすけを きく",
+                        "ひつような かみと きげんを たしかめる",
+                        "じょうけんに あえば もうしこむ"
+                    ]
+                },
+                language: {
+                    title: "にほんの てつづきが わからない",
+                    desc: "ことばの あんないや だいがくの たすけを つかいます。",
+                    steps: [
+                        "がいこくじんの あんないを みる",
+                        "だいがくに そうだんする",
+                        "まちの そうだんさきを さがす",
+                        "もうしこみの ばしょと かみを たしかめる"
+                    ]
+                }
+            },
+
+            en: {
+                damage: {
+                    title: "My home was damaged",
+                    desc: "Check how to obtain a disaster damage certificate.",
+                    steps: [
+                        "Move to a safe location",
+                        "Photograph the damage only if safe",
+                        "Ask the municipality how to apply for a damage certificate",
+                        "Check available housing and recovery assistance"
+                    ]
+                },
+                rent: {
+                    title: "I cannot live in my rented room",
+                    desc: "Contact your landlord and check housing assistance.",
+                    steps: [
+                        "Do not enter unsafe buildings",
+                        "Contact your landlord or property manager",
+                        "Ask your university for assistance",
+                        "Check temporary housing support with the municipality"
+                    ]
+                },
+                money: {
+                    title: "I need recovery assistance",
+                    desc: "Check possible assistance based on disaster damage.",
+                    steps: [
+                        "Document damage to your home",
+                        "Ask the municipality about available programs",
+                        "Check required documents and deadlines",
+                        "Apply if you meet the conditions"
+                    ]
+                },
+                language: {
+                    title: "I do not understand Japanese procedures",
+                    desc: "Find multilingual guidance and university support.",
+                    steps: [
+                        "Check the foreign residents support portal",
+                        "Ask your university international student office",
+                        "Find a municipal multilingual consultation service",
+                        "Confirm where to apply and which documents are required"
+                    ]
+                }
+            },
+
+            zh: {
+                damage: {
+                    title: "房屋因灾害受损",
+                    desc: "确认罹灾证明书等手续。",
+                    steps: [
+                        "前往安全地点",
+                        "仅在安全时拍摄房屋损坏照片",
+                        "向市区町村确认罹灾证明书的申请方式",
+                        "确认住房和生活重建支援"
+                    ]
+                },
+                rent: {
+                    title: "租住的房间无法居住",
+                    desc: "联系房东并确认住房支援。",
+                    steps: [
+                        "不要进入危险的建筑物",
+                        "联系房东或管理公司",
+                        "向大学咨询",
+                        "向市区町村确认临时住房支援"
+                    ]
+                },
+                money: {
+                    title: "想申请生活重建支援",
+                    desc: "根据受灾情况确认可以申请的支援。",
+                    steps: [
+                        "整理受灾情况",
+                        "向市区町村咨询支援制度",
+                        "确认所需材料和申请期限",
+                        "符合条件时提出申请"
+                    ]
+                },
+                language: {
+                    title: "不了解日本的行政手续",
+                    desc: "使用多语言官方信息及大学的支援。",
+                    steps: [
+                        "查看外国人生活支援网站",
+                        "咨询大学的留学生办公室",
+                        "查找当地政府的多语言咨询窗口",
+                        "确认申请地点和所需材料"
+                    ]
+                }
+            },
+
+            ne: {
+                damage: {
+                    title: "विपद्ले घरमा क्षति पुर्‍यायो",
+                    desc: "क्षतिको प्रमाणपत्र र सम्बन्धित प्रक्रिया जाँच्नुहोस्।",
+                    steps: [
+                        "सुरक्षित स्थानमा जानुहोस्",
+                        "सुरक्षित भए मात्र क्षतिको फोटो खिच्नुहोस्",
+                        "स्थानीय सरकारसँग प्रमाणपत्र आवेदनबारे सोध्नुहोस्",
+                        "आवास र पुनर्स्थापना सहायता जाँच्नुहोस्"
+                    ]
+                },
+                rent: {
+                    title: "भाडाको कोठामा बस्न मिल्दैन",
+                    desc: "घरधनी र आवास सहायता सम्बन्धी जानकारी जाँच्नुहोस्।",
+                    steps: [
+                        "असुरक्षित भवनमा प्रवेश नगर्नुहोस्",
+                        "घरधनी वा व्यवस्थापन कम्पनीलाई खबर गर्नुहोस्",
+                        "विश्वविद्यालयसँग सल्लाह लिनुहोस्",
+                        "स्थानीय सरकारसँग अस्थायी आवासबारे सोध्नुहोस्"
+                    ]
+                },
+                money: {
+                    title: "पुनर्स्थापना सहायता चाहिन्छ",
+                    desc: "क्षतिअनुसार उपलब्ध सरकारी सहायता जाँच्नुहोस्।",
+                    steps: [
+                        "भएको क्षतिको विवरण तयार गर्नुहोस्",
+                        "स्थानीय सरकारसँग सहायता कार्यक्रमबारे सोध्नुहोस्",
+                        "कागजात र समयसीमा जाँच्नुहोस्",
+                        "सर्त पूरा भए आवेदन दिनुहोस्"
+                    ]
+                },
+                language: {
+                    title: "जापानी प्रशासनिक प्रक्रिया बुझिनँ",
+                    desc: "बहुभाषिक सरकारी जानकारी र विश्वविद्यालयको सहायता लिनुहोस्।",
+                    steps: [
+                        "विदेशी बासिन्दा सहायता पोर्टल हेर्नुहोस्",
+                        "विश्वविद्यालयको अन्तर्राष्ट्रिय विद्यार्थी कार्यालयमा सोध्नुहोस्",
+                        "स्थानीय बहुभाषिक परामर्श सेवा खोज्नुहोस्",
+                        "आवेदन कार्यालय र कागजात पुष्टि गर्नुहोस्"
+                    ]
+                }
+            },
+
+            ko: {
+                damage: {
+                    title: "재해로 집이 파손되었을 때",
+                    desc: "이재증명서 등 필요한 절차를 확인합니다.",
+                    steps: [
+                        "안전한 곳으로 이동하기",
+                        "안전하다면 피해 사진 촬영하기",
+                        "지자체에 이재증명서 신청 방법 문의하기",
+                        "주거 및 생활 재건 지원 확인하기"
+                    ]
+                },
+                rent: {
+                    title: "임대 주택에서 살 수 없을 때",
+                    desc: "집주인과 관리 회사에 연락하고 주거 지원을 확인합니다.",
+                    steps: [
+                        "위험한 건물에 들어가지 않기",
+                        "집주인이나 관리 회사에 연락하기",
+                        "대학교에 상담하기",
+                        "지자체에 임시 주거 지원 문의하기"
+                    ]
+                },
+                money: {
+                    title: "생활 재건 지원을 받고 싶을 때",
+                    desc: "피해 상황에 따른 공적 지원을 확인합니다.",
+                    steps: [
+                        "주택 피해 상황 정리하기",
+                        "지자체의 지원 제도 확인하기",
+                        "필요 서류와 신청 기한 확인하기",
+                        "조건에 맞으면 신청하기"
+                    ]
+                },
+                language: {
+                    title: "일본 행정 절차를 모르겠을 때",
+                    desc: "다국어 공식 안내와 대학의 도움을 이용합니다.",
+                    steps: [
+                        "외국인 생활 지원 포털 확인하기",
+                        "대학교 유학생 담당자에게 문의하기",
+                        "지자체의 다국어 상담 창구 찾기",
+                        "신청 기관과 필요 서류 확인하기"
+                    ]
+                }
+            }
+        };
+
+        // ========================================
+        // 3. 公式情報へのリンク
+        // ========================================
+
+        const officialLinks = {
+            damage:
+                "https://www.gov-online.go.jp/article/202003/entry-9034.html",
+            rent:
+                "https://www.gov-online.go.jp/article/202003/entry-9034.html",
+            money:
+                "https://www.bousai.go.jp/about/shien/shien.html",
+            language:
+                "https://www.moj.go.jp/isa/support/portal/"
+        };
+
+        // ========================================
+        // 4. 自治体検索のキーワード
+        // ========================================
+
+        const searchKeywords = {
+            damage: '"罹災証明書" (申請 OR 窓口)',
+            rent: '"被災" "住宅" (相談 OR 一時入居)',
+            money: '"被災者" (生活再建 OR 支援金) (申請 OR 制度)',
+            language: '"外国人" "多言語" (相談窓口 OR 生活相談)'
+        };
+
+        // ========================================
+        // 5. 言語設定
+        // ========================================
+
+        const savedLanguage =
+            localStorage.getItem("selectedLanguage") || "ja";
+
+        const lang = ui[savedLanguage] ? savedLanguage : "ja";
+        const t = ui[lang];
+        const currentCases = cases[lang];
+
+        document.documentElement.lang =
+            lang === "easy" ? "ja" : lang;
+
+        // ========================================
+        // 6. 固定部分の翻訳
+        // ========================================
+
+        const fields = {
+            "page-label": "label",
+            "page-title": "title",
+            "section-title": "section",
+            "intro-text": "intro",
+            "problem-label": "problem",
+            "official-button": "official",
+            "reset-button": "reset",
+            "save-note": "save",
+            "municipality-heading": "municipality",
+            "municipality-description": "municipalityDesc",
+            "municipality-label": "municipalityLabel",
+            "municipality-search": "search",
+            "municipality-note": "note",
+            "damage-note": "damageNote",
+            "warning-title": "warningTitle",
+            "warning-text": "warning",
+            "warning-text2": "warning2",
+            "source-title": "source",
+            "source1": "source1",
+            "source2": "source2",
+            "source3": "source3",
+            "back-button": "back"
+        };
+
+        for (const [id, key] of Object.entries(fields)) {
+            const element = document.getElementById(id);
+            if (element && t[key] !== undefined) {
+                element.textContent = t[key];
+            }
+        }
+
+        // ========================================
+        // 7. チェックリスト保存
+        // ========================================
+
+        const problemSelect =
+            document.getElementById("problem-select");
+
+        const municipalityInput =
+            document.getElementById("municipality-input");
+
+        municipalityInput.placeholder = t.placeholder;
+
+        const stepsContainer =
+            document.getElementById("steps-container");
+
+        const progress =
+            document.getElementById("life-progress");
+
+        // 以前の版と同じ保存キーを使用
+        const STORAGE_KEY = "lifeProcedureChecks1";
+
+        function loadChecks() {
+            try {
+                const data = JSON.parse(
+                    localStorage.getItem(STORAGE_KEY) || "{}"
+                );
+
+                if (
+                    data &&
+                    typeof data === "object" &&
+                    !Array.isArray(data)
+                ) {
+                    return data;
+                }
+            } catch (error) {
+                console.warn(error);
+            }
+
+            return {};
+        }
+
+        function saveChecks(data) {
+            try {
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(data)
+                );
+            } catch (error) {
+                console.warn("Could not save checklist", error);
+            }
+        }
+
+        function updateProgress() {
+            const category = problemSelect.value;
+            const saved = loadChecks();
+
+            const checked = Array.isArray(saved[category])
+                ? saved[category] : [];
+
+            const total = currentCases[category].steps.length;
+
+            const completed = currentCases[category].steps
+                .filter((_, index) => checked.includes(index))
+                .length;
+
+            progress.textContent =
+                t.progress + "： " + completed + " / " + total;
+        }
+
+        // ========================================
+        // 8. 困りごとの表示切り替え
+        // ========================================
+
+        function renderProblem() {
+            const category = problemSelect.value;
+            const selectedCase = currentCases[category];
+
+            if (!selectedCase) return;
+
+            document.getElementById("result-title").textContent =
+                selectedCase.title;
+
+            document.getElementById("result-description").textContent =
+                selectedCase.desc;
+
+            stepsContainer.replaceChildren();
+
+            const saved = loadChecks();
+
+            const checked = Array.isArray(saved[category])
+                ? saved[category] : [];
+
+            selectedCase.steps.forEach((step, index) => {
+                const label = document.createElement("label");
+                label.className = "life-step";
+
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = checked.includes(index);
+
+                const span = document.createElement("span");
+                span.textContent = step;
+
+                checkbox.addEventListener("change", () => {
+                    const data = loadChecks();
+
+                    const previous = Array.isArray(data[category])
+                        ? data[category] : [];
+
+                    const current = new Set(previous);
+
+                    if (checkbox.checked) {
+                        current.add(index);
+                    } else {
+                        current.delete(index);
+                    }
+
+                    data[category] = [...current];
+                    saveChecks(data);
+                    updateProgress();
+                });
+
+                label.append(checkbox, span);
+                stepsContainer.appendChild(label);
+            });
+
+            document.getElementById("official-button").href =
+                officialLinks[category];
+
+            updateProgress();
+        }
+
+        // 選択肢を6言語に翻訳
+        for (const option of problemSelect.options) {
+            const selectedCase = currentCases[option.value];
+
+            if (selectedCase) {
+                option.textContent = selectedCase.title;
+            }
+        }
+
+        // ========================================
+        // 9. 自治体公式情報検索（改善版）
+        // ========================================
+
+        // 公式ドメインが確認できている自治体
+        const officialDomains = {
+            "平塚市": "www.city.hiratsuka.kanagawa.jp"
+        };
+
+        function searchMunicipality() {
+            const municipality = municipalityInput.value.trim();
+
+            const status =
+                document.getElementById("search-status");
+
+            if (!municipality) {
+                status.textContent = t.empty;
+                municipalityInput.focus();
+                return;
+            }
+
+            status.textContent = "";
+
+            const category = problemSelect.value;
+            const keyword = searchKeywords[category];
+
+            // 検索用に自治体名を整える
+            const cleanMunicipality = municipality
+                .replace(/["“”]/g, "")
+                .trim();
+
+            // 平塚市など、公式ドメインが分かる自治体は
+            // 公式サイト内に検索を限定
+            const domain = officialDomains[cleanMunicipality];
+
+            const officialCondition = domain
+                ? "site:" + domain
+                : '"' + cleanMunicipality + '" "公式"';
+
+            // PDF、Word、PowerPointなどを除外
+            const query = [
+                officialCondition,
+                keyword,
+                "-filetype:pdf",
+                "-filetype:doc",
+                "-filetype:docx",
+                "-filetype:ppt",
+                "-filetype:pptx"
+            ].join(" ");
+
+            const url =
+                "https://www.google.com/search?q=" +
+                encodeURIComponent(query);
+
+            window.open(
+                url,
+                "_blank",
+                "noopener,noreferrer"
+            );
+        }
+
+        // 検索ボタン
+        document.getElementById("municipality-search")
+            .addEventListener("click", searchMunicipality);
+
+        // Enterキーでも検索
+        municipalityInput.addEventListener(
+            "keydown",
+            event => {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    searchMunicipality();
+                }
+            }
+        );
+
+        // ========================================
+        // 10. イベント設定
+        // ========================================
+
+        // 困りごとを変更したとき
+        problemSelect.addEventListener(
+            "change",
+            renderProblem
+        );
+
+        // チェックリストをリセット
+        document.getElementById("reset-button")
+            .addEventListener("click", () => {
+                const data = loadChecks();
+                data[problemSelect.value] = [];
+
+                saveChecks(data);
+                renderProblem();
+            });
+
+        // ========================================
+        // 11. 初期表示
+        // ========================================
+
+        renderProblem();
+
+    </script>
+</body>
+</html>
